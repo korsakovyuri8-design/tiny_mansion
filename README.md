@@ -28,6 +28,8 @@ Also hand-written:
 | `bars.py` | The commercial line: build cost from named components, retail at a fixed margin, and payback per market. |
 | `gen_bars.py` | Rewrites `/bars/economics/` out of `bars.py`. Replaces the section rather than appending, so it is safe to re-run. |
 | `gen_deck.py` | Rewrites the money slides of `deck/deck.html` out of `club.py` and `bars.py`. |
+| `company.json` | The legal entity: name, registered address, tax and registry numbers. The only place they are written. |
+| `gen_company.py` | Lays `company.json` out across the site and checks every language has the words for it. |
 | `relaunch.py` | Changes the advertised launch quarter everywhere at once. |
 | `checks/` | Twenty browser checks that run against the built site. See **The checks** below. |
 
@@ -353,21 +355,50 @@ within sixty days of ending.
 
 ## Who the site says it is
 
-Four facts about the company are spread over dozens of places and drift apart
-one at a time: the legal entity, the city it is registered in, the contact
-mailbox and the advertised quarter. When TinyArc Group d.o.o. of Bar became
-Korsakov Group d.o.o. of Tivat, the name stood in `src/index.html`, `404.html`,
-`deck/deck.html`, `gen_invest.py` and an unpublished investor draft: five
-files, none of which any test read. The pitch PDF is built from `deck.html`
-and gitignored, so it does not go stale in the repository, but a copy already
-sent to someone does: rebuild it with `node deck/mkpdf.mjs`.
+**`company.json` is the only place the legal entity is written down.** Name,
+registered address, tax number, registry number, date of registration and
+contact mailbox live there, and `gen_company.py` lays them out across the
+site:
 
-`checks/identity.mjs` now holds the four values in one `WANT` object and the
-retired ones in `GONE`, and reads every served page in all four languages: nothing
-from `GONE` may survive, every `mailto:` href must equal its own link text
-(they are separate strings in the code), and every form must post to the
-current address. Change the company and this is the file that says whether the
-change landed everywhere.
+```
+python3 gen_company.py          # write them out
+python3 gen_company.py --check  # compare, change nothing
+node build.mjs && python3 gen_invest.py
+```
+
+The pieces it owns are fenced off in `src/index.html` with
+`<!-- company:about -->`, `company:terms`, `company:privacy`,
+`company:footer` and `/* company:ld */`. Editing inside a fence is wasted
+work. It also rewrites the registered city in `deck/deck.html` and the
+investor draft, `gen_invest.py` reads `company.json` for its own footer, and
+`checks/identity.mjs` reads it to know what the pages must say.
+
+This exists because of what happened without it. The company is registered in
+**Budva**, and for months every page of the site said Tivat: the About page,
+Terms, Privacy, the footer, the structured data, both investor pages, the
+deck and the draft. Nine places, one wrong fact, and no check could see it,
+because there was nothing to compare a page against. The pitch PDF is built
+from `deck.html` and gitignored, so it does not go stale in the repository,
+but a copy already sent to someone does: rebuild it with `node deck/mkpdf.mjs`.
+
+The English string is the dictionary key, so a changed registry number
+changes the key and the translation silently falls back to English.
+`gen_company.py` refuses to finish quietly when that happens: it checks every
+string it emits against all three dictionaries and names the ones with no
+translation.
+
+`checks/identity.mjs` reads `company.json`, keeps the retired values in
+`GONE`, and reads every served page in all four languages: nothing from
+`GONE` may survive (Tivat is in that list now), every page that carries legal
+detail must carry all of it, every `mailto:` href must equal its own link
+text (they are separate strings in the code), and every form must post to the
+current address.
+
+What the registry extract does **not** prove is listed in `notConfirmed` in
+`company.json`: VAT registration (a PIB is not a VAT number), bank details,
+any hospitality or manufacturing licence, insurance on the residences, and
+residence permits. The registered activity is 6210, computer programming.
+None of that may be claimed on the site without its own evidence.
 
 The mailbox is also the one thing the site says about a third party it cannot
 check: `/privacy/` names the mail provider. Confirm that line still describes

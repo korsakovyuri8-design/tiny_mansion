@@ -18,6 +18,15 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 with contextlib.redirect_stdout(io.StringIO()):
     M = runpy.run_path(os.path.join(ROOT, 'club.py'))
 
+# Реквизиты берутся из company.json, как и на самом сайте: иначе город
+# регистрации правится в одном месте и остаётся старым в другом.
+import json
+CO = json.load(io.open(os.path.join(ROOT, 'company.json'), encoding='utf-8'))
+LEGAL = CO['legalName']
+CITY = {'en': CO['city'], 'ru': 'Будва', 'sr': CO['city'], 'tr': CO['city']}
+COUNTRY = {'en': CO['country'], 'ru': 'Черногория', 'sr': 'Crna Gora', 'tr': 'Karadağ'}
+PIB = '%s %s' % (CO['taxIdLabel'], CO['taxId'])
+
 ONBOARD   = M['ONBOARDING']
 OCC       = M['OCC']
 TARGET    = M['TARGET']
@@ -856,17 +865,17 @@ def page(lang):
             'değil. Rezidans görselleri render: hiçbir ev üretim şartnamesine göre '
             'yapılmadı.')),
         t(T('Условия участия обсуждаются индивидуально и оформляются документами, '
-            'подготовленными с юристом. Tiny Mansion это проект Korsakov Group d.o.o., '
-            'Тиват, Черногория.',
+            'подготовленными с юристом. Tiny Mansion это проект %s, %s, %s, %s.'
+            % (LEGAL, CITY['ru'], COUNTRY['ru'], PIB),
             'Terms are agreed individually and set out in documents prepared with a '
-            'lawyer. Tiny Mansion is a project of Korsakov Group d.o.o., Tivat, '
-            'Montenegro.',
+            'lawyer. Tiny Mansion is a project of %s, %s, %s, %s.'
+            % (LEGAL, CITY['en'], COUNTRY['en'], PIB),
             'Uslovi učešća se dogovaraju pojedinačno i uređuju dokumentima '
-            'pripremljenim sa advokatom. Tiny Mansion je projekat Korsakov Group '
-            'd.o.o., Tivat, Crna Gora.',
+            'pripremljenim sa advokatom. Tiny Mansion je projekat društva %s, %s, %s, %s.'
+            % (LEGAL, CITY['sr'], COUNTRY['sr'], PIB),
             'Katılım koşulları tek tek kararlaştırılıyor ve avukatla hazırlanan '
-            'belgelerle düzenleniyor. Tiny Mansion, Korsakov Group d.o.o. (Tivat, '
-            'Karadağ) projesidir.'))))
+            'belgelerle düzenleniyor. Tiny Mansion, %s (%s, %s, %s) projesidir.'
+            % (LEGAL, CITY['tr'], COUNTRY['tr'], PIB)))))
 
     return ''.join(out)
 

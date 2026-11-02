@@ -21,5 +21,9 @@ export const KEEP = [
   /Yuri Korsakov/g, /Sergei Ermakov/g, /Nana Tabidze/g, /Aleksan Vartapetyan/g,
   /Draft & Craft Bar/g, /Espresso & Cocktail Lounge/g,
   /Espresso bar/g,   /* по-турецки пишется так же, как по-английски */
+  /* Юридический адрес в русской версии намеренно оставлен в том виде,
+     в каком он записан в реестре: это реквизит, а не фраза. */
+  /Bjelastica 6/g, /Budva/g, /Montenegro/g, /KORSAKOV GROUP DOO/g,
+  /\bPIB\b/g, /\bCRPS\b/g, /\bDOO\b/g, /d\.o\.o\./g,
 ];
 export const strip = t => KEEP.reduce((s, r) => s.replace(r, ''), t);

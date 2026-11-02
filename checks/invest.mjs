@@ -18,7 +18,10 @@ const PAGES = [
    не совпадёт с записанным здесь именем модели. */
 /* Длинное имя стирается раньше короткого: иначе «Grand Residence 24ft»
    теряет свой хвост на правиле для «Residence 24ft» и оставляет «Grand». */
+/* Реквизиты в русской версии стоят латиницей намеренно: PIB это
+   номер из реестра, а не слово. */
 const KEEP = [/Tiny Mansion/gi, /Korsakov Group(\s+d\.o\.o\.)?/gi,
+  /\bPIB\b/g, /\bCRPS\b/g, /Budva/gi, /Bjelastica 6/gi,
   /Grand Residence 24ft/gi, /Residence 2\dft/gi, /\bRU\b|\bEN\b|\bSR\b|\bTR\b/g, /d\.o\.o\./gi, /[\w.+-]+@[\w.-]+/g,
   /\bPMS\b/gi, /\bI{1,3}V?\b/g];
 

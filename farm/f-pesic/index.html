@@ -37,7 +37,7 @@
   <!-- Structured data. writeJsonLd() fills this from what the page actually
        shows, so the machine-readable copy cannot drift away from the visible
        one, and the build bakes the right graph into every static file. -->
-  <script type="application/ld+json" id="ld-graph">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tinymansion.co/#org","name":"Tiny Mansion","url":"https://tinymansion.co/","logo":"https://tinymansion.co/og.jpg","description":"Off-grid residences on working farms, and mobile bars, coffee units and salons.","address":{"@type":"PostalAddress","addressLocality":"Tivat","addressCountry":"ME"},"parentOrganization":{"@id":"https://korsakovgroup.com/#org"},"founder":[{"@id":"https://tinymansion.co/#yuri"},{"@id":"https://tinymansion.co/#sergei"}]},{"@type":"Organization","@id":"https://korsakovgroup.com/#org","name":"Korsakov Group","legalName":"Korsakov Group d.o.o.","url":"https://korsakovgroup.com/","address":{"@type":"PostalAddress","addressLocality":"Tivat","addressCountry":"ME"},"sameAs":["https://www.linkedin.com/company/korsakov-group/"],"subOrganization":{"@id":"https://tinymansion.co/#org"}},{"@type":"Person","@id":"https://tinymansion.co/#yuri","name":"Yuri Korsakov","jobTitle":"Founder","worksFor":{"@id":"https://korsakovgroup.com/#org"},"sameAs":["https://www.linkedin.com/in/yuri-korsakov"]},{"@type":"Person","@id":"https://tinymansion.co/#sergei","name":"Sergei Ermakov","jobTitle":"Co-founder","worksFor":{"@id":"https://korsakovgroup.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tinymansion.co/"},{"@type":"ListItem","position":2,"name":"Montenegro","item":"https://tinymansion.co/country/montenegro/"},{"@type":"ListItem","position":3,"name":"Household Pešić","item":"https://tinymansion.co/farm/f-pesic/"}]}]}</script>
+  <script type="application/ld+json" id="ld-graph">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tinymansion.co/#org","name":"Tiny Mansion","url":"https://tinymansion.co/","logo":"https://tinymansion.co/og.jpg","description":"Off-grid residences on working farms, and mobile bars, coffee units and salons.","address":{"@type":"PostalAddress","streetAddress":"Bjelastica 6","postalCode":"85310","addressLocality":"Budva","addressCountry":"ME"},"parentOrganization":{"@id":"https://korsakovgroup.com/#org"},"founder":[{"@id":"https://tinymansion.co/#yuri"},{"@id":"https://tinymansion.co/#sergei"}]},{"@type":"Organization","@id":"https://korsakovgroup.com/#org","name":"Korsakov Group","legalName":"KORSAKOV GROUP DOO","url":"https://korsakovgroup.com/","email":"yuri@korsakovgroup.com","address":{"@type":"PostalAddress","streetAddress":"Bjelastica 6","postalCode":"85310","addressLocality":"Budva","addressCountry":"ME"},"taxID":"04438256","identifier":{"@type":"PropertyValue","propertyID":"Montenegro CRPS","value":"5-0139388/001"},"foundingDate":"2026-10-22","sameAs":["https://www.linkedin.com/company/korsakov-group/"],"subOrganization":{"@id":"https://tinymansion.co/#org"}},{"@type":"Person","@id":"https://tinymansion.co/#yuri","name":"Yuri Korsakov","jobTitle":"Founder","worksFor":{"@id":"https://korsakovgroup.com/#org"},"sameAs":["https://www.linkedin.com/in/yuri-korsakov"]},{"@type":"Person","@id":"https://tinymansion.co/#sergei","name":"Sergei Ermakov","jobTitle":"Co-founder","worksFor":{"@id":"https://korsakovgroup.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tinymansion.co/"},{"@type":"ListItem","position":2,"name":"Montenegro","item":"https://tinymansion.co/country/montenegro/"},{"@type":"ListItem","position":3,"name":"Household Pešić","item":"https://tinymansion.co/farm/f-pesic/"}]}]}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -2885,7 +2885,7 @@
             <p>So we built the other thing. A residence engineered like a yacht, registered as a vehicle, able to run a full week with no power, water or drainage connected to it. It stands on a farm for a season and then it goes somewhere else.</p>
             <p>We don't own land and don't intend to. Across Europe there are farms with owners, with land, and with almost no income, and they are better places to wake up than anything we could buy. We work with them instead.</p>
             <p>The first twenty-five residences deploy across Montenegro from Q1 2027: the mountains of the north, the wine country in the middle, and a small number of coastal sites in the south. Croatia follows, then further afield.</p>
-            <p>Tiny Mansion is a project of Korsakov Group d.o.o., a holding company registered in Tivat, Montenegro.</p>
+            <!-- company:about --><p>Tiny Mansion is a project of Korsakov Group d.o.o., a company registered in Budva, Montenegro.</p><!-- /company:about -->
           </div>
 
           <hr class="rule" style="margin:64px 0 48px;">
@@ -2942,7 +2942,18 @@
           <h1 class="page-title serif" style="margin-bottom:34px;">Terms</h1>
 
           <h2 class="serif">Who you are dealing with</h2>
-          <p>Korsakov Group d.o.o., registered in Tivat, Montenegro. Email: <a href="mailto:yuri@korsakovgroup.com" style="text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 26px;">yuri@korsakovgroup.com</a>.</p>
+          <!-- company:terms -->
+          <p>Tiny Mansion is a project of Korsakov Group d.o.o., a limited liability company registered in Montenegro.</p>
+          <dl class="res-specs" style="max-width:none;">
+            <div class="res-spec"><dt>Registered office</dt><dd>Bjelastica 6, 85310 Budva, Montenegro</dd></div>
+            <div class="res-spec"><dt>Company registration number (CRPS)</dt><dd>5-0139388/001</dd></div>
+            <div class="res-spec"><dt>Tax identification number (PIB)</dt><dd>04438256</dd></div>
+            <div class="res-spec"><dt>Date of registration</dt><dd>22 October 2026</dd></div>
+            <div class="res-spec"><dt>Contact</dt><dd><a href="mailto:yuri@korsakovgroup.com" style="text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 26px;">yuri@korsakovgroup.com</a></dd></div>
+          </dl>
+          <p class="fineprint" style="margin-top:26px;">These details are taken from a CRPS extract dated 29 October 2026. The entry as it stands today can be looked up by tax number in the Montenegrin business register.</p>
+          <p style="margin-top:14px;"><a href="https://irms.tax.gov.me/public/search-register/business-entities">Montenegro business register</a></p>
+          <!-- /company:terms -->
 
           <h2 class="serif">Enquiries and bookings</h2>
           <p>Nothing on this site is a booking or an offer of one. Sending the form registers your interest and starts a conversation by email. Rates shown are indicative and are not confirmed until booking opens.</p>
@@ -2974,10 +2985,10 @@
         <div class="section-pad prose">
           <h1 class="page-title serif" style="margin-bottom:34px;">Privacy</h1>
 
-          <p>Korsakov Group d.o.o., Tivat, Montenegro, <a href="mailto:yuri@korsakovgroup.com" style="text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 26px;">yuri@korsakovgroup.com</a>, decides how your data is used on this site.</p>
+          <!-- company:privacy --><p>Korsakov Group d.o.o., Bjelastica 6, 85310 Budva, Montenegro, <a href="mailto:yuri@korsakovgroup.com" style="text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 26px;">yuri@korsakovgroup.com</a>, decides how your data is used on this site.</p><!-- /company:privacy -->
 
           <h2 class="serif">What we collect</h2>
-          <p>Only what you type into a form: your name, your email, and whatever you write in the message. We ask for nothing else and we set no tracking cookies.</p>
+          <p>Only what you type into a form. Both forms ask for your name, your email and a message. The enquiry form also asks which country you are interested in, which unit, and roughly when you would want it; the farm form asks the name of the farm, the country and region it is in, and a website or Instagram. We ask for nothing else and we set no tracking cookies.</p>
 
           <h2 class="serif">What we do with it</h2>
           <p>We answer you, and we write to you when dates open if that is what you asked for. We don't sell your details and we don't add you to anything you didn't ask for.</p>
@@ -3055,7 +3066,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Korsakov Group</span>
+        <!-- company:footer --><span>© 2026 Korsakov Group d.o.o. · Budva, Montenegro · PIB 04438256</span><!-- /company:footer -->
         <a href="mailto:yuri@korsakovgroup.com" style="text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 26px;">yuri@korsakovgroup.com</a>
       </div>
     </div>
@@ -3676,6 +3687,25 @@ function writeJsonLd() {
      превращает один и тот же профиль в два разных адреса. */
   const LINKEDIN_ORG = 'https://www.linkedin.com/company/korsakov-group/';
   const LINKEDIN_YURI = 'https://www.linkedin.com/in/yuri-korsakov';
+  /* Реквизиты собираются сюда из company.json скриптом gen_company.py.
+     Руками не править: правка переживёт ровно до следующего запуска. */
+  /* company:ld */
+  const LEGAL_NAME = 'KORSAKOV GROUP DOO';
+  const TAX_ID = '04438256';
+  const REGISTERED_ON = '2026-10-22';
+  const ADDRESS = {
+    '@type': 'PostalAddress',
+    streetAddress: 'Bjelastica 6',
+    postalCode: '85310',
+    addressLocality: 'Budva',
+    addressCountry: 'ME'
+  };
+  const REGISTRY_ID = {
+    '@type': 'PropertyValue',
+    propertyID: 'Montenegro CRPS',
+    value: '5-0139388/001'
+  };
+  /* /company:ld */
   const graph = [{
     '@type': 'Organization',
     '@id': SITE + '/#org',
@@ -3683,7 +3713,7 @@ function writeJsonLd() {
     url: SITE + '/',
     logo: SITE + '/og.jpg',
     description: 'Off-grid residences on working farms, and mobile bars, coffee units and salons.',
-    address: { '@type': 'PostalAddress', addressLocality: 'Tivat', addressCountry: 'ME' },
+    address: ADDRESS,
     parentOrganization: { '@id': PARENT + '/#org' },
     /* Оба имени стоят на странице «О нас» с теми же ролями: разметка
        повторяет страницу, а не добавляет к ней. */
@@ -3692,9 +3722,15 @@ function writeJsonLd() {
     '@type': 'Organization',
     '@id': PARENT + '/#org',
     name: 'Korsakov Group',
-    legalName: 'Korsakov Group d.o.o.',
+    legalName: LEGAL_NAME,
     url: PARENT + '/',
-    address: { '@type': 'PostalAddress', addressLocality: 'Tivat', addressCountry: 'ME' },
+    email: siteMail(),
+    address: ADDRESS,
+    /* PIB это налоговый номер и не номер НДС: vatID не ставим, потому
+       что регистрации по НДС в выписке нет. */
+    taxID: TAX_ID,
+    identifier: REGISTRY_ID,
+    foundingDate: REGISTERED_ON,
     sameAs: [LINKEDIN_ORG],
     subOrganization: { '@id': SITE + '/#org' }
   }, {

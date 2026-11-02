@@ -8,8 +8,34 @@
 window.DICT = window.DICT || {};
 window.DICT.ru = {
   text: {
-  'Tiny Mansion is a project of Korsakov Group d.o.o., a holding company registered in Tivat, Montenegro.':
-    'Tiny Mansion это проект Korsakov Group d.o.o., холдинговой компании, зарегистрированной в Тивате, Черногория.',
+  'Tiny Mansion is a project of Korsakov Group d.o.o., a company registered in Budva, Montenegro.':
+    'Tiny Mansion это проект компании Korsakov Group d.o.o., зарегистрированной в Будве, Черногория.',
+  'Tiny Mansion is a project of Korsakov Group d.o.o., a limited liability company registered in Montenegro.':
+    'Tiny Mansion это проект компании Korsakov Group d.o.o., общества с ограниченной ответственностью, зарегистрированного в Черногории.',
+  'Registered office':
+    'Юридический адрес',
+  'Bjelastica 6, 85310 Budva, Montenegro':
+    'Bjelastica 6, 85310 Budva, Montenegro',
+  'Company registration number (CRPS)':
+    'Регистрационный номер (CRPS)',
+  'Tax identification number (PIB)':
+    'Налоговый номер (PIB)',
+  'Date of registration':
+    'Дата регистрации',
+  '22 October 2026':
+    '22 октября 2026 года',
+  'Contact':
+    'Контакт',
+  'These details are taken from a CRPS extract dated 29 October 2026. The entry as it stands today can be looked up by tax number in the Montenegrin business register.':
+    'Эти сведения взяты из выписки CRPS от 29 октября 2026 года. Актуальную запись можно проверить по налоговому номеру в реестре предприятий Черногории.',
+  'Montenegro business register':
+    'Реестр предприятий Черногории',
+  'Korsakov Group d.o.o., Bjelastica 6, 85310 Budva, Montenegro,':
+    'Korsakov Group d.o.o., Bjelastica 6, 85310 Budva, Montenegro,',
+  '© 2026 Korsakov Group d.o.o. · Budva, Montenegro · PIB 04438256':
+    '© 2026 Korsakov Group d.o.o. · Будва, Черногория · PIB 04438256',
+  'Only what you type into a form. Both forms ask for your name, your email and a message. The enquiry form also asks which country you are interested in, which unit, and roughly when you would want it; the farm form asks the name of the farm, the country and region it is in, and a website or Instagram. We ask for nothing else and we set no tracking cookies.':
+    'Только то, что вы вписали в форму. Обе формы спрашивают имя, почту и сообщение. Форма заявки спрашивает ещё страну, которая вас интересует, какой юнит и примерно когда; форма для фермеров спрашивает название фермы, страну и регион и ссылку на сайт или Instagram. Больше мы ничего не спрашиваем и не ставим следящих куки.',
   /* Chrome and navigation */
   'Residences': 'Резиденции',
   'Farms': 'Фермы',
@@ -41,7 +67,6 @@ window.DICT.ru = {
   'The financial model': 'Финансовая модель',
   /* First thing a keyboard reaches on every page, so it is chrome too. */
   'Skip to content': 'Перейти к содержимому',
-  '© 2026 Korsakov Group': '© 2026 Korsakov Group',
   'Off-grid residences on working farms. A Korsakov Group project. First deployment Montenegro, Q1 2027.':
     'Автономные резиденции на действующих фермах. Проект Korsakov Group. Первое развёртывание: Черногория, I квартал 2027.',
   'Write to us': 'Напишите нам',
@@ -1407,8 +1432,6 @@ window.DICT.ru = {
 
   /* Terms and privacy */
   'Who you are dealing with': 'С кем вы имеете дело',
-  'Korsakov Group d.o.o., registered in Tivat, Montenegro. Email:':
-    'Korsakov Group d.o.o., зарегистрировано в Тивате, Черногория. Email:',
   'Enquiries and bookings': 'Заявки и бронирование',
   'Nothing on this site is a booking or an offer of one. Sending the form registers your interest and starts a conversation by email. Rates shown are indicative and are not confirmed until booking opens.':
     'Ничто на этом сайте не является бронированием или офертой. Отправка формы фиксирует ваш интерес и начинает переписку по email. Указанные цены ориентировочные и не подтверждены до открытия бронирования.',
@@ -1425,8 +1448,6 @@ window.DICT.ru = {
   'These terms are governed by the law of Montenegro.':
     'Настоящие условия регулируются правом Черногории.',
   'What we collect': 'Что мы собираем',
-  'Only what you type into a form: your name, your email, and whatever you write in the message. We ask for nothing else and we set no tracking cookies.':
-    'Только то, что вы вводите в форму: имя, email и текст сообщения. Больше мы ничего не спрашиваем и не ставим отслеживающих куки.',
   'What we do with it': 'Что мы с этим делаем',
   "We answer you, and we write to you when dates open if that is what you asked for. We don't sell your details and we don't add you to anything you didn't ask for.":
     'Мы отвечаем вам и пишем, когда откроются даты, если вы об этом просили. Мы не продаём ваши данные и не подписываем вас ни на что, о чём вы не просили.',
@@ -1437,7 +1458,6 @@ window.DICT.ru = {
   'Write to': 'Напишите на',
   "and we'll tell you what we hold about you, correct it, or delete it.":
     'и мы расскажем, что о вас храним, исправим это или удалим.',
-  'Korsakov Group d.o.o., Tivat, Montenegro,': 'Korsakov Group d.o.o., Тиват, Черногория,',
   ', decides how your data is used on this site.':
     ' определяет, как используются ваши данные на этом сайте.',
 
