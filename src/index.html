@@ -15,8 +15,14 @@
   <link rel="alternate" hreflang="sr" href="https://tinymansion.co/">
   <link rel="alternate" hreflang="tr" href="https://tinymansion.co/">
   <link rel="alternate" hreflang="x-default" href="https://tinymansion.co/">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!-- Значок сайта. Google берёт его в выдачу и хочет квадрат со стороной,
+       кратной 48: 192 это 48x4. Браузер, который не читает ни одной из этих
+       строк, всё равно запросит /favicon.ico по корню, поэтому .ico лежит
+       рядом и несёт 48, 32 и 16 в одном файле. Все три собраны из
+       logo-tm.png, он же источник для будущих размеров. -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#1A1614">
 
   <meta property="og:type" content="website">
@@ -1942,7 +1948,7 @@ function writeJsonLd() {
     '@id': SITE + '/#org',
     name: 'Tiny Mansion',
     url: SITE + '/',
-    logo: SITE + '/og.jpg',
+    logo: SITE + '/logo-tm-512.png',
     description: 'Mobile bars on an 18ft trailer, built for one owner, and off-grid residences.',
     address: ADDRESS,
     parentOrganization: { '@id': PARENT + '/#org' },

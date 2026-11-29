@@ -15,8 +15,14 @@
   <link rel="alternate" hreflang="sr" href="https://tinymansion.co/thanks/">
   <link rel="alternate" hreflang="tr" href="https://tinymansion.co/thanks/">
   <link rel="alternate" hreflang="x-default" href="https://tinymansion.co/thanks/">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!-- Значок сайта. Google берёт его в выдачу и хочет квадрат со стороной,
+       кратной 48: 192 это 48x4. Браузер, который не читает ни одной из этих
+       строк, всё равно запросит /favicon.ico по корню, поэтому .ico лежит
+       рядом и несёт 48, 32 и 16 в одном файле. Все три собраны из
+       logo-tm.png, он же источник для будущих размеров. -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#1A1614">
 
   <meta property="og:type" content="website">
@@ -37,7 +43,7 @@
   <!-- Structured data. writeJsonLd() fills this from what the page actually
        shows, so the machine-readable copy cannot drift away from the visible
        one, and the build bakes the right graph into every static file. -->
-  <script type="application/ld+json" id="ld-graph">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tinymansion.co/#org","name":"Tiny Mansion","url":"https://tinymansion.co/","logo":"https://tinymansion.co/og.jpg","description":"Mobile bars on an 18ft trailer, built for one owner, and off-grid residences.","address":{"@type":"PostalAddress","streetAddress":"Bjelastica 6","postalCode":"85310","addressLocality":"Budva","addressCountry":"ME"},"parentOrganization":{"@id":"https://korsakovgroup.com/#org"},"founder":[{"@id":"https://tinymansion.co/#yuri"},{"@id":"https://tinymansion.co/#sergei"}]},{"@type":"Organization","@id":"https://korsakovgroup.com/#org","name":"Korsakov Group","legalName":"KORSAKOV GROUP DOO","url":"https://korsakovgroup.com/","email":"yuri@korsakovgroup.com","address":{"@type":"PostalAddress","streetAddress":"Bjelastica 6","postalCode":"85310","addressLocality":"Budva","addressCountry":"ME"},"taxID":"04438256","identifier":{"@type":"PropertyValue","propertyID":"Montenegro CRPS","value":"5-0139388/001"},"foundingDate":"2026-10-22","sameAs":["https://www.linkedin.com/company/korsakov-group/"],"subOrganization":{"@id":"https://tinymansion.co/#org"}},{"@type":"Person","@id":"https://tinymansion.co/#yuri","name":"Yuri Korsakov","jobTitle":"Founder","worksFor":{"@id":"https://korsakovgroup.com/#org"},"sameAs":["https://www.linkedin.com/in/yuri-korsakov"]},{"@type":"Person","@id":"https://tinymansion.co/#sergei","name":"Sergei Ermakov","jobTitle":"Co-founder","worksFor":{"@id":"https://korsakovgroup.com/#org"}}]}</script>
+  <script type="application/ld+json" id="ld-graph">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tinymansion.co/#org","name":"Tiny Mansion","url":"https://tinymansion.co/","logo":"https://tinymansion.co/logo-tm-512.png","description":"Mobile bars on an 18ft trailer, built for one owner, and off-grid residences.","address":{"@type":"PostalAddress","streetAddress":"Bjelastica 6","postalCode":"85310","addressLocality":"Budva","addressCountry":"ME"},"parentOrganization":{"@id":"https://korsakovgroup.com/#org"},"founder":[{"@id":"https://tinymansion.co/#yuri"},{"@id":"https://tinymansion.co/#sergei"}]},{"@type":"Organization","@id":"https://korsakovgroup.com/#org","name":"Korsakov Group","legalName":"KORSAKOV GROUP DOO","url":"https://korsakovgroup.com/","email":"yuri@korsakovgroup.com","address":{"@type":"PostalAddress","streetAddress":"Bjelastica 6","postalCode":"85310","addressLocality":"Budva","addressCountry":"ME"},"taxID":"04438256","identifier":{"@type":"PropertyValue","propertyID":"Montenegro CRPS","value":"5-0139388/001"},"foundingDate":"2026-10-22","sameAs":["https://www.linkedin.com/company/korsakov-group/"],"subOrganization":{"@id":"https://tinymansion.co/#org"}},{"@type":"Person","@id":"https://tinymansion.co/#yuri","name":"Yuri Korsakov","jobTitle":"Founder","worksFor":{"@id":"https://korsakovgroup.com/#org"},"sameAs":["https://www.linkedin.com/in/yuri-korsakov"]},{"@type":"Person","@id":"https://tinymansion.co/#sergei","name":"Sergei Ermakov","jobTitle":"Co-founder","worksFor":{"@id":"https://korsakovgroup.com/#org"}}]}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -1942,7 +1948,7 @@ function writeJsonLd() {
     '@id': SITE + '/#org',
     name: 'Tiny Mansion',
     url: SITE + '/',
-    logo: SITE + '/og.jpg',
+    logo: SITE + '/logo-tm-512.png',
     description: 'Mobile bars on an 18ft trailer, built for one owner, and off-grid residences.',
     address: ADDRESS,
     parentOrganization: { '@id': PARENT + '/#org' },

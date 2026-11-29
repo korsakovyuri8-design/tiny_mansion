@@ -362,6 +362,36 @@ The mailbox is also the one thing the site says about a third party it cannot
 check: `/privacy/` names the mail provider. Confirm that line still describes
 the truth whenever the mailbox moves.
 
+## The icon in a search result
+
+The small round icon Google puts beside a result is the site's favicon, and
+it was a line drawing of a house, left over from when the site sold
+residences. It is the TM monogram now.
+
+`logo-tm.png` is the source, 864px square: the monogram trimmed out of the
+artwork and set on the brand cream with a little room around it. Everything
+else is cut from that file, so a new size is one command and never a
+redraw:
+
+```
+convert logo-tm.png -resize 192x192 -strip favicon.png
+convert logo-tm.png -resize 180x180 -strip apple-touch-icon.png
+convert logo-tm.png -define icon:auto-resize=48,32,16 -strip favicon.ico
+convert logo-tm.png -resize 512x512 -strip logo-tm-512.png
+```
+
+Why those sizes. Google asks for a square whose side is a multiple of 48px,
+so the PNG is 192 (48x4) rather than the 512 it used to be, which is not.
+180 is what Apple's home screen wants. The `.ico` carries 48, 32 and 16 in
+one file because a browser asks for `/favicon.ico` at the root whether or
+not the page says to, and that request was a 404 before. `logo-tm-512.png`
+is the `logo` in the structured data, which used to point at `og.jpg`: that
+is the sharing photograph, not a logo, and Google reads this field for a
+knowledge panel.
+
+A changed favicon does not appear in search the moment it is deployed.
+Google fetches it on its own schedule, and it can be days or weeks.
+
 ## The contact address
 
 `siteMail()` is the only place it is written. Everywhere it appears on the
