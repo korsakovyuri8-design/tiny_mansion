@@ -8,6 +8,25 @@
 window.DICT = window.DICT || {};
 window.DICT.ru = {
   text: {
+  /* Лента «Как это работает в мире», восемь проектов, ноябрь 2026 */
+  "USA · Beer bar": "США · Пивной бар",
+  "USA · Pub": "США · Паб",
+  "USA, Chicago · Pub": "США, Чикаго · Паб",
+  "Ireland · Pub": "Ирландия · Паб",
+  "Canada · Coffee": "Канада · Кофейня",
+  "Italy, Canada · Wine": "Италия, Канада · Вино",
+  "Europe · Brand": "Европа · Бренд",
+  "USA · Hotel": "США · Отель",
+  "Two friends started by restoring old panel trucks and pickups in San Diego. By 2023 the brand had 100+ licensees.": "Два друга начали с реставрации старых фургонов и пикапов в Сан-Диего. К 2023 году у бренда было больше 100 лицензиатов.",
+  "Two lads from Doolin hand-built a mobile pub that recreates the pubs they grew up with.": "Двое ирландцев из Дулина своими руками построили передвижной паб, воссоздав атмосферу пабов своего детства.",
+  "Two families dreamed up a pub at the kitchen table and built it themselves: taps, fireplace, heat and AC.": "Две семьи придумали паб за кухонным столом и построили его сами: пивные краны, камин, отопление и кондиционер.",
+  "Jonny McGeough took a battered festival caravan and turned it into a cottage-style Irish pub.": "Джонни Макгью взял потрёпанный фестивальный караван и превратил его в ирландский коттедж-паб.",
+  "A 22-ft coffee barn. The La Marzocco inside runs on batteries, no generator.": "Кофейня в виде амбара длиной 22 фута. Профессиональная La Marzocco внутри работает от аккумуляторов, без генератора.",
+  "An Italian winery turned a 16-ft Airstream into a tasting bar for festivals and corporate events.": "Итальянская винодельня превратила 16-футовый Airstream в дегустационный бар для фестивалей и корпоративов.",
+  "For its 100th birthday Aperol built a bar on a Piaggio Ape and sent it touring Europe’s streets.": "К своему 100-летию Aperol собрал бар на Piaggio Ape и отправил его по улицам Европы.",
+  "The hotel commissioned a draft beer trailer in its own branding to serve guests outdoors.": "Отель заказал пивной бар-трейлер в своём фирменном стиле для обслуживания гостей на улице.",
+  "Project story": "История проекта",
+  "Real projects. Founders’ stories and builders’ case studies, checked November 2026.": "Реальные проекты. Истории основателей и материалы изготовителей, проверено в ноябре 2026.",
   /* Галерея юнитов, декабрь 2026 */
   "Built to order": "Под заказ",
   "What yours could look like": "Каким может быть ваш",

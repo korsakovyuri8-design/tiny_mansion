@@ -89,7 +89,7 @@ one.
 | First screen | The one sentence: a bar that moves with the season | Owner's brief, verbatim |
 | The format | Five lines, ending in the only figure of ours on the site | Owner's brief, the price set by the owner on 30 November 2026 |
 | What yours could look like | Six renders of units, full width, no copy | Images already in the repository |
-| How this works in the world | Six cards in a strip you push sideways | Owner's research dossier, public sources |
+| How this works in the world | Eight named projects in a strip you push sideways, each linking out to its own source | Owner's research, November 2026 |
 | Why it is interesting | Two columns, owners and investors | Owner's brief, verbatim |
 | Two ways to work | Buy and run it, or we launch it for a share | Owner's brief, verbatim |
 | How it goes | Four steps, one line each | Owner's brief, verbatim |
@@ -121,17 +121,28 @@ three above 820px, with the line that they are renders under it. Its alt
 text was already written and already translated: those images were on the
 unit pages before the rebuild, and the dictionaries kept every string.
 
-**Other companies' names appear as text and nothing else.** Aperol, Tap
-Truck, Poptop, Moët & Chandon, Airstream: no logos, no images, no colours
-of theirs. They are in `KEEP` in `checks/keep.mjs` so the translation
-checks stop asking why they are still in Latin on a Russian page.
+**Other companies' names appear as text and nothing else.** Tap Truck, The
+Wandering Druid, Pull Up Pubs, The Hidden Naggin, Hayloft Cafe, Masi Wines,
+Aperol, Treehouse Hotel: no logos, no photographs of theirs, none of their
+colours. Where a photograph would go there is a flat colour plate carrying
+the name in our own typeface, the colour coming from a `--plate` custom
+property set per card in the markup. Every one of the eight is dark enough
+to carry cream text at AA, which `checks/contrast.mjs` re-checks. The names
+are in `KEEP` in `checks/keep.mjs` so the translation checks stop asking why
+they are still in Latin on a Russian page.
 
-The 597 in the UK card is the number of **listings** on one marketplace,
-Poptop, not the number of companies. The card says "597 of them listed on
-Poptop alone" for that reason; do not shorten it to "597 horsebox bars".
+Each card ends in a **Project story** link to that project's own page,
+`target="_blank" rel="noopener"`. `internalPath()` returns null for anything
+with `target="_blank"`, so the router leaves those clicks to the browser.
+Those eight addresses are the one thing on the site nobody here controls: a
+project that closes or moves takes its link with it. Check them when the
+date under the strip starts to look old.
 
-The line under the strip, "Public sources, November 2026", is a date on the
-reading, not on the facts. Move it when the cards are checked again.
+The line under the strip is a date on the reading, not on the facts.
+
+Straight after the strip, before the fine print, is the **Talk about your
+bar** button. The examples are the strongest part of the page and the point
+is to catch a reader there rather than make them scroll on.
 
 ## The price
 
@@ -523,11 +534,17 @@ them. Read a failure here twice before believing it.
   the switcher still offers four, because the two extra languages are
   already written and paid for. Say the word and the switcher drops to two
   without losing a single dictionary.
-- The six cards in the strip were read off public sources in November 2026
-  and the line under them says so. They are other people's claims, mostly
-  self-reported (Tap Truck's "60+ locations" is its own count, the 597 is
-  Poptop's listing count). Re-read them before the date on that line looks
-  old.
+- The eight cards in the strip are other people's claims about themselves,
+  taken from their own sites and from their builders' case studies. Tap
+  Truck's "100+ licensees by 2023" is the figure in a founder interview, not
+  an audited one. Read them again before the date under the strip looks old.
+- **The eight outbound links in the examples strip were never opened from
+  this repository.** The network this site is built in reaches
+  tinymansion.co and nothing else, so every one of them went in on the
+  owner's word. The line under the strip says the projects were checked in
+  November 2026, which is the owner's claim, not a check made here. Open
+  all eight before that line is a year old, and whenever one of those
+  businesses looks like it has moved or closed.
 - `analytics.js` needs an account: fill in `SRC` and `ID`.
 - FormSubmit needs its one-time activation: send the form once from the
   live site and confirm the email it sends back, or submissions are not

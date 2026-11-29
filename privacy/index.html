@@ -971,22 +971,50 @@
     .world-strip::-webkit-scrollbar { height: 3px; }
     .world-strip::-webkit-scrollbar-thumb { background: rgba(247,243,237,0.3); }
     .world-card {
-      flex: 0 0 78%; scroll-snap-align: start; min-height: 220px;
-      background: #241F1C; padding: clamp(22px, 3vw, 32px);
-      display: flex; flex-direction: column; gap: 14px;
+      flex: 0 0 82%; scroll-snap-align: start;
+      background: #241F1C; padding: clamp(22px, 3vw, 30px);
+      display: flex; flex-direction: column; gap: 16px;
     }
-    @media (min-width: 620px) { .world-card { flex-basis: 46%; } }
-    @media (min-width: 1000px) { .world-card { flex-basis: 30%; } }
-    @media (min-width: 1400px) { .world-card { flex-basis: 23%; } }
+    @media (min-width: 620px) { .world-card { flex-basis: 48%; } }
+    @media (min-width: 1000px) { .world-card { flex-basis: 33%; } }
+    @media (min-width: 1400px) { .world-card { flex-basis: 25%; } }
     .world-where {
       font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
       color: #C7A96B;
     }
+
+    /* Вместо чужой фотографии цветная плашка с названием, набранным нашим
+       шрифтом: ни снимок, ни знак чужого бренда на сайт не попадает.
+       Цвет приходит из разметки, по одному на проект, и каждый проверен
+       на контраст с кремовой подписью. */
+    .world-plate {
+      background: var(--plate, #2A2522);
+      aspect-ratio: 16 / 9; display: flex; align-items: center;
+      justify-content: center; padding: 16px 18px; text-align: center;
+    }
+    .world-name {
+      font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.1;
+      color: var(--bg-cream); letter-spacing: -0.01em;
+    }
+
+    /* Ссылка наружу прижата к низу карточки, иначе у карточек с короткой
+       историей она уезжает вверх и ряд перестаёт читаться рядом. */
+    .world-link { align-self: center; margin-top: auto; }
+
+    .world-after {
+      display: flex; flex-direction: column; align-items: center; gap: 22px;
+      padding-top: 10px;
+    }
+    .btn-solid-light { background: var(--bg-cream); color: var(--ink); border-color: var(--bg-cream); }
+    .btn-solid-light:hover { background: #C7A96B; border-color: #C7A96B; color: var(--ink); }
     .world-card p {
       font-family: var(--font-serif); font-size: clamp(1.25rem, 1.8vw, 1.6rem);
       line-height: 1.42; color: rgba(247,243,237,0.88);
     }
-    .world-note { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(247,243,237,0.45); }
+    .world-note {
+      font-size: 13px; line-height: 1.7; color: rgba(247,243,237,0.5);
+      max-width: 60ch; text-align: center;
+    }
 
     /* ---------- why it is interesting ---------- */
     .why { padding: var(--band) 0 0; }
@@ -1240,7 +1268,11 @@
         </div>
       </section>
 
-      <!-- 3. HOW IT WORKS ELSEWHERE -->
+      <!-- 3. HOW IT WORKS ELSEWHERE
+           Чужие проекты. Ни одного чужого снимка и ни одного чужого знака:
+           вместо фотографии цветная плашка с названием, набранным нашим
+           шрифтом. Ссылка ведёт к первоисточнику, за который отвечает его
+           владелец, а не мы. -->
       <section class="world">
         <div class="container">
           <div class="section-head reveal">
@@ -1249,33 +1281,74 @@
           </div>
         </div>
         <div class="world-strip reveal d1" id="world-strip">
-          <article class="world-card">
-            <span class="world-where">Italy, Europe</span>
-            <p>Aperol marked its 100th birthday with a Piaggio Ape bar touring Europe’s streets.</p>
+          <article class="world-card reveal">
+            <span class="world-where">USA · Beer bar</span>
+            <div class="world-plate" style="--plate: #8A5A2B">
+              <span class="world-name serif" lang="en">Tap Truck</span>
+            </div>
+            <p>Two friends started by restoring old panel trucks and pickups in San Diego. By 2023 the brand had 100+ licensees.</p>
+            <a class="btn btn-light world-link" href="https://www.starterstory.com/stories/tap-truck-usa-66acc9ad-ff0d-4995-9bdd-8b1d53a72782" target="_blank" rel="noopener">Project story</a>
           </article>
-          <article class="world-card">
-            <span class="world-where">USA</span>
-            <p>Since 2016 Tap Truck has turned vintage pickups into beer bars, now in 60+ locations by its own count.</p>
+          <article class="world-card reveal d1">
+            <span class="world-where">USA · Pub</span>
+            <div class="world-plate" style="--plate: #2E4739">
+              <span class="world-name serif" lang="en">The Wandering Druid</span>
+            </div>
+            <p>Two lads from Doolin hand-built a mobile pub that recreates the pubs they grew up with.</p>
+            <a class="btn btn-light world-link" href="https://www.wanderingdruid.com/" target="_blank" rel="noopener">Project story</a>
           </article>
-          <article class="world-card">
-            <span class="world-where">UK</span>
-            <p>The horsebox bar is a wedding classic: 597 of them listed on Poptop alone.</p>
+          <article class="world-card reveal d2">
+            <span class="world-where">USA, Chicago · Pub</span>
+            <div class="world-plate" style="--plate: #6B2F33">
+              <span class="world-name serif" lang="en">Pull Up Pubs</span>
+            </div>
+            <p>Two families dreamed up a pub at the kitchen table and built it themselves: taps, fireplace, heat and AC.</p>
+            <a class="btn btn-light world-link" href="https://www.pulluppubs.com/" target="_blank" rel="noopener">Project story</a>
           </article>
-          <article class="world-card">
-            <span class="world-where">USA</span>
-            <p>Moët &amp; Chandon pours from silver Airstreams at tournaments and parties.</p>
+          <article class="world-card reveal">
+            <span class="world-where">Ireland · Pub</span>
+            <div class="world-plate" style="--plate: #3A5A4A">
+              <span class="world-name serif" lang="en">The Hidden Naggin</span>
+            </div>
+            <p>Jonny McGeough took a battered festival caravan and turned it into a cottage-style Irish pub.</p>
+            <a class="btn btn-light world-link" href="https://thehiddennaggin.com/" target="_blank" rel="noopener">Project story</a>
           </article>
-          <article class="world-card">
-            <span class="world-where">The Alps</span>
-            <p>Après-ski bars arrive at the lift on a trailer and unfold on the spot.</p>
+          <article class="world-card reveal d1">
+            <span class="world-where">Canada · Coffee</span>
+            <div class="world-plate" style="--plate: #8A5C30">
+              <span class="world-name serif" lang="en">Hayloft Cafe</span>
+            </div>
+            <p>A 22-ft coffee barn. The La Marzocco inside runs on batteries, no generator.</p>
+            <a class="btn btn-light world-link" href="https://www.hayloftcafeyyc.ca/espresso-bars" target="_blank" rel="noopener">Project story</a>
           </article>
-          <article class="world-card">
-            <span class="world-where">USA</span>
-            <p>Hotels add a branded bar trailer as a second outlet.</p>
+          <article class="world-card reveal d2">
+            <span class="world-where">Italy, Canada · Wine</span>
+            <div class="world-plate" style="--plate: #5B2B3A">
+              <span class="world-name serif" lang="en">Masi Wines</span>
+            </div>
+            <p>An Italian winery turned a 16-ft Airstream into a tasting bar for festivals and corporate events.</p>
+            <a class="btn btn-light world-link" href="https://customairstream.com/project/masi-wines/" target="_blank" rel="noopener">Project story</a>
+          </article>
+          <article class="world-card reveal">
+            <span class="world-where">Europe · Brand</span>
+            <div class="world-plate" style="--plate: #9C4421">
+              <span class="world-name serif" lang="en">Aperol</span>
+            </div>
+            <p>For its 100th birthday Aperol built a bar on a Piaggio Ape and sent it touring Europe’s streets.</p>
+            <a class="btn btn-light world-link" href="https://www.vsveicolispeciali.com/en/street-food-truck/italian-cocktail-bar-van-aperol-piaggio-ape/" target="_blank" rel="noopener">Project story</a>
+          </article>
+          <article class="world-card reveal d1">
+            <span class="world-where">USA · Hotel</span>
+            <div class="world-plate" style="--plate: #38505E">
+              <span class="world-name serif" lang="en">Treehouse Hotel</span>
+            </div>
+            <p>The hotel commissioned a draft beer trailer in its own branding to serve guests outdoors.</p>
+            <a class="btn btn-light world-link" href="https://www.hudsontrailerco.com/work/treehouse-sunnyvale" target="_blank" rel="noopener">Project story</a>
           </article>
         </div>
-        <div class="container">
-          <p class="world-note">Public sources, November 2026</p>
+        <div class="container world-after">
+          <a class="btn btn-solid-light" href="#talk">Talk about your bar</a>
+          <p class="world-note">Real projects. Founders’ stories and builders’ case studies, checked November 2026.</p>
         </div>
       </section>
 

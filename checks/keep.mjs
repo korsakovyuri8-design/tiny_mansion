@@ -25,6 +25,9 @@ export const KEEP = [
      только названия, без логотипов, и в переводе они не меняются. */
   /Aperol/g, /Piaggio Ape/g, /Tap Truck/g, /Poptop/g, /Moët & Chandon/g,
   /Airstream/g, /WhatsApp/g, /Telegram/g,
+  /The Wandering Druid/g, /Pull Up Pubs/g, /The Hidden Naggin/g,
+  /Hayloft Cafe/g, /Masi Wines/g, /Treehouse Hotel/g,
+  /Jonny McGeough/g, /San Diego/g, /Doolin/g,
   /* Коды валют и латинские названия стран-источников остаются как есть. */
   /\bGEL\b/g, /\bAMD\b/g, /\bAZN\b/g, /\bUZS\b/g,
   /* Юридический адрес в русской версии намеренно оставлен в том виде,

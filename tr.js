@@ -8,6 +8,25 @@
 window.DICT = window.DICT || {};
 window.DICT.tr = {
   text: {
+    /* Лента «Как это работает в мире», восемь проектов, ноябрь 2026 */
+    "USA · Beer bar": "ABD · Bira barı",
+    "USA · Pub": "ABD · Pub",
+    "USA, Chicago · Pub": "ABD, Chicago · Pub",
+    "Ireland · Pub": "İrlanda · Pub",
+    "Canada · Coffee": "Kanada · Kahve",
+    "Italy, Canada · Wine": "İtalya, Kanada · Şarap",
+    "Europe · Brand": "Avrupa · Marka",
+    "USA · Hotel": "ABD · Otel",
+    "Two friends started by restoring old panel trucks and pickups in San Diego. By 2023 the brand had 100+ licensees.": "İki arkadaş San Diego’da eski panelvanları ve kamyonetleri restore ederek başladı. 2023’e gelindiğinde markanın 100’den fazla lisanslı iş ortağı vardı.",
+    "Two lads from Doolin hand-built a mobile pub that recreates the pubs they grew up with.": "Doolin’li iki İrlandalı, çocukluklarının pub atmosferini yeniden kuran gezici bir pub’ı kendi elleriyle yaptı.",
+    "Two families dreamed up a pub at the kitchen table and built it themselves: taps, fireplace, heat and AC.": "İki aile mutfak masasında bir pub tasarladı ve kendileri yaptı: bira muslukları, şömine, ısıtma ve klima.",
+    "Jonny McGeough took a battered festival caravan and turned it into a cottage-style Irish pub.": "Jonny McGeough yıpranmış bir festival karavanını alıp kır evi tarzında bir İrlanda pub’ına dönüştürdü.",
+    "A 22-ft coffee barn. The La Marzocco inside runs on batteries, no generator.": "22 fitlik ahır biçiminde bir kahve dükkânı. İçindeki profesyonel La Marzocco jeneratörsüz, akülerle çalışıyor.",
+    "An Italian winery turned a 16-ft Airstream into a tasting bar for festivals and corporate events.": "İtalyan bir şarap üreticisi 16 fitlik bir Airstream’i festivaller ve kurumsal etkinlikler için tadım barına çevirdi.",
+    "For its 100th birthday Aperol built a bar on a Piaggio Ape and sent it touring Europe’s streets.": "Aperol 100. yılı için Piaggio Ape üzerine bir bar kurdu ve Avrupa sokaklarına yolladı.",
+    "The hotel commissioned a draft beer trailer in its own branding to serve guests outdoors.": "Otel, konuklara açık havada servis için kendi kurumsal kimliğinde bir fıçı bira römorku ısmarladı.",
+    "Project story": "Projenin hikâyesi",
+    "Real projects. Founders’ stories and builders’ case studies, checked November 2026.": "Gerçek projeler. Kurucuların anlatımları ve üreticilerin örnek çalışmaları, Kasım 2026’da kontrol edildi.",
     /* Галерея юнитов, декабрь 2026 */
     "Built to order": "Siparişe göre",
     "What yours could look like": "Sizinki nasıl görünebilir",

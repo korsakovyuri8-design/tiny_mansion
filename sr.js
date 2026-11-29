@@ -8,6 +8,25 @@
 window.DICT = window.DICT || {};
 window.DICT.sr = {
   text: {
+    /* Лента «Как это работает в мире», восемь проектов, ноябрь 2026 */
+    "USA · Beer bar": "SAD · Pivski bar",
+    "USA · Pub": "SAD · Pab",
+    "USA, Chicago · Pub": "SAD, Čikago · Pab",
+    "Ireland · Pub": "Irska · Pab",
+    "Canada · Coffee": "Kanada · Kafe",
+    "Italy, Canada · Wine": "Italija, Kanada · Vino",
+    "Europe · Brand": "Evropa · Brend",
+    "USA · Hotel": "SAD · Hotel",
+    "Two friends started by restoring old panel trucks and pickups in San Diego. By 2023 the brand had 100+ licensees.": "Dva prijatelja počela su restauracijom starih kombija i pikapova u San Dijegu. Do 2023. brend je imao preko 100 licenciranih partnera.",
+    "Two lads from Doolin hand-built a mobile pub that recreates the pubs they grew up with.": "Dvojica Iraca iz Dulina svojim rukama su napravila pokretni pab koji vraća atmosferu pabova njihovog detinjstva.",
+    "Two families dreamed up a pub at the kitchen table and built it themselves: taps, fireplace, heat and AC.": "Dve porodice smislile su pab za kuhinjskim stolom i same ga napravile: pivske slavine, kamin, grejanje i klima.",
+    "Jonny McGeough took a battered festival caravan and turned it into a cottage-style Irish pub.": "Jonny McGeough je uzeo oronulu festivalsku kamp-prikolicu i pretvorio je u irski pab u stilu seoske kuće.",
+    "A 22-ft coffee barn. The La Marzocco inside runs on batteries, no generator.": "Kafe u obliku ambara dug 22 stope. Profesionalna La Marzocco unutra radi na akumulatorima, bez agregata.",
+    "An Italian winery turned a 16-ft Airstream into a tasting bar for festivals and corporate events.": "Italijanska vinarija pretvorila je Airstream od 16 stopa u degustacioni bar za festivale i korporativne događaje.",
+    "For its 100th birthday Aperol built a bar on a Piaggio Ape and sent it touring Europe’s streets.": "Za svoj 100. rođendan Aperol je napravio bar na Piaggio Ape i poslao ga ulicama Evrope.",
+    "The hotel commissioned a draft beer trailer in its own branding to serve guests outdoors.": "Hotel je naručio prikolicu sa točenim pivom u sopstvenom vizuelnom identitetu za usluživanje gostiju napolju.",
+    "Project story": "Priča o projektu",
+    "Real projects. Founders’ stories and builders’ case studies, checked November 2026.": "Stvarni projekti. Priče osnivača i materijali proizvođača, provereno u novembru 2026.",
     /* Галерея юнитов, декабрь 2026 */
     "Built to order": "Po narudžbini",
     "What yours could look like": "Kako vaš može da izgleda",
