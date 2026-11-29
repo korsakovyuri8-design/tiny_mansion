@@ -15,7 +15,7 @@ console.log('\n═══ JavaScript выключен');
   const ctx = await b.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.route('**://fonts.g*.com/**', r => r.abort());
-  for (const u of ['/', '/calculator/', '/countries/', '/country/georgia/', '/enquiry/']) {
+  for (const u of ['/', '/residences/', '/residence/residence-21/', '/terms/', '/privacy/']) {
     await page.goto('http://127.0.0.1:8411' + u, { waitUntil: 'domcontentloaded' });
     const r = await page.evaluate(() => {
       const v = document.querySelector('.view-section.active');
@@ -55,7 +55,7 @@ console.log('\n═══ словарь /ru.js недоступен');
   page.on('pageerror', e => errs.push(String(e).slice(0, 100)));
   await page.route('**://fonts.g*.com/**', r => r.abort());
   await page.addInitScript(() => { try { localStorage.setItem('tm-lang', 'ru'); } catch (e) {} });
-  await page.goto('http://127.0.0.1:8412/calculator/', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:8412/residences/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(600);
   const r = await page.evaluate(() => {
     const v = document.querySelector('.view-section.active');
@@ -80,7 +80,8 @@ console.log('\n═══ кнопки «назад» и «вперёд»');
   await page.goto('http://127.0.0.1:8411/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
   const trail = [];
-  for (const sel of ['a[href="/bars/"]', 'a[href="/salons/"]', 'a[href="/about/"]']) {
+  for (const sel of ['footer a[href="/residences/"]', 'a[href="/residence/residence-21/"]',
+                     'footer a[href="/terms/"]']) {
     await page.locator(sel).first().click(); await page.waitForTimeout(450);
     trail.push(await page.evaluate(() => location.pathname));
   }
@@ -90,14 +91,15 @@ console.log('\n═══ кнопки «назад» и «вперёд»');
     seen.push(await page.evaluate(() => location.pathname + '|' +
       (document.querySelector('.view-section.active') || {}).id));
   }
-  const want = ['/salons/|view-salons', '/bars/|view-units', '/|view-home'];
+  const want = ['/residence/residence-21/|view-residence',
+                '/residences/|view-all-residences', '/|view-home'];
   seen.every((v, i) => v.split('|')[0] === want[i].split('|')[0])
     ? ok('назад: ' + seen.join(' → '))
     : no('назад ведёт не туда: ' + seen.join(' → ') + '  (ждали ' + want.join(' → ') + ')');
   await page.goForward(); await page.waitForTimeout(450);
   const fwd = await page.evaluate(() => location.pathname + '|' +
     ((document.querySelector('.view-section.active') || {}).id || '?'));
-  fwd.startsWith('/bars/') ? ok('вперёд: ' + fwd) : no('вперёд ведёт не туда: ' + fwd);
+  fwd.startsWith('/residences/') ? ok('вперёд: ' + fwd) : no('вперёд ведёт не туда: ' + fwd);
   await page.close();
 }
 

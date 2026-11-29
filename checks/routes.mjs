@@ -44,10 +44,8 @@ const state = () => page.evaluate(() => ({
 }));
 
 console.log('--- deep links land on the right view (hard load) ---');
-for (const p of ['/', '/calculator/', '/countries/', '/method/', '/bars/',
-                 '/salons/', '/residences/', '/about/', '/terms/', '/privacy/',
-                 '/enquiry/', '/country/georgia/', '/country/armenia/',
-                 '/residence/residence-21/', '/bar/bar-draft/']) {
+for (const p of ['/', '/residences/', '/terms/', '/privacy/', '/thanks/',
+                 '/residence/residence-21/', '/residence/residence-24/']) {
   await page.goto(B + p, { waitUntil: 'networkidle' });
   const s = await state();
   const ok = s.path === p && s.canonical === 'https://tinymansion.co' + p;
@@ -58,10 +56,10 @@ console.log('\n--- clicking through, no reload ---');
 await page.goto(B + '/', { waitUntil: 'networkidle' });
 let reloads = 0;
 page.on('load', () => reloads++);
-for (const [label, sel] of [['Calculator', 'header a[href="/calculator/"]'],
-                            ['Countries', 'header a[href="/countries/"]'],
-                            ['Method', 'header a[href="/method/"]'],
-                            ['Enquire', 'header a[href="/enquiry/"]']]) {
+for (const [label, sel] of [['Residences', 'footer a[href="/residences/"]'],
+                            ['Residence 21ft', 'a[href="/residence/residence-21/"]'],
+                            ['Terms', 'footer a[href="/terms/"]'],
+                            ['Privacy', 'footer a[href="/privacy/"]']]) {
   await page.click(sel);
   await page.waitForTimeout(200);
   const s = await state();
@@ -78,13 +76,13 @@ for (let i = 0; i < 4; i++) {
 }
 
 console.log('\n--- a row opens a real address ---');
-await page.goto(B + '/countries/', { waitUntil: 'networkidle' });
-await page.click('.country-row');
+await page.goto(B + '/residences/', { waitUntil: 'networkidle' });
+await page.click('.res-media');
 await page.waitForTimeout(250);
-console.log('  country row   -> ' + JSON.stringify(await state(), null, 0).slice(0, 160));
+console.log('  residence row -> ' + JSON.stringify(await state(), null, 0).slice(0, 160));
 
 console.log('\n--- addresses shared while the site used #/ ---');
-for (const h of ['/#/about', '/#/calculator', '/#/country/georgia', '/#/residence/residence-21']) {
+for (const h of ['/#/home', '/#/terms', '/#/residences', '/#/residence/residence-21']) {
   await page.goto(B + h, { waitUntil: 'networkidle' });
   await page.waitForTimeout(200);
   const s = await state();
@@ -92,7 +90,7 @@ for (const h of ['/#/about', '/#/calculator', '/#/country/georgia', '/#/residenc
 }
 
 console.log('\n--- nonsense addresses ---');
-for (const p of ['/country/atlantis/', '/farms/', '/does-not-exist/']) {
+for (const p of ['/residence/atlantis/', '/calculator/', '/does-not-exist/']) {
   const r = await page.goto(B + p, { waitUntil: 'networkidle' });
   await page.waitForTimeout(150);
   const s = await state();
@@ -101,7 +99,7 @@ for (const p of ['/country/atlantis/', '/farms/', '/does-not-exist/']) {
 
 console.log('\n--- in-page anchor ---');
 await page.goto(B + '/', { waitUntil: 'networkidle' });
-await page.click('a[href="#units"]');
+await page.click('header a[href="/#format"]');
 await page.waitForTimeout(400);
 console.log('  scrolled to: ' + await page.evaluate(() => Math.round(window.scrollY)) + 'px, path ' + (await state()).path);
 
@@ -113,7 +111,7 @@ await page.waitForTimeout(900);
 console.log('  broken requests: ' + (bad404.length ? bad404.join('\n    ') : 'none'));
 
 console.log('\n--- language switch still round-trips on a built page ---');
-await page.goto(B + '/country/georgia/', { waitUntil: 'networkidle' });
+await page.goto(B + '/', { waitUntil: 'networkidle' });
 const view = () => page.evaluate(() => document.querySelector('.view-section.active').innerText);
 const en = await view();
 for (const l of ['ru', 'sr', 'tr']) {

@@ -87,7 +87,9 @@ def blocks():
 
     return {
         'src/index.html': {
-            'about':   '<p>%s</p>' % t[0],
+            # Страница «о нас» ушла с сайта 29 ноября 2026, и вместе с ней
+            # маркер company:about. Строка t[0] осталась в TRANSLATED: она
+            # всё ещё должна быть переведена, если страница вернётся.
             'terms':   terms,
             'privacy': '<p>%s <span data-mail></span>, decides how your data is used on this site.</p>' % t[11],
             'footer':  '<span>%s</span>' % t[12],

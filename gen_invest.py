@@ -5,14 +5,18 @@
 не могут разойтись между собой, а цифры на странице не могут разойтись с
 расчётом. Меняется club.py, запускается это.
 
-    python3 gen_invest.py
+    python3 gen_invest.py --publish
+
+Страницы сняты с сайта 29 ноября 2026: они описывают модель резиденций,
+а сайт продаёт бары. Скрипт работает и цифры считает, но без --publish
+ничего не пишет, иначе один запуск возвращает снятый раздел на сайт.
 
 Строка задаётся сразу на всех языках: T(ru=..., en=..., sr=..., tr=...).
 Пропущенный язык это не пустое место на странице, а KeyError на сборке:
 непереведённый абзац лучше поймать здесь, чем увидеть по-английски в
 сербской версии.
 """
-import io, os, contextlib, runpy
+import io, os, sys, contextlib, runpy
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 with contextlib.redirect_stdout(io.StringIO()):
@@ -879,6 +883,10 @@ def page(lang):
 
     return ''.join(out)
 
+
+if '--publish' not in sys.argv:
+    sys.exit('Раздел «Инвесторам» снят с сайта. Запуск с --publish вернёт '
+             'все четыре страницы в репозиторий и на tinymansion.co.')
 
 for lang in LANGS:
     p = os.path.join(ROOT, FILES[lang])

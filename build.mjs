@@ -76,9 +76,7 @@ await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'networkidle' });
    the source adds its page here without touching this file. */
 const routes = await page.evaluate(() => {
   const out = Object.keys(VIEW_PATH).map(v => VIEW_PATH[v]);
-  Object.keys(DATA.countries).forEach(id => out.push('/country/' + id + '/'));
   RESIDENCES.forEach(r => out.push('/residence/' + r.id + '/'));
-  UNITS.forEach(u => out.push('/bar/' + u.id + '/'));
   return out;
 });
 
@@ -91,7 +89,8 @@ console.log(routes.length + ' addresses\n');
 /* Clear what the last build wrote, so a farm removed from index.html stops
    having a page rather than lingering as an orphan in search results. */
 ['residences', 'farms', 'bars', 'enquiry', 'host', 'about', 'terms', 'privacy',
- 'thanks', 'country', 'residence', 'farm', 'bar'].forEach(d => {
+ 'thanks', 'country', 'residence', 'farm', 'bar', 'salons', 'method',
+ 'calculator', 'countries'].forEach(d => {
   fs.rmSync(path.join(ROOT, d), { recursive: true, force: true });
 });
 
@@ -155,18 +154,6 @@ for (const route of routes) {
    Каждый словарь лежит в lang/<код>.js и копируется в корень как есть.
    Страница не несёт в себе ни одного из них: загрузчик в <head> тянет
    ровно тот, на котором читают, а английскому не отдаётся ни байта. */
-/* data.json уезжает в корень сайта как есть: это источник всех цифр
-   калькулятора, и человек, который хочет их проверить, должен иметь
-   возможность открыть файл, а не выковыривать числа из страницы. */
-{
-  const src = path.join(ROOT, 'data.json');
-  if (!fs.existsSync(src)) throw new Error('нет data.json: цифры брать неоткуда');
-  JSON.parse(fs.readFileSync(src, 'utf8'));
-  fs.copyFileSync(src, path.join(ROOT, 'public-data.json'));
-  console.log('  данные  public-data.json' + ' '.repeat(12) +
-              Math.round(fs.statSync(src).size / 1024) + ' KB');
-}
-
 const LANG_DIR = path.join(ROOT, 'lang');
 const dicts = fs.readdirSync(LANG_DIR).filter(f => f.endsWith('.js')).sort();
 if (!dicts.length) throw new Error('в lang/ нет ни одного словаря');
@@ -198,12 +185,16 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'),
   '# /src/ is the document every page here is built from, not a page.\n' +
   '# /deck/ is the source of a PDF presentation, not a page of the site.\n' +
   '# /drafts/ is work not yet approved for publication.\n' +
+  '# /archive/ holds pages the site no longer has, kept so they can be\n' +
+  '# restored. They say things the site has stopped saying, so a search\n' +
+  '# result pointing at one would be worse than no result at all.\n' +
   'User-agent: *\n' +
   'Disallow: /invest/\n' +
   'Disallow: /thanks/\n' +
   'Disallow: /src/\n' +
   'Disallow: /deck/\n' +
   'Disallow: /drafts/\n' +
+  'Disallow: /archive/\n' +
   '\n' +
   '# The deck is sent as a link in a message, and a link in a message needs\n' +
   '# a card. These fetch a page to build that card and do not index it; the\n' +
@@ -224,6 +215,7 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'),
   'Disallow: /src/\n' +
   'Disallow: /deck/\n' +
   'Disallow: /drafts/\n' +
+  'Disallow: /archive/\n' +
   '\n' +
   'Sitemap: ' + SITE + '/sitemap.xml\n');
 

@@ -21,6 +21,10 @@ export const KEEP = [
   /Yuri Korsakov/g, /Sergei Ermakov/g, /Nana Tabidze/g, /Aleksan Vartapetyan/g,
   /Draft & Craft Bar/g, /Espresso & Cocktail Lounge/g,
   /Espresso bar/g,   /* по-турецки пишется так же, как по-английски */
+  /* Чужие проекты из блока «Как это работает в мире»: на сайте стоят
+     только названия, без логотипов, и в переводе они не меняются. */
+  /Aperol/g, /Piaggio Ape/g, /Tap Truck/g, /Poptop/g, /Moët & Chandon/g,
+  /Airstream/g, /WhatsApp/g, /Telegram/g,
   /* Коды валют и латинские названия стран-источников остаются как есть. */
   /\bGEL\b/g, /\bAMD\b/g, /\bAZN\b/g, /\bUZS\b/g,
   /* Юридический адрес в русской версии намеренно оставлен в том виде,

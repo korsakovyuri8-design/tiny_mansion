@@ -17,42 +17,36 @@ for (const [w, h, dev] of [[390, 844, 'телефон'], [1280, 900, 'компь
     if (m.type() === 'error' && !/ERR_FAILED/.test(t)) errs.push('console: ' + t.slice(0, 120)); });
   await page.route('**://fonts.g*.com/**', r => r.abort());
 
-  /* калькулятор: выбор случая, правка поля, слабый сценарий рядом */
-  await page.goto('http://127.0.0.1:8410/calculator/', { waitUntil: 'networkidle' });
+  /* Главная одной страницей: лента примеров листается, форма внизу. */
+  await page.goto('http://127.0.0.1:8410/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(400);
-  const choices = await page.locator('.calc-choice').count();
-  choices >= 5 ? ok('калькулятор: строк выбора ' + choices) : no('калькулятор: выбор не отрисован');
+  const cards = await page.locator('.world-card').count();
+  cards === 6 ? ok('лента примеров: карточек ' + cards) : no('карточек в ленте ' + cards + ', ждали 6');
 
-  const answer0 = await page.locator('.calc-answer-num').innerText();
-  await page.locator('.calc-tab[data-choice="country"][data-value="uzbekistan"]').click();
-  await page.waitForTimeout(250);
-  const answer1 = await page.locator('.calc-answer-num').innerText();
-  answer1 !== answer0 ? ok('смена страны меняет ответ: ' + answer0 + ' → ' + answer1)
-                      : no('смена страны ничего не меняет');
+  /* Лента едет вбок, а не переносится: иначе телефон её не покажет. */
+  const slid = await page.evaluate(() => {
+    const el = document.getElementById('world-strip');
+    if (!el || el.scrollWidth <= el.clientWidth) return null;
+    el.scrollLeft = el.scrollWidth;
+    return el.scrollLeft;
+  });
+  slid ? ok('лента листается вбок на ' + Math.round(slid) + 'px') : no('лента не листается вбок');
 
-  /* Правка любой цифры обязана пересчитать: в этом весь смысл страницы. */
-  const drinks = page.locator('.calc-in[data-line="drinks"]').first();
-  await drinks.fill('300'); await drinks.dispatchEvent('input'); await page.waitForTimeout(250);
-  const answer2 = await page.locator('.calc-answer-num').innerText();
-  answer2 !== answer1 ? ok('правка поля меняет ответ: ' + answer1 + ' → ' + answer2)
-                      : no('правка поля не пересчитывает');
+  /* Единственная наша цифра на сайте. */
+  const priced = await page.locator('.big-list-price').innerText();
+  /52/.test(priced) ? ok('цена юнита на месте: ' + priced) : no('цены юнита нет: ' + priced);
 
-  await page.locator('.calc-tab[data-choice="mode"][data-value="two"]').click();
-  await page.waitForTimeout(250);
-  const cols = await page.locator('#calc-lines tr').first().locator('td').count();
-  cols >= 3 ? ok('два сезона: в таблице две колонки') : no('два сезона: колонок ' + cols);
-
-  const low = await page.locator('#calc-low').innerText();
-  low.length > 10 ? ok('слабый сценарий рядом: ' + low.slice(0, 60)) : no('слабого сценария нет');
-
-  /* Страница страны обязана показывать метку источника у каждого числа. */
-  await page.goto('http://127.0.0.1:8410/country/georgia/', { waitUntil: 'networkidle' });
-  await page.waitForTimeout(300);
-  const tags = await page.locator('.src-tag').count();
-  tags >= 9 ? ok('метки источника на странице страны: ' + tags) : no('меток источника всего ' + tags);
+  /* Кнопка первого экрана обязана доводить до формы, а не просто менять адрес. */
+  await page.locator('.hero-actions a').first().click();
+  await page.waitForTimeout(700);
+  const atForm = await page.evaluate(() => {
+    const r = document.getElementById('talk').getBoundingClientRect();
+    return r.top < window.innerHeight * 0.6;
+  });
+  atForm ? ok('кнопка первого экрана доводит до формы') : no('кнопка первого экрана до формы не доводит');
 
   /* переключатель языка на всех видах */
-  for (const u of ['/', '/calculator/', '/countries/', '/salons/economics/']) {
+  for (const u of ['/', '/residences/', '/residence/residence-21/', '/terms/']) {
     await page.goto('http://127.0.0.1:8410' + u, { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
     const en = await page.locator('main').innerText();
@@ -81,7 +75,7 @@ for (const [w, h, dev] of [[390, 844, 'телефон'], [1280, 900, 'компь
   } else no('миниатюр в галерее нет');
 
   /* форма заявки */
-  await page.goto('http://127.0.0.1:8410/enquiry/', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:8410/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
   const form = page.locator('form[data-mailform]').first();
   const action = await form.getAttribute('action');

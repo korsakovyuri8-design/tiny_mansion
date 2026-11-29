@@ -30,7 +30,13 @@ The photographs are untouched in the repository root (`montenegro.jpg`,
 `montenegro-north.jpg` and the rest), and git history holds the built pages.
 
 The investor pages are a separate case: `club.py` and `gen_invest.py` are
-still in the repository and still work. Running `python3 gen_invest.py` writes
-all four pages again. They were taken off the site because they describe the
+still in the repository and still work. Running
+`python3 gen_invest.py --publish` writes all four pages again; without the
+flag the script refuses, so that one absent-minded run does not put the
+section back on the live site. They were taken off because they describe the
 residence model, €138,000 to €188,000 of entry at a 17% target, while the
 site now offers a share of a bar's profit instead.
+
+`invest.mjs` beside this file is the check that read those four pages. It
+left `checks/` on 29 November 2026, when the site became one page; put it
+back there if the pages ever return.

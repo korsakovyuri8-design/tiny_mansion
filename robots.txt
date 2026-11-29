@@ -2,12 +2,16 @@
 # /src/ is the document every page here is built from, not a page.
 # /deck/ is the source of a PDF presentation, not a page of the site.
 # /drafts/ is work not yet approved for publication.
+# /archive/ holds pages the site no longer has, kept so they can be
+# restored. They say things the site has stopped saying, so a search
+# result pointing at one would be worse than no result at all.
 User-agent: *
 Disallow: /invest/
 Disallow: /thanks/
 Disallow: /src/
 Disallow: /deck/
 Disallow: /drafts/
+Disallow: /archive/
 
 # The deck is sent as a link in a message, and a link in a message needs
 # a card. These fetch a page to build that card and do not index it; the
@@ -28,5 +32,6 @@ Disallow: /thanks/
 Disallow: /src/
 Disallow: /deck/
 Disallow: /drafts/
+Disallow: /archive/
 
 Sitemap: https://tinymansion.co/sitemap.xml

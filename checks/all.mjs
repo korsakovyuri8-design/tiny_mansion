@@ -5,13 +5,11 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 const HERE = path.resolve(new URL('.', import.meta.url).pathname);
 const ORDER = [
-  ['model',        'the calculator against the reference results'],
   ['routes',       'addresses, the language round-trip and the reveal'],
   ['links',        'internal links and subresources'],
   ['dashes',       'the em dash, which is not used on this site'],
   ['identity',     'company, city, mailbox and the advertised quarter'],
-  ['invest',       'the two investor pages, which no other check reaches'],
-  ['live',         'the calculator, forms, gallery and language switch, clicked'],
+  ['live',         'forms, gallery and the language switch, clicked'],
   ['resilient',    'no JavaScript, no dictionary, back and forward'],
   ['cyr',          'Cyrillic left in the English, Serbian and Turkish versions'],
   ['latin',        'Latin left in the Russian version'],

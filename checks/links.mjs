@@ -29,7 +29,7 @@ page.on('response', r => {
 /* Every address in the sitemap, plus the pages kept out of it. */
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const pages = [...sitemap.matchAll(/<loc>https:\/\/tinymansion\.co([^<]*)<\/loc>/g)].map(m => m[1]);
-pages.push('/thanks/', '/invest/', '/invest/en/', '/invest/sr/', '/invest/tr/');
+pages.push('/thanks/');
 
 const linkTargets = new Set();
 let checked = 0;
