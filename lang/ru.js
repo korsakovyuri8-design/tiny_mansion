@@ -8,6 +8,12 @@
 window.DICT = window.DICT || {};
 window.DICT.ru = {
   text: {
+  /* Два способа работать и строка под столбцами, правка 30 ноября 2026 */
+  "One bar, many venues. Festivals, weddings, resorts and private events: you choose where to work.": "Один бар, разные площадки. Фестивали, свадьбы, курорты и частные события: выбирайте, где работать.",
+  "Your own bar": "Ваш собственный бар",
+  "We build it around your brand, you own and run it.": "Создаём бар под ваш бренд, вы владеете им и управляете сами.",
+  "Joint project": "Совместный проект",
+  "In selected countries we can co-own the bar with a local operator. Terms discussed one-on-one.": "В отдельных странах можем стать совладельцами бара вместе с местным оператором. Условия обсуждаем лично.",
   /* Лента «Как это работает в мире», восемь проектов, ноябрь 2026 */
   "USA · Beer bar": "США · Пивной бар",
   "USA · Pub": "США · Паб",

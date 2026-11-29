@@ -8,6 +8,12 @@
 window.DICT = window.DICT || {};
 window.DICT.tr = {
   text: {
+    /* Два способа работать и строка под столбцами, правка 30 ноября 2026 */
+    "One bar, many venues. Festivals, weddings, resorts and private events: you choose where to work.": "Tek bar, pek çok mekân. Festivaller, düğünler, tatil yerleri ve özel etkinlikler: nerede çalışacağınızı siz seçersiniz.",
+    "Your own bar": "Kendi barınız",
+    "We build it around your brand, you own and run it.": "Markanıza göre üretiriz, sahibi de işletmecisi de sizsiniz.",
+    "Joint project": "Ortak proje",
+    "In selected countries we can co-own the bar with a local operator. Terms discussed one-on-one.": "Belirli ülkelerde barın ortağı olabiliriz, yerel bir işletmeciyle birlikte. Koşulları birebir konuşuruz.",
     /* Лента «Как это работает в мире», восемь проектов, ноябрь 2026 */
     "USA · Beer bar": "ABD · Bira barı",
     "USA · Pub": "ABD · Pub",

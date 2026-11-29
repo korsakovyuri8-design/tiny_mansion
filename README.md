@@ -90,8 +90,8 @@ one.
 | The format | Five lines, ending in the only figure of ours on the site | Owner's brief, the price set by the owner on 30 November 2026 |
 | What yours could look like | Six renders of units, full width, no copy | Images already in the repository |
 | How this works in the world | Eight named projects in a strip you push sideways, each linking out to its own source | Owner's research, November 2026 |
-| Why it is interesting | Two columns, owners and investors | Owner's brief, verbatim |
-| Two ways to work | Buy and run it, or we launch it for a share | Owner's brief, verbatim |
+| Why it is interesting | Two columns, owners and investors, under a line about where a bar can work | Owner's brief; the line rewritten 30 November 2026 |
+| Two ways to work | Your own bar, or a joint project with a local operator | Rewritten 30 November 2026 |
 | How it goes | Four steps, one line each | Owner's brief, verbatim |
 | Countries | Four names and "others on request", nothing else | Owner's brief, verbatim |
 | The form | Name, country, WhatsApp or Telegram, one free field | Owner's brief, verbatim |
@@ -165,6 +165,33 @@ English string is the dictionary key, so changing the English without
 changing the key drops the translation silently; `checks/untranslated.mjs`
 is what catches that. Each language groups thousands its own way, and
 `checks/money.mjs` is what catches getting that wrong.
+
+## Two things the copy deliberately does not say
+
+**It does not claim the region is empty.** The line under the two columns
+read "Almost nobody in our region has one yet." It came off on 30 November
+2026 for two reasons. It cannot be supported: there are mobile bars working
+in these countries, and nothing here counts them. And it reads two ways at
+once, either as an open market or as a market that has already decided, and
+the second reading is the one a careful buyer takes. What stands there now
+says what the owner gets rather than what the competition does not: one bar,
+many venues, and the choice of where to work.
+
+**It does not offer a share of profit, and it does not mention PORT.** The
+second way of working used to say "we help launch the bar for a share",
+which is a promise about money with nothing behind it on the page. It now
+says we can **co-own** the bar with a local operator in selected countries,
+and that terms are discussed one-on-one, which is true and commits to
+nothing. Selling a unit, co-owning one, and raising money through PORT are
+three different offers to three different people: keep them on three
+different pages, or the reader cannot tell which one they are being made.
+Nothing about PORT or about investing in the company is on this site, and
+the investor pages are still off it.
+
+One question is open and only the owner can close it: **in a joint project,
+does Korsakov Group put in money, or only work and the product?** The copy
+above holds either way, which is why it could ship before the answer
+exists. It cannot survive the first real conversation with an operator.
 
 ## What the site no longer does
 
