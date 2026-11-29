@@ -17,7 +17,7 @@ interesting, two ways to work, how it goes, the countries, the form. Behind
 it sit `/residences/` and the two residence pages, which are the earlier
 business, plus `/terms/`, `/privacy/` and `/thanks/`.
 
-**One figure on the site is ours: `from €52,000`.** The numbers in the
+**One figure on the site is ours: `from €25,000`.** The numbers in the
 "how this works in the world" strip are facts about other people's
 projects, with the date of the sources under the strip. Nothing on the
 site calculates payback, profit or market size; what used to is in
@@ -41,7 +41,7 @@ Also hand-written:
 | `images.py` | Makes the WebP derivatives that `<picture>` offers. |
 | `club.py` | The club offer: what a buyer pays, what the house earns, what the network takes. Run it to see the whole working. |
 | `gen_invest.py` | Wrote all four investor pages out of `club.py`. They are off the site, so it refuses to write without `--publish`. |
-| `bars.py` | The commercial line: build cost from named components, retail at a fixed margin, and payback per market. Off the site; kept because it is where the €52,000 comes from. |
+| `bars.py` | The commercial line: build cost from named components, retail at a fixed margin, and payback per market. Off the site, and **no longer the source of the price the site shows**: see **The price** below. |
 | `gen_bars.py` | Wrote `/bars/economics/`, which is off the site. It exits with a message rather than doing nothing quietly. |
 | `gen_deck.py` | Rewrites the money slides of `deck/deck.html` out of `club.py` and `bars.py`. |
 | `company.json` | The legal entity: name, registered address, tax and registry numbers. The only place they are written. |
@@ -87,7 +87,8 @@ one.
 | Block | What it is for | Where the words came from |
 | --- | --- | --- |
 | First screen | The one sentence: a bar that moves with the season | Owner's brief, verbatim |
-| The format | Five lines, ending in the only figure of ours on the site | Owner's brief, verbatim |
+| The format | Five lines, ending in the only figure of ours on the site | Owner's brief, the price set by the owner on 30 November 2026 |
+| What yours could look like | Six renders of units, full width, no copy | Images already in the repository |
 | How this works in the world | Six cards in a strip you push sideways | Owner's research dossier, public sources |
 | Why it is interesting | Two columns, owners and investors | Owner's brief, verbatim |
 | Two ways to work | Buy and run it, or we launch it for a share | Owner's brief, verbatim |
@@ -101,6 +102,25 @@ the gesture is discoverable without an arrow. It is the only horizontally
 scrolling thing on the site, and `checks/ovf.mjs` is told it is allowed to
 be wider than the screen because it is its own scroll container.
 
+**The page is centred.** The site's measure is 1560px, which eight short
+blocks cannot fill: the copy hung on the left with half the screen empty
+beside it. Under `#view-home` the measure is 1180px, the blocks sit in the
+middle of it and every line of display copy is centred. Two things do not
+follow that rule, both on purpose: what a person types stays left-aligned,
+because a centred caret is unpleasant to write into, and the gallery and the
+examples strip run full width, edge to edge.
+
+A centred column needs its width in **px, not `ch`**. `ch` is measured
+against the element's own font size, and a `<ul>` inherits the page's small
+sans while its `<li>` carry a large serif, so `max-width: 54ch` on
+`.big-list` came out about half the width intended and broke every Russian
+line into three. The measure there is px for that reason.
+
+The gallery is six renders in a full-bleed grid, two columns on a phone and
+three above 820px, with the line that they are renders under it. Its alt
+text was already written and already translated: those images were on the
+unit pages before the rebuild, and the dictionaries kept every string.
+
 **Other companies' names appear as text and nothing else.** Aperol, Tap
 Truck, Poptop, Moët & Chandon, Airstream: no logos, no images, no colours
 of theirs. They are in `KEEP` in `checks/keep.mjs` so the translation
@@ -112,6 +132,28 @@ Poptop alone" for that reason; do not shorten it to "597 horsebox bars".
 
 The line under the strip, "Public sources, November 2026", is a date on the
 reading, not on the facts. Move it when the cards are checked again.
+
+## The price
+
+`from €25,000` is the only figure of ours anywhere on the site. It is set by
+the owner, it is not computed, and nothing in the repository derives it.
+
+That matters because it used to look derived. `bars.py` prices a build from
+named components and retails it at a fixed margin, which gave €52,000 to
+€79,500 with €66,000 as the working build, and the site's old €52,000 was the
+bottom of that range. The figure on the site is now €25,000, which is below
+everything that model produces. One of the two has to move: either the
+component prices are far above what the units will actually cost to build,
+or €25,000 is an entry price rather than a build cost. **Until that is
+settled, do not quote `bars.py` to anyone as the working behind the price.**
+
+To change the figure, change it in five places and nowhere else: the
+`big-list-price` line and the home page description in `src/index.html`, and
+the two strings in each of `lang/ru.js`, `lang/sr.js` and `lang/tr.js`. The
+English string is the dictionary key, so changing the English without
+changing the key drops the translation silently; `checks/untranslated.mjs`
+is what catches that. Each language groups thousands its own way, and
+`checks/money.mjs` is what catches getting that wrong.
 
 ## What the site no longer does
 
@@ -390,8 +432,8 @@ translations, and the reason the dictionaries were built key-for-key against
 the English rather than by eye.
 
 `checks/money.mjs` catches thousands grouped the wrong way round. English uses
-a comma (`€52,000`), Russian a space (`€52 000`), Serbian and Turkish a dot
-(`€52.000`); `calcMoney()` does that in script, but a figure written straight
+a comma (`€25,000`), Russian a space (`€25 000`), Serbian and Turkish a dot
+(`€25.000`); `calcMoney()` does that in script, but a figure written straight
 into markup needs its own dictionary key or it stays comma-grouped in every
 translation, which is how the salon economics tables first shipped, with
 `€10,770` in a table above prose reading `€10 770`. The site now carries one
@@ -465,10 +507,9 @@ them. Read a failure here twice before believing it.
   the privacy notice names the wrong processor.
 - Terms: the cancellation terms still have to be decided before booking
   opens on the residences.
-- `from €52,000` is the only figure of ours on the site, and `bars.py`
-  prices the build from market estimates rather than a bill of materials or
-  supplier quotes. That figure moves once real ones exist, and it is the
-  one number a buyer will hold us to.
+- `from €25,000` is the only figure of ours on the site and it is the one
+  number a buyer will hold us to. It is an owner's decision, not a derived
+  figure: see **The price** above.
 - The bar imagery is renders, not photographs: no unit has been built to
   production specification. Keep that in mind before the pictures are used
   anywhere that implies a delivered unit.

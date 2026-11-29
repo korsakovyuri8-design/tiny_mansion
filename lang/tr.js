@@ -8,9 +8,13 @@
 window.DICT = window.DICT || {};
 window.DICT.tr = {
   text: {
+    /* Галерея юнитов, декабрь 2026 */
+    "Built to order": "Siparişe göre",
+    "What yours could look like": "Sizinki nasıl görünebilir",
+    "The images are renders: the outside is drawn to the owner’s brief.": "Görseller render: dış görünüm sahibin brifine göre çizilir.",
     /* Заголовок и описание главной: их подставляет setHead */
     "Tiny Mansion: a bar that moves with the season": "Tiny Mansion: sezonun ardından taşınan bar",
-    "We design and build a mobile bar around your brand and your country. An 18-ft bar on wheels: beach in summer, slopes in winter. Units from €52,000.": "Markanıza ve ülkenize göre mobil bar tasarlar ve üretiriz. 5,5 metrelik tekerlekli bar: yazın sahilde, kışın pistte. Fiyat €52.000’den başlar.",
+    "We design and build a mobile bar around your brand and your country. An 18-ft bar on wheels: beach in summer, slopes in winter. Units from €25,000.": "Markanıza ve ülkenize göre mobil bar tasarlar ve üretiriz. 5,5 metrelik tekerlekli bar: yazın sahilde, kışın pistte. Fiyat €25.000’den başlar.",
     "A bar that moves with the season. Built around your brand and your country.": "Sezonun ardından taşınan bar. Markanıza ve ülkenize göre.",
     "A bar that moves with the season.": "Sezonun ardından taşınan bar.",
     /* Одностраничник: бары на колёсах, ноябрь 2026 */
@@ -23,7 +27,7 @@ window.DICT.tr = {
     "Beach in summer, slopes in winter. One bar, two seasons.": "Yazın sahilde, kışın telesiyejin yanında. Tek bar, iki sezon.",
     "Plug into the venue or go fully off-grid with its own power and water.": "Mekânın elektriğine bağlanır ya da kendi enerjisi ve suyuyla tamamen bağımsız çalışır.",
     "Pick your modules: beer taps, coffee, kitchen. Built for heat or frost.": "Modüller sizin seçiminiz: bira muslukları, kahve, mutfak. Sıcağa ya da dona göre üretim.",
-    "Units from €52,000.": "Ünite fiyatı €52.000’den başlar.",
+    "Units from €25,000.": "Ünite fiyatı €25.000’den başlar.",
     "Elsewhere": "Dünyada",
     "How this works in the world": "Bu dünyada nasıl işliyor",
     "Italy, Europe": "İtalya, Avrupa",

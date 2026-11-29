@@ -8,9 +8,13 @@
 window.DICT = window.DICT || {};
 window.DICT.sr = {
   text: {
+    /* Галерея юнитов, декабрь 2026 */
+    "Built to order": "Po narudžbini",
+    "What yours could look like": "Kako vaš može da izgleda",
+    "The images are renders: the outside is drawn to the owner’s brief.": "Slike su renderi: spoljašnjost se crta po brifu vlasnika.",
     /* Заголовок и описание главной: их подставляет setHead */
     "Tiny Mansion: a bar that moves with the season": "Tiny Mansion: bar koji se seli za sezonom",
-    "We design and build a mobile bar around your brand and your country. An 18-ft bar on wheels: beach in summer, slopes in winter. Units from €52,000.": "Projektujemo i gradimo mobilni bar za vaš brend i vašu zemlju. Bar na točkovima od 5,5 metara: leti na plaži, zimi kod žičare. Cena od €52.000.",
+    "We design and build a mobile bar around your brand and your country. An 18-ft bar on wheels: beach in summer, slopes in winter. Units from €25,000.": "Projektujemo i gradimo mobilni bar za vaš brend i vašu zemlju. Bar na točkovima od 5,5 metara: leti na plaži, zimi kod žičare. Cena od €25.000.",
     "A bar that moves with the season. Built around your brand and your country.": "Bar koji se seli za sezonom. Za vaš brend i vašu zemlju.",
     "A bar that moves with the season.": "Bar koji se seli za sezonom.",
     /* Одностраничник: бары на колёсах, ноябрь 2026 */
@@ -23,7 +27,7 @@ window.DICT.sr = {
     "Beach in summer, slopes in winter. One bar, two seasons.": "Leti na plaži, zimi kod žičare. Jedan bar, dve sezone.",
     "Plug into the venue or go fully off-grid with its own power and water.": "Na struju lokacije ili potpuno samostalno, sa svojom energijom i vodom.",
     "Pick your modules: beer taps, coffee, kitchen. Built for heat or frost.": "Moduli po izboru: pivske slavine, kafa, kuhinja. Izvedba za vrućinu ili mraz.",
-    "Units from €52,000.": "Cena jedinice od €52.000.",
+    "Units from €25,000.": "Cena jedinice od €25.000.",
     "Elsewhere": "U svetu",
     "How this works in the world": "Kako ovo funkcioniše u svetu",
     "Italy, Europe": "Italija, Evropa",

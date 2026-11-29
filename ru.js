@@ -8,9 +8,13 @@
 window.DICT = window.DICT || {};
 window.DICT.ru = {
   text: {
+  /* Галерея юнитов, декабрь 2026 */
+  "Built to order": "Под заказ",
+  "What yours could look like": "Каким может быть ваш",
+  "The images are renders: the outside is drawn to the owner’s brief.": "Изображения рендерные: внешний вид рисуется под бриф владельца.",
   /* Заголовок и описание главной: их подставляет setHead */
   "Tiny Mansion: a bar that moves with the season": "Tiny Mansion: бар, который переезжает за сезоном",
-  "We design and build a mobile bar around your brand and your country. An 18-ft bar on wheels: beach in summer, slopes in winter. Units from €52,000.": "Проектируем и строим мобильный бар под ваш бренд и вашу страну. Бар на колёсах 5,5 метра: летом на пляже, зимой у подъёмника. Цена от €52 000.",
+  "We design and build a mobile bar around your brand and your country. An 18-ft bar on wheels: beach in summer, slopes in winter. Units from €25,000.": "Проектируем и строим мобильный бар под ваш бренд и вашу страну. Бар на колёсах 5,5 метра: летом на пляже, зимой у подъёмника. Цена от €25 000.",
   "A bar that moves with the season. Built around your brand and your country.": "Бар, который переезжает за сезоном. Под ваш бренд и вашу страну.",
   "A bar that moves with the season.": "Бар, который переезжает за сезоном.",
   /* Одностраничник: бары на колёсах, ноябрь 2026 */
@@ -23,7 +27,7 @@ window.DICT.ru = {
   "Beach in summer, slopes in winter. One bar, two seasons.": "Летом на пляже, зимой у подъёмника. Один бар, два сезона.",
   "Plug into the venue or go fully off-grid with its own power and water.": "Два исполнения: от сети площадки или полностью автономный, со своей энергией и водой.",
   "Pick your modules: beer taps, coffee, kitchen. Built for heat or frost.": "Модули на выбор: пивные краны, кофе, кухня. Исполнение под жару или мороз.",
-  "Units from €52,000.": "Цена юнита от €52 000.",
+  "Units from €25,000.": "Цена юнита от €25 000.",
   "Elsewhere": "В мире",
   "How this works in the world": "Как это работает в мире",
   "Italy, Europe": "Италия, Европа",
