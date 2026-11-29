@@ -32,13 +32,31 @@ for (const [w, h, dev] of [[390, 844, 'телефон'], [1280, 900, 'компь
   });
   slid ? ok('лента листается вбок на ' + Math.round(slid) + 'px') : no('лента не листается вбок');
 
-  /* Единственная наша цифра на сайте. */
+  /* Единственная наша цифра на сайте, и она написана в двух местах: в
+     строке формата и в описании страницы для поиска. Проба не держит её
+     у себя, иначе цену пришлось бы менять ещё и здесь, а сверяет два
+     места между собой: разъехались, значит одно из них забыли. */
+  const euro = t => (String(t).match(/\u20ac\s?[\d  .,]*\d/g) || []).map(x => x.replace(/[^\d]/g, ''));
   const priced = await page.locator('.big-list-price').innerText();
-  /52/.test(priced) ? ok('цена юнита на месте: ' + priced) : no('цены юнита нет: ' + priced);
+  const metaDesc = await page.getAttribute('meta[name="description"]', 'content');
+  const onPage = euro(priced), inMeta = euro(metaDesc);
+  if (!onPage.length) no('цены юнита на странице нет: ' + priced);
+  else if (!inMeta.includes(onPage[0]))
+    no('цена на странице ' + onPage[0] + ', а в описании страницы ' + (inMeta.join(', ') || 'её нет'));
+  else ok('цена юнита на месте и совпадает с описанием: ' + priced.trim());
 
-  /* Кнопка первого экрана обязана доводить до формы, а не просто менять адрес. */
+  /* Кнопка первого экрана обязана доводить до формы, а не просто менять
+     адрес. Ждать фиксированное время нельзя: прокрутка плавная, и с каждым
+     новым блоком на странице путь до формы длиннее. Один раз это уже
+     обмануло пробу, когда 700 мс перестало хватать на 5400px. Поэтому
+     проба ждёт, пока страница перестанет ехать. */
   await page.locator('.hero-actions a').first().click();
-  await page.waitForTimeout(700);
+  await page.waitForFunction(() => {
+    const y = Math.round(window.scrollY);
+    const done = window.__lastY === y;
+    window.__lastY = y;
+    return done;
+  }, null, { timeout: 15000, polling: 250 });
   const atForm = await page.evaluate(() => {
     const r = document.getElementById('talk').getBoundingClientRect();
     return r.top < window.innerHeight * 0.6;
