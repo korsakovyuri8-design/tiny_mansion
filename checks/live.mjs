@@ -20,8 +20,33 @@ for (const [w, h, dev] of [[390, 844, 'телефон'], [1280, 900, 'компь
   /* Главная одной страницей: лента примеров листается, форма внизу. */
   await page.goto('http://127.0.0.1:8410/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(400);
-  const cards = await page.locator('.world-card').count();
-  cards === 6 ? ok('лента примеров: карточек ' + cards) : no('карточек в ленте ' + cards + ', ждали 6');
+  /* Сколько карточек в ленте, решает разметка, и проба их не пересчитывает:
+     зашитое число один раз уже покраснело от того, что карточек стало
+     больше. Она смотрит на то, что в каждой карточке должно быть, и на то,
+     что ссылка наружу открывается в новой вкладке с noopener: без него
+     чужая страница получает доступ к окну, из которого её открыли. */
+  const strip = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll('.world-card')];
+    const bad = [];
+    cards.forEach((c, i) => {
+      const name = c.querySelector('.world-plate .world-name');
+      const story = c.querySelector('p');
+      const link = c.querySelector('a[href]');
+      const where = c.querySelector('.world-where');
+      if (!where || !where.textContent.trim()) bad.push((i + 1) + ': нет страны и формата');
+      if (!name || !name.textContent.trim()) bad.push((i + 1) + ': нет названия на плашке');
+      if (!story || story.textContent.trim().length < 40) bad.push((i + 1) + ': нет истории');
+      if (!link) { bad.push((i + 1) + ': нет ссылки на проект'); return; }
+      const href = link.getAttribute('href') || '';
+      if (!/^https?:\/\//.test(href)) bad.push((i + 1) + ': ссылка не наружу: ' + href);
+      if (link.getAttribute('target') !== '_blank') bad.push((i + 1) + ': ссылка не в новой вкладке');
+      if (!/noopener/.test(link.getAttribute('rel') || '')) bad.push((i + 1) + ': у ссылки нет rel=noopener');
+    });
+    return { n: cards.length, bad };
+  });
+  if (strip.n < 3) no('карточек в ленте всего ' + strip.n);
+  else if (strip.bad.length) strip.bad.forEach(m => no('карточка ' + m));
+  else ok('лента примеров: ' + strip.n + ' карточек, у каждой название, история и ссылка наружу');
 
   /* Лента едет вбок, а не переносится: иначе телефон её не покажет. */
   const slid = await page.evaluate(() => {
