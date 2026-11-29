@@ -8,6 +8,366 @@
 window.DICT = window.DICT || {};
 window.DICT.ru = {
   text: {
+  'Units': 'Юниты',
+  'Units and numbers': 'Юниты и цифры',
+  'Mobile bars, coffee units and salons on an 18ft trailer, and off-grid residences. A Korsakov Group project.': 'Мобильные бары, кофейные юниты и салоны на прицепе 18 футов, а также автономные резиденции. Проект Korsakov Group.',
+  'Buy it, or bring us in for a share': 'Купить самому или взять нас в долю',
+  'We come in for a share': 'Мы входим за долю',
+  'Tiny Mansion residences': 'Резиденции Tiny Mansion',
+  '€52,000 to €80,000': '€52 000 - €80 000',
+  '€45,000': '€45 000',
+  'Above two and a half, this is a bet rather than a piece of equipment.': 'Больше двух с половиной это ставка, а не оборудование.',
+  'Consumables on a drink': 'Расходники на напиток',
+  'On these figures it does not pay for itself at all.': 'На этих цифрах он не окупается вовсе.',
+  'The weak case, on quiet demand:': 'Слабый сценарий, при низком спросе:',
+  'a season': 'за сезон',
+  'a year': 'в год',
+  'a year, in all': 'за год, всего',
+  'break-even, drinks a day': 'безубыточность, напитков в день',
+  'less the move between seasons': 'минус переезд между сезонами',
+  'never': 'никогда',
+  'never on these figures': 'никогда на этих цифрах',
+  'years': 'года',
+  'seasons': 'сезона',
+  'to': 'до',
+  'Korsakov Group  ·  Mobile units': 'Korsakov Group  ·  Мобильные юниты',
+  'to one euro': 'за один евро',
+  '1% for small business, but VAT of 18% becomes compulsory above 100,000 GEL of turnover in twelve months, so the base and high cases are run at 13%.':
+    '1% для малого бизнеса, но НДС 18% становится обязательным после 100 000 GEL оборота за двенадцать месяцев, поэтому базовый и высокий сценарии считаются по 13%.',
+  'A bar on a trailer does not. That is the whole argument, and it comes in three parts.':
+    'Бар на прицепе так не делает. В этом весь довод, и он состоит из трёх частей.',
+  'A building picks one season and stays in it':
+    'Здание выбирает один сезон и остаётся в нём',
+  'A figure marked as a fact is one we can point at: a menu, a code, an auction. A figure marked as an assumption is our estimate, and most of the cost side is ours. Labour, running costs and how many drinks a day the unit sells are all assumptions, and they are the figures that decide the answer.':
+    'Цифра с меткой «факт» это та, на которую мы можем показать пальцем: меню, кодекс, аукцион. Цифра с меткой «допущение» это наша оценка, и почти вся расходная часть наша. Труд, текущие расходы и число напитков в день все до одного допущения, и именно они решают ответ.',
+  'A share only adds up on the numbers when the unit works two seasons in a year, at 30% to 40% of the profit. On one season it does not, for either side, and we will say so.':
+    'Долевое участие сходится по цифрам только когда юнит работает два сезона в году, при доле 30-40% прибыли. На одном сезоне оно не сходится ни для одной из сторон, и мы об этом скажем.',
+  'A year, base case':
+    'Год, базовый сценарий',
+  'A year, the weak case':
+    'Год, слабый сценарий',
+  'Alcohol was taken off the largest ski resort, on data from December 2024.':
+    'На крупнейшем горнолыжном курорте убран алкоголь, по данным декабря 2024 года.',
+  'An alcohol permit in catering may require premises with a store room; whether that applies to a trailer is not confirmed.':
+    'Для разрешения на алкоголь в общепите может требоваться помещение со складом; применимо ли это к прицепу, не подтверждено.',
+  'Armenia':
+    'Армения',
+  'Armenia · Tiny Mansion':
+    'Армения · Tiny Mansion',
+  'At two and a half or under, this is a piece of equipment rather than a bet.':
+    'Два с половиной и меньше это оборудование, а не ставка.',
+  'Average check as a share of the cocktail price':
+    'Средний чек как доля цены коктейля',
+  'Average cocktail':
+    'Средний коктейль',
+  'Average cocktail price':
+    'Средняя цена коктейля',
+  'Azerbaijan':
+    'Азербайджан',
+  'Azerbaijan · Tiny Mansion':
+    'Азербайджан · Tiny Mansion',
+  'Back to the countries':
+    'Назад к странам',
+  'Bars, coffee units and salons on an 18ft trailer. By the water in summer, in the mountains in winter. Work out whether one pays for itself in your country, on figures you can argue with.':
+    'Бары, кофейные юниты и салоны на прицепе 18 футов. Летом у воды, зимой в горах. Посчитайте, окупится ли такой юнит в вашей стране, на цифрах, с которыми можно спорить.',
+  'Base':
+    'Базовый',
+  'Busy':
+    'Высокий',
+  'By the water':
+    'У воды',
+  'By the water through the summer, in the mountains through the winter. The same equipment and the same staff earn across two peaks a year rather than standing shut through the off months.':
+    'Летом у воды, зимой в горах. То же оборудование и те же люди зарабатывают на двух пиках в году, вместо того чтобы стоять закрытыми в межсезонье.',
+  'By the water, summer':
+    'У воды, лето',
+  'Calculator':
+    'Калькулятор',
+  'Card acquiring':
+    'Эквайринг',
+  'Central bank rates, late November 2026.':
+    'Курсы национальных банков, конец ноября 2026 года.',
+  'Cheap pitch on the edge':
+    'Недорогое место на окраине',
+  'Cheap, on the edge':
+    'Недорогое, на окраине',
+  'City':
+    'Город',
+  'Cocktail prices are read off the menus of working bars in each country, published between 2023 and 2026. Tax rates come from the national tax codes. Pitch fees come from municipal auction results. Everything is converted at central bank rates.':
+    'Цены коктейлей сняты с меню действующих баров каждой страны, опубликованных с 2023 по 2026 год. Ставки налогов из национальных налоговых кодексов. Плата за место из результатов муниципальных аукционов. Всё пересчитано по курсам национальных банков.',
+  'Coffee unit':
+    'Кофейный юнит',
+  'Cost of goods':
+    'Себестоимость',
+  'Counted: what you charge, less the cost of goods, card acquiring, tax, consumables, labour, running costs and the pitch. Not counted: delivery and customs clearance of the unit, the tow vehicle, insurance, and alcohol licences.':
+    'Учтено: то, что вы берёте с гостя, минус себестоимость, эквайринг, налог, расходники, труд, текущие расходы и место. Не учтено: доставка и растаможка юнита, тягач, страховка и лицензии на алкоголь.',
+  'Countries · Tiny Mansion':
+    'Страны · Tiny Mansion',
+  'Days in the season':
+    'Дней в сезоне',
+  'Delivery and customs clearance of the unit, the tow vehicle, insurance, and alcohol licences are all outside the calculation. They are real money and they differ too much by country and by buyer for a figure on a web page to mean anything.':
+    'Доставка и растаможка юнита, тягач, страховка и лицензии на алкоголь остаются за рамками расчёта. Это настоящие деньги, но они слишком сильно расходятся по странам и покупателям, чтобы цифра на странице что-то значила.',
+  'Delivery runs through Georgia only: the border with Turkey is closed.':
+    'Доставка идёт только через Грузию: граница с Турцией закрыта.',
+  'Draft & Craft Bar · Tiny Mansion':
+    'Draft & Craft Bar · Tiny Mansion',
+  'Drinks sold a day':
+    'Напитков в день',
+  'Espresso & Cocktail Lounge · Tiny Mansion':
+    'Espresso & Cocktail Lounge · Tiny Mansion',
+  'Espresso, filter and a short cold list. A two-group machine, two grinders, under-counter cold. The quiet one: it works mornings and it works in winter.':
+    'Эспрессо, фильтр и короткий холодный лист. Двухгрупповая машина, две кофемолки, холод под стойкой. Тихий вариант: работает по утрам и работает зимой.',
+  'Every one of them can be changed. The label says whether we have a source for it or whether it is our estimate.':
+    'Любое из них можно изменить. Метка говорит, есть ли у нас источник или это наша оценка.',
+  'First':
+    'Первое',
+  'Fixed costs a day':
+    'Постоянные расходы в день',
+  'Four countries where we have collected menu prices, season lengths and tax rates. The figure beside each one is a year of two seasons, by the water in summer and in the mountains in winter, on the base case and a working build.':
+    'Четыре страны, по которым мы собрали цены меню, длину сезонов и ставки налогов. Цифра рядом с каждой это год из двух сезонов, летом у воды и зимой в горах, базовый сценарий и рабочая сборка.',
+  'Four nail stations or three barber chairs, with extraction at every seat. Sold to people who already do the work and want it to move.':
+    'Четыре маникюрных места или три барберских кресла, с вытяжкой у каждого. Продаётся тем, кто уже делает эту работу и хочет, чтобы она ездила.',
+  'Full specification':
+    'Полная спецификация',
+  'Georgia · Tiny Mansion':
+    'Грузия · Tiny Mansion',
+  'Georgia, Azerbaijan, Uzbekistan and Armenia: menu prices, season lengths, tax rates and what a year of two seasons leaves. Kyrgyzstan and Turkey on request.':
+    'Грузия, Азербайджан, Узбекистан и Армения: цены меню, длина сезонов, ставки налогов и что оставляет год из двух сезонов. Кыргызстан и Турция по запросу.',
+  'How busy':
+    'Спрос',
+  'How many drinks a day you sell is the main unknown. Payback moves three to ten times across the range we show, which is why the weak case is printed beside the base one everywhere on this site rather than hidden behind a tab.':
+    'Сколько напитков в день вы продаёте, это главный неизвестный параметр. Окупаемость меняется в три-десять раз на том диапазоне, который мы показываем, и поэтому слабый сценарий стоит рядом с базовым везде на этом сайте, а не прячется за вкладкой.',
+  'How the day is counted':
+    'Как считается день',
+  'In a country we want to be in, Korsakov Group puts up part of the unit and takes a share of the profit instead of the full price. Which countries those are changes, so this is a conversation rather than a form.':
+    'В стране, где мы хотим быть, Korsakov Group вкладывает часть стоимости юнита и берёт долю прибыли вместо полной цены. Список таких стран меняется, поэтому это разговор, а не форма на сайте.',
+  'In the mountains, winter':
+    'В горах, зима',
+  'It is built in your own livery at the factory rather than wrapped afterwards, and a bar with a face gets photographed where a folding counter does not. We do not put a number on that, and neither should anyone selling you one.':
+    'Он делается в вашей раскраске на заводе, а не оклеивается потом, и бар с лицом фотографируют там, где складную стойку не фотографируют. Мы не ставим на это цифру, и никто из продающих вам юнит ставить не должен.',
+  'Kind of place':
+    'Тип места',
+  'Kyrgyzstan':
+    'Кыргызстан',
+  'Labour a day':
+    'Труд в день',
+  'Labour a day, two people, ten hours':
+    'Труд в день, два человека, десять часов',
+  'Left out of all of it: delivery and customs clearance of the unit, the tow vehicle, insurance, and alcohol licences. How many drinks a day you sell is the one figure nobody can hand you, and payback moves three to ten times on it.':
+    'За рамками всего этого: доставка и растаможка юнита, тягач, страховка и лицензии на алкоголь. Сколько напитков в день вы продаёте, это единственная цифра, которую вам никто не выдаст, и окупаемость меняется на ней в три-десять раз.',
+  'Less the move between them':
+    'Минус переезд между ними',
+  'Menu prices, season lengths and the tax rate we count with. Every figure carries the label of what it is.':
+    'Цены меню, длина сезонов и ставка налога, по которой мы считаем. У каждой цифры стоит метка, что это такое.',
+  'Menus of working bars from 2023 to 2026, national tax codes, municipal auctions and central bank rates. What is a fact, what is our assumption, and what is left out.':
+    'Меню действующих баров с 2023 по 2026 год, налоговые кодексы, муниципальные аукционы и курсы национальных банков. Что факт, что наше допущение и что осталось за рамками.',
+  'Method':
+    'Методика',
+  'Most people buy the unit outright and run it themselves. The second way exists because some countries interest us enough to put our own money in.':
+    'Большинство покупает юнит целиком и работает на нём само. Второй способ существует потому, что некоторые страны интересны нам настолько, что мы готовы вложить свои деньги.',
+  'Mountains':
+    'Горы',
+  'Moving between the two seasons':
+    'Переезд между двумя сезонами',
+  'Moving between the two seasons, once a year':
+    'Переезд между двумя сезонами, раз в год',
+  'Moving between the two seasons is budgeted at €750, once a year, and that figure is in the calculator rather than hidden in a footnote.':
+    'Переезд между двумя сезонами заложен в €750 раз в год, и эта цифра стоит в калькуляторе, а не спрятана в сноске.',
+  'No figures collected yet. Ask and we will go and get them.':
+    'Цифр пока не собрано. Спросите, и мы их соберём.',
+  'No foundations, no connections, no building permit on your side, and no capital locked into a place you may want to leave. A pitch that stops working is a tow away from one that does.':
+    'Ни фундамента, ни подключений, ни разрешения на строительство с вашей стороны, и никакого капитала, запертого в месте, из которого вы захотите уйти. Место, которое перестало работать, на один переезд отстоит от того, которое работает.',
+  'Nothing is built':
+    'Ничего не строится',
+  'Nothing we have found so far that you would want to hear about late.':
+    'Пока не нашли ничего такого, о чём вы захотели бы узнать поздно.',
+  'On request':
+    'По запросу',
+  'One season':
+    'Один сезон',
+  'Open the calculator':
+    'Открыть калькулятор',
+  'Ours does not stand on one. It is a trailer on an 18ft platform, so when the season moves, it moves with it: the water in summer, the slopes in winter, and nothing left behind in either place.':
+    'Наш ни на одном не стоит. Это прицеп на платформе 18 футов, и когда сезон переезжает, он переезжает вместе с ним: вода летом, склоны зимой, и ни в одном месте ничего после себя.',
+  'Paid pitch in the centre':
+    'Платное место в центре',
+  'Paid, in the centre':
+    'Платное, в центре',
+  'Pays back a working build in':
+    'Рабочая сборка окупается за',
+  'Pick a country, a kind of place and how busy you expect to be. Profit a day, profit a season, payback and the break-even number of drinks, on figures you can edit.':
+    'Выберите страну, тип места и ожидаемый спрос. Прибыль в день, прибыль за сезон, окупаемость и безубыточность в напитках, на цифрах, которые можно править.',
+  'Pick a country, a kind of place and how busy you expect to be. The calculator runs the same arithmetic we run, on figures you can edit, and shows the weak case beside the base one.':
+    'Выберите страну, тип места и ожидаемый спрос. Калькулятор считает ту же арифметику, что и мы, на цифрах, которые можно править, и показывает слабый сценарий рядом с базовым.',
+  'Pick the case below, then correct any figure that is wrong for you. It is counted in your browser and nothing is sent anywhere.':
+    'Выберите случай ниже, потом поправьте любую цифру, которая у вас другая. Считается в вашем браузере, никуда ничего не уходит.',
+  'Pick the country, the kind of place and how busy you expect to be, and the calculator gives you profit a day, profit a season, the payback and the number of drinks a day that covers the costs. Every figure in it is editable and labelled as a fact or as our assumption.':
+    'Выберите страну, тип места и ожидаемый спрос, и калькулятор даст прибыль в день, прибыль за сезон, окупаемость и число напитков в день, которое покрывает расходы. Любую цифру в нём можно править, и у каждой стоит метка: факт или наше допущение.',
+  'Pitch fees in the centre of resort towns rose three to seven times at the 2026 municipal auctions.':
+    'Плата за место в центре курортных городов выросла в три-семь раз на муниципальных аукционах 2026 года.',
+  'Profit a day is the number of drinks times what is left of the average check after the cost of goods, card acquiring, tax and the consumables on each drink, less labour, running costs and the pitch. The average check is taken at three quarters of the cocktail price, because people order beer and coffee as well. A season is that figure times the number of days. Two seasons are the two added together, less the cost of moving the unit once.':
+    'Прибыль в день это число напитков, умноженное на то, что остаётся от среднего чека после себестоимости, эквайринга, налога и расходников на каждый напиток, минус труд, текущие расходы и место. Средний чек берётся в три четверти цены коктейля, потому что люди заказывают ещё и пиво с кофе. Сезон это та же цифра, умноженная на число дней. Два сезона это их сумма минус один переезд юнита.',
+  'Profit a season, base case':
+    'Прибыль за сезон, базовый сценарий',
+  'Quiet':
+    'Низкий',
+  'Red flags':
+    'Красные флаги',
+  'Run the numbers for your country':
+    'Посчитать для своей страны',
+  'Run this country in the calculator':
+    'Посчитать эту страну в калькуляторе',
+  'Running costs a day':
+    'Прочие расходы в день',
+  'Salon':
+    'Салон',
+  'Season, days':
+    'Сезон, дней',
+  'Second':
+    'Второе',
+  'Simplified tax, and the rate depends on where the unit stands.':
+    'Упрощённый налог, и ставка зависит от того, где стоит юнит.',
+  'Six taps as standard, a glycol chiller and a cooled cellar for six to eighteen kegs. The unit every figure in the calculator is run on.':
+    'Шесть кранов в стандарте, гликолевый охладитель и охлаждаемый подвал на шесть-восемнадцать кег. Юнит, на котором посчитана каждая цифра в калькуляторе.',
+  'Summer by the water, winter in the mountains. One trailer works two seasons in a year, where a built bar works one.':
+    'Летом у воды, зимой в горах. Один прицеп работает два сезона в году там, где построенный бар работает один.',
+  'Talk to us':
+    'Поговорить с нами',
+  'Tax':
+    'Налог',
+  'Tax, % of the check':
+    'Налог, % от чека',
+  'The average check is three quarters of the cocktail price, because people order beer and coffee too. Fixed costs are labour, running costs and a cheap pitch on the edge of town.':
+    'Средний чек это три четверти цены коктейля, потому что люди заказывают ещё пиво и кофе. Постоянные расходы это труд, текущие расходы и недорогое место на окраине.',
+  'The bar and the coffee unit':
+    'Бар и кофейный юнит',
+  'The calculator':
+    'Калькулятор',
+  'The countries':
+    'Страны',
+  'The figures it is counting with':
+    'Цифры, по которым он считает',
+  'The four countries':
+    'Четыре страны',
+  'The line-up':
+    'Линейка',
+  'The menu prices behind these figures are from 2023.':
+    'Цены меню за этими цифрами взяты за 2023 год.',
+  'The mountain premium over the city is about 6%.':
+    'Горная надбавка к городу около 6%.',
+  'The one that matters':
+    'Та, что решает',
+  'The other half of what we build':
+    'Вторая половина того, что мы строим',
+  'The pitch':
+    'Место',
+  'The pitch a day':
+    'Место в день',
+  'The rules for selling alcohol from a mobile point are not confirmed.':
+    'Правила продажи алкоголя с мобильной точки не подтверждены.',
+  'The salon':
+    'Салон',
+  'The same 18ft chassis and shell, fitted out three ways. Prices are what the unit costs you, delivered.':
+    'Одно и то же шасси 18 футов и один корпус, три варианта начинки. Цены это то, во что юнит обходится вам с доставкой.',
+  'The same workshop builds stone-clad residences to stay in: two sizes, seven days off any grid, on their own wheels. A separate product with its own pages.':
+    'Тот же цех делает резиденции в каменной облицовке, чтобы в них жить: два размера, семь дней без всякой сети, на своих колёсах. Отдельный продукт со своими страницами.',
+  'The sources':
+    'Источники',
+  'The unit is the advertisement':
+    'Юнит и есть реклама',
+  'The unit is yours, on your company, with an invoice and a serial number. You choose the pitch, the menu and the staff, and you keep everything it makes. We build it, deliver it and answer the phone afterwards.':
+    'Юнит ваш, на вашей компании, со счётом и серийным номером. Место, меню и людей выбираете вы, и всё, что он зарабатывает, остаётся вам. Мы его строим, привозим и потом берём трубку.',
+  'The venue\'s own ground':
+    'Своя площадка заведения',
+  'The whole point of this site':
+    'Ради чего этот сайт',
+  'There is no bill of materials behind the salon figure yet, and the two prices above it are built up from component costs rather than from quotations. Read them as estimates, which is what the label says.':
+    'За цифрой салона пока нет спецификации материалов, а две цены над ней собраны из стоимости компонентов, а не из коммерческих предложений. Читайте их как оценки, о чём и говорит метка.',
+  'There is no single figure for what a unit takes in a day: a cocktail is €6.26 by the water in Uzbekistan and €12.25 in the Georgian mountains, and the season is 75 days in one place and 150 in another. So the arithmetic is a calculator rather than a number, and it runs on figures you can edit and a source label on every one of them.':
+    'Единой цифры выручки за день не существует: коктейль стоит €6,26 у воды в Узбекистане и €12,25 в горах Грузии, а сезон длится 75 дней в одном месте и 150 в другом. Поэтому арифметика это калькулятор, а не число, и он считает по цифрам, которые можно править, с меткой источника у каждой.',
+  'Third':
+    'Третье',
+  'Three kinds of place':
+    'Три типа места',
+  'Three units, one platform':
+    'Три юнита, одна платформа',
+  'Tiny Mansion: a mobile bar that works two seasons a year':
+    'Tiny Mansion: мобильный бар, который работает два сезона в году',
+  'Turkey':
+    'Турция',
+  'Turnover tax taken at 6%, an assumption inside a range of 3.5% to 12%.':
+    'Налог с оборота взят в 6%, это допущение внутри диапазона 3,5-12%.',
+  'Turnover tax, taken at 4%, which is an assumption rather than a confirmed rate for this activity.':
+    'Налог с оборота взят в 4%, и это допущение, а не подтверждённая ставка для такой деятельности.',
+  'Two seasons a year':
+    'Два сезона в году',
+  'Two seasons a year, one trailer':
+    'Два сезона в году, один прицеп',
+  'Two seasons in a year':
+    'Два сезона в году',
+  'Two seasons instead of one':
+    'Два сезона вместо одного',
+  'Two ways to own one':
+    'Два способа владеть',
+  'Uzbekistan':
+    'Узбекистан',
+  'Uzbekistan · Tiny Mansion':
+    'Узбекистан · Tiny Mansion',
+  'VAT of 18% becomes compulsory above 100,000 GEL of turnover in twelve months.':
+    'НДС 18% становится обязательным после 100 000 GEL оборота за двенадцать месяцев.',
+  'We name the country and the kind of place, never a town, a resort or a venue. The arithmetic does not depend on which beach it is, and a page that names one is selling you a daydream.':
+    'Мы называем страну и тип места, но никогда город, курорт или заведение. Арифметика не зависит от того, какой это пляж, а страница, которая его называет, продаёт вам мечту.',
+  'What a pitch costs':
+    'Сколько стоит место',
+  'What is a fact and what is ours':
+    'Что факт, а что наше',
+  'What is left out':
+    'Что не входит в расчёт',
+  'What it earns is a question about your country':
+    'Сколько он зарабатывает, это вопрос про вашу страну',
+  'What it leaves depends on where it stands':
+    'Сколько он оставляет, зависит от того, где он стоит',
+  'Where the figures come from':
+    'Откуда взяты цифры',
+  'Where the figures come from · Tiny Mansion':
+    'Откуда взяты цифры · Tiny Mansion',
+  'Where we have the numbers':
+    'Где у нас есть цифры',
+  'Which of these are facts and which are assumptions':
+    'Что здесь факт, а что допущение',
+  'Why on wheels':
+    'Почему на колёсах',
+  'Will a mobile bar pay for itself? · Tiny Mansion':
+    'Окупится ли мобильный бар? · Tiny Mansion',
+  'Will it pay for itself where you are?':
+    'Окупится ли он там, где вы находитесь?',
+  'Work out your own case':
+    'Посчитать свой случай',
+  'You buy it and you run it':
+    'Вы покупаете и работаете сами',
+  'a year, two seasons, base case':
+    'в год, два сезона, базовый сценарий',
+  'assumption':
+    'допущение',
+  'fact':
+    'факт',
+  'profit a day':
+    'прибыль в день',
+  'profit a day = drinks × (average check × (1 − cost of goods − acquiring − tax) − consumables) − labour − running costs − pitch':
+    'прибыль в день = напитки × (средний чек × (1 − себестоимость − эквайринг − налог) − расходники) − труд − прочие расходы − место',
+  'profit a season':
+    'прибыль за сезон',
+  'the season, in all':
+    'за сезон, всего',
+  'the weak case':
+    'слабый сценарий',
+  '€52,000 to €79,500, working build €66,000':
+    '€52 000 - €79 500, рабочая сборка €66 000',
+  'Grand Residence 24ft · Tiny Mansion':
+    'Grand Residence 24ft · Tiny Mansion',
+  'Residence 21ft · Tiny Mansion':
+    'Residence 21ft · Tiny Mansion',
+  'Korsakov Group  ·  Mobile units':
+    'Korsakov Group  ·  Мобильные юниты',
   'Tiny Mansion is a project of Korsakov Group d.o.o., a company registered in Budva, Montenegro.':
     'Tiny Mansion это проект компании Korsakov Group d.o.o., зарегистрированной в Будве, Черногория.',
   'Tiny Mansion is a project of Korsakov Group d.o.o., a limited liability company registered in Montenegro.':
@@ -1483,7 +1843,7 @@ window.DICT.ru = {
   'Show photo %1 of %2': 'Фото %1 из %2'
   },
   html: {
-  'hero-title': 'Дом, который едет туда, где <em>сезон</em>',
-  'manifesto': 'Отель хорош ровно настолько, насколько хорошо <em>место, где он построен</em>.'
+  'hero-title': 'Бар, который едет за <em>сезоном</em>',
+  'manifesto': 'Бар хорош ровно настолько, насколько хорошо <em>место, где он стоит</em>.'
   }
 };

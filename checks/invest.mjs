@@ -5,13 +5,23 @@
    описание на месте, страница не едет вбок и не роняет скрипт. */
 import pw from './pw.mjs';
 import { serve } from './srv.mjs';
+import fs from 'node:fs'; import path from 'node:path';
+const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 
+/* Страницы инвесторам сняты с сайта 2026-11-29 и будут переписаны под
+   бары. Проверка остаётся на месте и включается сама, как только
+   gen_invest.py снова их соберёт: пустой список значит, что проверять
+   нечего, а не что всё хорошо. */
 const PAGES = [
   ['/invest/en/', 'en', /[Ѐ-ӿ]/, 'кириллица в английской версии'],
   ['/invest/',    'ru', null,     null],
   ['/invest/sr/', 'sr', /[Ѐ-ӿ]/, 'кириллица в сербской версии'],
   ['/invest/tr/', 'tr', /[Ѐ-ӿ]/, 'кириллица в турецкой версии'],
-];
+].filter(([u]) => fs.existsSync(path.join(ROOT, u.replace(/^\//, ''), 'index.html')));
+if (!PAGES.length) {
+  console.log('страниц инвесторам на сайте нет, проверять нечего');
+  process.exit(0);
+}
 /* Латиница, которой на русской странице место. */
 /* Метки на этой странице набраны через text-transform, поэтому innerText
    отдаёт их прописными, поэтому сравнение идёт без учёта регистра, иначе «RESIDENCE 21FT»

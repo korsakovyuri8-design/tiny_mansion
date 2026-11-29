@@ -17,56 +17,42 @@ for (const [w, h, dev] of [[390, 844, 'телефон'], [1280, 900, 'компь
     if (m.type() === 'error' && !/ERR_FAILED/.test(t)) errs.push('console: ' + t.slice(0, 120)); });
   await page.route('**://fonts.g*.com/**', r => r.abort());
 
-  /* калькулятор */
-  await page.goto('http://127.0.0.1:8410/bars/calculator/', { waitUntil: 'networkidle' });
+  /* калькулятор: выбор случая, правка поля, слабый сценарий рядом */
+  await page.goto('http://127.0.0.1:8410/calculator/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(400);
-  const rows0 = await page.locator('.calc-table--menu tbody tr').count();
-  const pay0 = (await page.locator('.calc-verdict, .calc-out').first().innerText().catch(() => '')).slice(0, 90);
-  rows0 > 0 ? ok('калькулятор: строк меню ' + rows0) : no('калькулятор: меню пустое');
+  const choices = await page.locator('.calc-choice').count();
+  choices >= 5 ? ok('калькулятор: строк выбора ' + choices) : no('калькулятор: выбор не отрисован');
 
-  const addBtn = page.locator('button', { hasText: /Add a line|Добавить/ }).first();
-  if (await addBtn.count()) {
-    await addBtn.click(); await page.waitForTimeout(250);
-    const rows1 = await page.locator('.calc-table--menu tbody tr').count();
-    rows1 === rows0 + 1 ? ok('добавление строки: ' + rows0 + ' → ' + rows1)
-                        : no('добавление строки не сработало: ' + rows0 + ' → ' + rows1);
-  } else no('кнопки «добавить строку» нет');
+  const answer0 = await page.locator('.calc-answer-num').innerText();
+  await page.locator('.calc-tab[data-choice="country"][data-value="uzbekistan"]').click();
+  await page.waitForTimeout(250);
+  const answer1 = await page.locator('.calc-answer-num').innerText();
+  answer1 !== answer0 ? ok('смена страны меняет ответ: ' + answer0 + ' → ' + answer1)
+                      : no('смена страны ничего не меняет');
 
-  /* правка цены должна пересчитать окупаемость */
-  const price = page.locator('.calc-table--menu input.n').first();
-  await price.fill('99'); await price.dispatchEvent('input'); await page.waitForTimeout(300);
-  const pay1 = (await page.locator('.calc-verdict, .calc-out').first().innerText().catch(() => '')).slice(0, 90);
-  pay1 !== pay0 ? ok('цена меняет расчёт') : no('цена не меняет расчёт (было «' + pay0 + '»)');
+  /* Правка любой цифры обязана пересчитать: в этом весь смысл страницы. */
+  const drinks = page.locator('.calc-in[data-line="drinks"]').first();
+  await drinks.fill('300'); await drinks.dispatchEvent('input'); await page.waitForTimeout(250);
+  const answer2 = await page.locator('.calc-answer-num').innerText();
+  answer2 !== answer1 ? ok('правка поля меняет ответ: ' + answer1 + ' → ' + answer2)
+                      : no('правка поля не пересчитывает');
 
-  /* удаление строки */
-  const del = page.locator('.calc-del').first();
-  if (await del.count()) {
-    const before = await page.locator('.calc-table--menu tbody tr').count();
-    await del.click(); await page.waitForTimeout(250);
-    const after = await page.locator('.calc-table--menu tbody tr').count();
-    after === before - 1 ? ok('удаление строки: ' + before + ' → ' + after)
-                         : no('удаление строки не сработало: ' + before + ' → ' + after);
-  } else no('кнопки удаления нет');
+  await page.locator('.calc-tab[data-choice="mode"][data-value="two"]').click();
+  await page.waitForTimeout(250);
+  const cols = await page.locator('#calc-lines tr').first().locator('td').count();
+  cols >= 3 ? ok('два сезона: в таблице две колонки') : no('два сезона: колонок ' + cols);
 
-  /* Вкладка проверяется на чистом калькуляторе: правленое меню не
-     перезаписывается намеренно, это и есть calc.dirty. */
-  await page.evaluate(() => { try { localStorage.removeItem('tm-calc'); } catch (e) {} });
-  await page.reload({ waitUntil: 'networkidle' }); await page.waitForTimeout(400);
-  const tabs = page.locator('.calc-tab');
-  if (await tabs.count() > 1) {
-    const t0 = await page.locator('.calc-table--menu tbody').innerText();
-    await tabs.nth(1).click(); await page.waitForTimeout(350);
-    const t1 = await page.locator('.calc-table--menu tbody').innerText();
-    t1 !== t0 ? ok('вкладка юнита перерисовывает меню') : no('вкладка юнита ничего не меняет');
-  } else no('вкладок юнита нет');
+  const low = await page.locator('#calc-low').innerText();
+  low.length > 10 ? ok('слабый сценарий рядом: ' + low.slice(0, 60)) : no('слабого сценария нет');
 
-  /* сохранение между заходами */
-  await page.reload({ waitUntil: 'networkidle' }); await page.waitForTimeout(400);
-  const kept = await page.locator('.calc-table--menu tbody').innerText();
-  kept.length > 10 ? ok('меню пережило перезагрузку') : no('меню после перезагрузки пустое');
+  /* Страница страны обязана показывать метку источника у каждого числа. */
+  await page.goto('http://127.0.0.1:8410/country/georgia/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(300);
+  const tags = await page.locator('.src-tag').count();
+  tags >= 9 ? ok('метки источника на странице страны: ' + tags) : no('меток источника всего ' + tags);
 
   /* переключатель языка на всех видах */
-  for (const u of ['/', '/bars/calculator/', '/salons/economics/', '/residence/residence-21/']) {
+  for (const u of ['/', '/calculator/', '/countries/', '/salons/economics/']) {
     await page.goto('http://127.0.0.1:8410' + u, { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
     const en = await page.locator('main').innerText();

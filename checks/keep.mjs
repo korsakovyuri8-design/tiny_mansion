@@ -21,6 +21,8 @@ export const KEEP = [
   /Yuri Korsakov/g, /Sergei Ermakov/g, /Nana Tabidze/g, /Aleksan Vartapetyan/g,
   /Draft & Craft Bar/g, /Espresso & Cocktail Lounge/g,
   /Espresso bar/g,   /* по-турецки пишется так же, как по-английски */
+  /* Коды валют и латинские названия стран-источников остаются как есть. */
+  /\bGEL\b/g, /\bAMD\b/g, /\bAZN\b/g, /\bUZS\b/g,
   /* Юридический адрес в русской версии намеренно оставлен в том виде,
      в каком он записан в реестре: это реквизит, а не фраза. */
   /Bjelastica 6/g, /Budva/g, /Montenegro/g, /KORSAKOV GROUP DOO/g,

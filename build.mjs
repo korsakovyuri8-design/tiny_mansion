@@ -79,8 +79,6 @@ const routes = await page.evaluate(() => {
   Object.keys(DATA.countries).forEach(id => out.push('/country/' + id + '/'));
   RESIDENCES.forEach(r => out.push('/residence/' + r.id + '/'));
   UNITS.forEach(u => out.push('/bar/' + u.id + '/'));
-  Object.values(DATA.countries).forEach(c =>
-    (c.farms || []).forEach(f => out.push('/farm/' + f.id + '/')));
   return out;
 });
 
@@ -157,6 +155,18 @@ for (const route of routes) {
    Каждый словарь лежит в lang/<код>.js и копируется в корень как есть.
    Страница не несёт в себе ни одного из них: загрузчик в <head> тянет
    ровно тот, на котором читают, а английскому не отдаётся ни байта. */
+/* data.json уезжает в корень сайта как есть: это источник всех цифр
+   калькулятора, и человек, который хочет их проверить, должен иметь
+   возможность открыть файл, а не выковыривать числа из страницы. */
+{
+  const src = path.join(ROOT, 'data.json');
+  if (!fs.existsSync(src)) throw new Error('нет data.json: цифры брать неоткуда');
+  JSON.parse(fs.readFileSync(src, 'utf8'));
+  fs.copyFileSync(src, path.join(ROOT, 'public-data.json'));
+  console.log('  данные  public-data.json' + ' '.repeat(12) +
+              Math.round(fs.statSync(src).size / 1024) + ' KB');
+}
+
 const LANG_DIR = path.join(ROOT, 'lang');
 const dicts = fs.readdirSync(LANG_DIR).filter(f => f.endsWith('.js')).sort();
 if (!dicts.length) throw new Error('в lang/ нет ни одного словаря');

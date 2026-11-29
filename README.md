@@ -7,7 +7,13 @@ from `main`, on the domain named in `CNAME`.
 
 **`src/index.html`** holds the whole site: markup, styles, data and script.
 This is the only page file to edit by hand. The translations live beside it in
-`lang/`, one file per language.
+`lang/`, one file per language, and the figures in `data.json`.
+
+The site sells **mobile bars, coffee units and salons**: a trailer that works
+by the water in summer and in the mountains in winter, in Georgia,
+Azerbaijan, Uzbekistan and Armenia. The calculator at `/calculator/` is the
+point of the whole thing. The residences, which the site used to be about,
+are one block at the foot of the home page and their own pages behind it.
 
 Everything else with an `index.html` in it (`/`, `about/`, `farm/f-pony/`, …)
 is **generated**. Editing those files is wasted work: the next build
@@ -28,6 +34,8 @@ Also hand-written:
 | `bars.py` | The commercial line: build cost from named components, retail at a fixed margin, and payback per market. |
 | `gen_bars.py` | Rewrites `/bars/economics/` out of `bars.py`. Replaces the section rather than appending, so it is safe to re-run. |
 | `gen_deck.py` | Rewrites the money slides of `deck/deck.html` out of `club.py` and `bars.py`. |
+| `data.json` | Every figure the calculator and the country pages count with, each one labelled fact or assumption. The only place they are written. |
+| `gen_data.py` | Writes `data.json` into the page between the `data:numbers` markers. |
 | `company.json` | The legal entity: name, registered address, tax and registry numbers. The only place they are written. |
 | `gen_company.py` | Lays `company.json` out across the site and checks every language has the words for it. |
 | `relaunch.py` | Changes the advertised launch quarter everywhere at once. |
@@ -66,7 +74,62 @@ still moves between them in the browser without a reload. Addresses shared
 back when the site used `#/` still work; they rewrite themselves to the real
 one.
 
-## The investor pages
+## The calculator, and the figures behind it
+
+`data.json` holds every number: the model constants, the demand levels, the
+unit prices, and for each country and each kind of place the cocktail price,
+the season length, the tax rate and the fixed costs a day. Each one carries
+`src`, **fact** or **assumption**, and the page prints that label beside the
+number. A figure with no label is a figure nobody can argue with, which is
+the opposite of what this site is for.
+
+```
+python3 gen_data.py && node build.mjs      # after any edit to data.json
+node checks/model.mjs                      # does the page still agree with the brief
+```
+
+`gen_data.py` writes the whole file into `src/index.html` between the
+`data:numbers` markers, so the calculator and the country pages read one
+object and the build bakes the rendered numbers into static files. A copy
+goes to `/public-data.json` so anyone can check the figures without reading
+the page source.
+
+**The arithmetic**, in one place in the script, used by the calculator, the
+country pages and the home page alike:
+
+```
+margin a drink = 0.75 × cocktail × (1 − cogs − acquiring − tax) − consumables
+profit a day   = drinks × margin − labour − running costs − pitch
+a season       = profit a day × days
+two seasons    = water + mountain − one move
+payback        = unit price ÷ (season or year)
+break-even     = (labour + running + pitch) ÷ margin a drink
+```
+
+`fixedPerDay` in `data.json` is the **whole** of the cost side. The
+calculator splits it into three editable lines: labour from `labourPerDay`,
+a pitch at `defaultVenuePerDay`, and running costs as whatever is left.
+Choosing another kind of pitch replaces the pitch line only, which is what
+keeps the owner's reference results reproducible on the defaults.
+
+`checks/model.mjs` drives the shipped page, not a copy of the formula: it
+clicks the real buttons and reads the real answer. The seven payback figures
+match to the tenth and the four annual ones to within a third of a percent,
+the difference being rounding in the reference, not in the model.
+
+Two rules the pages are held to and the checks look for: **no figure appears
+without its label**, and **the weak case is printed beside the base one**
+rather than hidden behind a tab. Payback moves three to ten times across the
+demand range, so a page that shows only the base case is selling a daydream.
+
+## The investor pages, off the site for now
+
+**They are not published.** They describe the residence model, €138,000 to
+€188,000 of entry at a 17% target, while the site now offers a share of a
+bar's profit on quite different terms. They came off on 29 November 2026 and
+will come back rewritten around bars. Nothing was deleted: `club.py` and
+`gen_invest.py` are untouched, one command writes all four pages again, and
+`checks/invest.mjs` switches itself back on as soon as it sees them.
 
 `/invest/` (Russian), `/invest/en/`, `/invest/sr/` and `/invest/tr/` are
 **generated**, not hand-written:
@@ -541,9 +604,15 @@ twice before believing it.
   section all state things someone could rely on, and a wrong word there is
   not a typo. Have each language read by someone who works in it before it
   is used to sell anything.
-- Georgia is on /bars/permits/ alongside Montenegro and Croatia while we
-  find out whether there is demand there. It is a market we are testing,
-  not one we have committed to.
+- `/bars/permits/` still covers Montenegro, Croatia and Georgia. Two of
+  those three are no longer markets the site talks about, and the countries
+  it does talk about are not on the page. It wants rewriting against the
+  four countries in `data.json`.
+- The salon price of €45,000 has no bill of materials behind it, and the
+  home page line-up therefore cannot honestly be ordered by price: the
+  coffee unit and the bar are the same money and the salon is cheaper than
+  both. The order on the page is the one the owner asked for, not an
+  ascending one, and the page does not claim otherwise.
 - Not one of the eight farms has a photograph. Every farm page is a colour
   block, and /farms/ is a page about farms with no farm on it.
 - `analytics.js` needs an account: fill in `SRC` and `ID`.

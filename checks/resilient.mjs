@@ -15,7 +15,7 @@ console.log('\n═══ JavaScript выключен');
   const ctx = await b.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.route('**://fonts.g*.com/**', r => r.abort());
-  for (const u of ['/', '/bars/', '/salons/economics/', '/enquiry/', '/residence/residence-21/']) {
+  for (const u of ['/', '/calculator/', '/countries/', '/country/georgia/', '/enquiry/']) {
     await page.goto('http://127.0.0.1:8411' + u, { waitUntil: 'domcontentloaded' });
     const r = await page.evaluate(() => {
       const v = document.querySelector('.view-section.active');
@@ -55,7 +55,7 @@ console.log('\n═══ словарь /ru.js недоступен');
   page.on('pageerror', e => errs.push(String(e).slice(0, 100)));
   await page.route('**://fonts.g*.com/**', r => r.abort());
   await page.addInitScript(() => { try { localStorage.setItem('tm-lang', 'ru'); } catch (e) {} });
-  await page.goto('http://127.0.0.1:8412/bars/economics/', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:8412/calculator/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(600);
   const r = await page.evaluate(() => {
     const v = document.querySelector('.view-section.active');

@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 const HERE = path.resolve(new URL('.', import.meta.url).pathname);
 const ORDER = [
+  ['model',        'the calculator against the reference results'],
   ['routes',       'addresses, the language round-trip and the reveal'],
   ['links',        'internal links and subresources'],
   ['dashes',       'the em dash, which is not used on this site'],

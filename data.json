@@ -1,0 +1,176 @@
+{
+  "_comment": [
+    "Все числа калькулятора и страниц стран. Меняются здесь, код не трогается.",
+    "У каждого значения стоит src: fact это цифра из источника (меню, кодекс,",
+    "аукцион), assumption это наша оценка. Сайт показывает эту метку рядом",
+    "с числом, поэтому пустой src недопустим.",
+    "Собран 2026-11-29 по брифу владельца."
+  ],
+  "meta": {
+    "preparedOn": "2026-11-29",
+    "ratesAsOf": "late November 2026",
+    "rates": { "GEL": 2.8406, "AMD": 394.84, "AZN": 1.864, "UZS": 13180 },
+    "sources": [
+      "menus of working bars in each country, 2023 to 2026",
+      "national tax codes",
+      "municipal pitch auctions",
+      "central bank exchange rates"
+    ],
+    "excluded": [
+      "delivery and customs clearance of the unit",
+      "the tow vehicle",
+      "insurance",
+      "alcohol licences"
+    ]
+  },
+
+  "model": {
+    "cogs":                 { "v": 0.22, "src": "assumption", "label": "cost of goods, share of the check" },
+    "acquiring":            { "v": 0.02, "src": "assumption", "label": "card acquiring, share of the check" },
+    "consumablesPerDrink":  { "v": 0.15, "src": "assumption", "label": "cups, straws, ice, per drink, euro" },
+    "checkShareOfCocktail": { "v": 0.75, "src": "assumption", "label": "average check as a share of the cocktail price" },
+    "moveBetweenSeasons":   { "v": 750,  "src": "assumption", "label": "moving the unit between the two seasons, euro" },
+    "defaultVenuePerDay":   { "v": 25,   "src": "assumption", "label": "pitch inside fixedPerDay by default: a cheap one on the edge of town, euro a day" },
+    "equipmentThresholdSeasons": 2.5,
+    "_fixedPerDayIsMadeOf": [
+      "fixedPerDay in each place below is the whole of labour plus running costs plus a pitch.",
+      "The calculator splits it into three editable lines: labour from labourPerDay,",
+      "a pitch at defaultVenuePerDay, and running costs as whatever is left over.",
+      "Choosing a different kind of pitch replaces the pitch line only, so the",
+      "reference results stay reproducible on the defaults."
+    ]
+  },
+
+  "demand": {
+    "_label": "drinks sold a day",
+    "src": "assumption",
+    "city":     { "low": 40, "base": 80,  "high": 160 },
+    "water":    { "low": 60, "base": 120, "high": 220 },
+    "mountain": { "low": 60, "base": 120, "high": 220 }
+  },
+
+  "units": [
+    { "id": "coffee", "name": "Coffee unit", "platformFt": 18,
+      "priceLow": 52000, "priceHigh": 80000, "priceWorking": 66000,
+      "src": "assumption", "note": "built up from a bill of materials, retail at cost plus 40%" },
+    { "id": "bar", "name": "Bar", "platformFt": 18,
+      "priceLow": 52000, "priceHigh": 79500, "priceWorking": 66000,
+      "src": "assumption", "note": "built up from a bill of materials, retail at cost plus 40%" },
+    { "id": "salon", "name": "Salon", "platformFt": 18,
+      "priceLow": 45000, "priceHigh": 45000, "priceWorking": 45000,
+      "src": "assumption", "note": "no bill of materials behind this figure yet" }
+  ],
+  "calculatorUnitPrices": [52000, 66000, 79500],
+
+  "labourPerDay": {
+    "_label": "two people, ten hours, euro a day",
+    "src": "assumption",
+    "ge": 100, "am": 90, "az": 90, "uz": 60
+  },
+
+  "venuePerDay": {
+    "centre": { "low": 96, "high": 370, "src": "fact", "note": "municipal auctions in Georgia, 2026" },
+    "edge":   { "low": 20, "high": 30,  "src": "assumption", "note": "" },
+    "own":    { "low": 0,  "high": 0,   "src": "fact", "note": "the venue's own ground, no pitch fee" }
+  },
+
+  "placeTypes": [
+    { "id": "city", "name": "City" },
+    { "id": "water", "name": "By the water" },
+    { "id": "mountain", "name": "Mountains" }
+  ],
+
+  "countries": [
+    {
+      "id": "georgia", "code": "ge", "name": "Georgia",
+      "taxNote": "1% for small business, but VAT of 18% becomes compulsory above 100,000 GEL of turnover in twelve months, so the base and high cases are run at 13%.",
+      "places": {
+        "city":     { "cocktail": { "v": 7.74,  "src": "assumption", "note": "from 2026 price reviews" },
+                      "seasonDays": { "v": 150, "src": "assumption" },
+                      "tax": { "low": 0.01, "base": 0.13, "high": 0.13, "src": "fact", "note": "1% small business, 13% once VAT applies" },
+                      "fixedPerDay": { "v": 155, "src": "assumption" } },
+        "water":    { "cocktail": { "v": 9.10,  "src": "fact", "note": "menus" },
+                      "seasonDays": { "v": 100, "src": "fact" },
+                      "tax": { "low": 0.13, "base": 0.13, "high": 0.13, "src": "fact" },
+                      "fixedPerDay": { "v": 221, "src": "assumption" } },
+        "mountain": { "cocktail": { "v": 12.25, "src": "fact", "note": "menus" },
+                      "seasonDays": { "v": 90,  "src": "assumption" },
+                      "tax": { "low": 0.13, "base": 0.13, "high": 0.13, "src": "fact" },
+                      "fixedPerDay": { "v": 160, "src": "assumption" } }
+      },
+      "redFlags": [
+        "VAT of 18% becomes compulsory above 100,000 GEL of turnover in twelve months.",
+        "Pitch fees in the centre of resort towns rose three to seven times at the 2026 municipal auctions.",
+        "The rules for selling alcohol from a mobile point are not confirmed."
+      ]
+    },
+    {
+      "id": "azerbaijan", "code": "az", "name": "Azerbaijan",
+      "taxNote": "Simplified tax, and the rate depends on where the unit stands.",
+      "places": {
+        "city":     { "cocktail": { "v": 9.60,  "src": "fact", "note": "menus" },
+                      "seasonDays": { "v": 150, "src": "assumption" },
+                      "tax": { "low": 0.02, "base": 0.02, "high": 0.02, "src": "fact" },
+                      "fixedPerDay": { "v": 145, "src": "assumption" } },
+        "water":    { "cocktail": { "v": 12.18, "src": "fact", "note": "menus" },
+                      "seasonDays": { "v": 100, "src": "assumption" },
+                      "tax": { "low": 0.06, "base": 0.06, "high": 0.06, "src": "fact" },
+                      "fixedPerDay": { "v": 165, "src": "assumption" } },
+        "mountain": { "cocktail": { "v": 10.06, "src": "fact", "note": "menus" },
+                      "seasonDays": { "v": 100, "src": "assumption" },
+                      "tax": { "low": 0.02, "base": 0.02, "high": 0.02, "src": "fact" },
+                      "fixedPerDay": { "v": 150, "src": "assumption" } }
+      },
+      "redFlags": []
+    },
+    {
+      "id": "uzbekistan", "code": "uz", "name": "Uzbekistan",
+      "taxNote": "Turnover tax, taken at 4%, which is an assumption rather than a confirmed rate for this activity.",
+      "places": {
+        "city":     { "cocktail": { "v": 7.59, "src": "assumption" },
+                      "seasonDays": { "v": 150, "src": "assumption" },
+                      "tax": { "low": 0.04, "base": 0.04, "high": 0.04, "src": "assumption" },
+                      "fixedPerDay": { "v": 95, "src": "assumption" } },
+        "water":    { "cocktail": { "v": 6.26, "src": "fact", "note": "menus, 2023" },
+                      "seasonDays": { "v": 90, "src": "assumption" },
+                      "tax": { "low": 0.04, "base": 0.04, "high": 0.04, "src": "assumption" },
+                      "fixedPerDay": { "v": 95, "src": "assumption" } },
+        "mountain": { "cocktail": { "v": 9.77, "src": "fact", "note": "menus, 2023" },
+                      "seasonDays": { "v": 90, "src": "assumption" },
+                      "tax": { "low": 0.04, "base": 0.04, "high": 0.04, "src": "assumption" },
+                      "fixedPerDay": { "v": 105, "src": "assumption" } }
+      },
+      "redFlags": [
+        "An alcohol permit in catering may require premises with a store room; whether that applies to a trailer is not confirmed.",
+        "The menu prices behind these figures are from 2023."
+      ]
+    },
+    {
+      "id": "armenia", "code": "am", "name": "Armenia",
+      "taxNote": "Turnover tax taken at 6%, an assumption inside a range of 3.5% to 12%.",
+      "places": {
+        "city":     { "cocktail": { "v": 8.61, "src": "fact", "note": "menus" },
+                      "seasonDays": { "v": 150, "src": "assumption" },
+                      "tax": { "low": 0.06, "base": 0.06, "high": 0.06, "src": "assumption", "note": "range 3.5% to 12%" },
+                      "fixedPerDay": { "v": 145, "src": "assumption" } },
+        "water":    { "cocktail": { "v": 7.85, "src": "fact", "note": "source about a year old" },
+                      "seasonDays": { "v": 75, "src": "assumption" },
+                      "tax": { "low": 0.06, "base": 0.06, "high": 0.06, "src": "assumption" },
+                      "fixedPerDay": { "v": 135, "src": "assumption" } },
+        "mountain": { "cocktail": { "v": 9.12, "src": "fact", "note": "menus" },
+                      "seasonDays": { "v": 90, "src": "assumption" },
+                      "tax": { "low": 0.06, "base": 0.06, "high": 0.06, "src": "assumption" },
+                      "fixedPerDay": { "v": 150, "src": "assumption" } }
+      },
+      "redFlags": [
+        "Delivery runs through Georgia only: the border with Turkey is closed.",
+        "The mountain premium over the city is about 6%."
+      ]
+    }
+  ],
+
+  "onRequest": [
+    { "name": "Kyrgyzstan", "note": "Alcohol was taken off the largest ski resort, on data from December 2024." },
+    { "name": "Turkey", "note": "" }
+  ]
+}

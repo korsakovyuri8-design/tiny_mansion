@@ -27,7 +27,7 @@
   <meta property="og:image" content="https://tinymansion.co/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Residence 21ft standing on a working farm in Montenegro">
+  <meta property="og:image:alt" content="A mobile bar unit on an 18ft trailer, lit at dusk">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mobile bars and coffee units · Tiny Mansion">
@@ -350,9 +350,10 @@
       position: absolute; inset: 0;
       /* Plain url() first: a browser without image-set() ignores the second
          declaration and keeps this one. */
-      background-image: url('/residence-21.jpg');
-      background-image: image-set(url('/residence-21-2048.webp') type('image/webp'),
-                                  url('/residence-21.jpg')       type('image/jpeg'));
+      /* Герой это бар, а не резиденция: сайт продаёт юниты. */
+      background-image: url('/cafe-alpine.jpg');
+      background-image: image-set(url('/cafe-alpine-2048.webp') type('image/webp'),
+                                  url('/cafe-alpine.jpg')       type('image/jpeg'));
       background-size: cover; background-position: center;
       transform: scale(1.06);
       animation: driftIn 18s ease-out forwards;
@@ -623,9 +624,9 @@
        both rules above, or the wide version would win on source order. */
     @media (max-width: 900px) {
       .hero-media {
-        background-image: url('/residence-21.jpg');
-        background-image: image-set(url('/residence-21-1024.webp') type('image/webp'),
-                                    url('/residence-21.jpg')       type('image/jpeg'));
+        background-image: url('/cafe-alpine.jpg');
+        background-image: image-set(url('/cafe-alpine-1024.webp') type('image/webp'),
+                                    url('/cafe-alpine.jpg')       type('image/jpeg'));
       }
       .cta-band-media {
         background-image: url('/network-evening.jpg');
@@ -658,6 +659,10 @@
        разрыв слова как гарантия там, где нет. Обычный заголовок не трогает:
        правило срабатывает, только когда слово иначе не помещается. */
     h1, h2, h3, .page-title { overflow-wrap: break-word; hyphens: auto; }
+    /* Переносы по слогам спасают длинное слово в абзаце и уродуют заголовок
+       из трёх слов: «пе-реезжает» читается как опечатка. В герое они сняты,
+       а за тем, чтобы слово влезло, следит checks/longword.mjs. */
+    .hero-inner h1 { hyphens: none; }
 
     .page-title { font-size: var(--t-display); line-height: 1.02; letter-spacing: -0.015em; }
     .page-lede { font-size: var(--t-lede); line-height: 1.6; color: var(--body); max-width: 56ch; margin-top: 18px; }
@@ -1031,6 +1036,59 @@
     .calc-row.sum dt, .calc-row.sum dd {
       font-family: var(--font-serif); font-size: clamp(19px, 2vw, 25px); color: var(--ink);
     }
+    /* ── калькулятор и страницы стран ───────────────────────────
+       Метка источника: у каждого числа на сайте стоит «факт» или
+       «допущение». Она набрана мелким моноширинным и приглушена, чтобы
+       не спорить с самим числом, но её нельзя не заметить. */
+    .src-tag {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); white-space: nowrap;
+      margin-left: 6px;
+    }
+    .calc-choices { margin-top: 38px; display: grid; gap: 22px; }
+    .calc-choice-label {
+      display: block; font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-ink);
+      margin-bottom: 10px;
+    }
+    /* На телефоне четыре страны в строку не встают, поэтому кнопки
+       переносятся и растягиваются, а не сжимаются до нечитаемого. */
+    .calc-choice .calc-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+    .calc-choice .calc-tab { flex: 1 1 auto; min-width: 7.5em; }
+    .calc-answer-num {
+      display: block; font-family: var(--font-serif);
+      font-size: clamp(38px, 6vw, 64px); line-height: 1; margin-bottom: 14px;
+    }
+    .unit-price {
+      font-family: var(--font-serif); font-size: 19px; color: var(--ink);
+      margin: 10px 0 12px;
+    }
+    .country-row {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 26px;
+      padding: 22px 0; border-bottom: 1px solid var(--rule);
+      text-decoration: none; color: inherit;
+    }
+    .country-row:first-child { border-top: 1px solid var(--rule); }
+    .country-row-name { flex: 1 1 8em; font-size: clamp(21px, 2.4vw, 28px); }
+    .country-row-num { font-family: var(--font-serif); font-size: 19px; text-align: right; }
+    .country-row-sub {
+      display: block; font-family: var(--font-mono); font-size: 10px;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+      margin-top: 4px;
+    }
+    .country-row:hover .country-row-name { color: var(--gold-ink); }
+    .bullets { margin: 0; padding-left: 20px; }
+    .bullets li { font-size: 17px; line-height: 1.75; color: var(--body); margin-bottom: 12px; }
+    .qa-details { border-top: 1px solid var(--rule); padding-top: 18px; }
+    .qa-details summary {
+      cursor: pointer; font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-ink);
+      /* Текст в 11px даёт цель высотой 17px, а WCAG 2.5.8 просит 24:
+         размер держится на отступах, как и у кнопок языка. */
+      padding: 6px 0; min-height: 24px; display: flex; align-items: center;
+    }
+    .qa-details[open] summary { margin-bottom: 18px; }
+
     .calc-answer {
       margin-top: 34px; background: var(--ink); color: var(--bg-cream);
       padding: clamp(26px, 4vw, 44px);
@@ -1222,15 +1280,12 @@
       <div class="header-inner">
         <a href="/" class="wordmark" lang="en">Tiny Mansion</a>
         <nav class="nav" aria-label="Main">
-          <a href="/residences/" class="nav-link">Residences</a>
-          <a href="/farms/" class="nav-link">Farms</a>
-          <a href="/bars/" class="nav-link">Bars</a>
+          <a href="/calculator/" class="nav-link">Calculator</a>
+          <a href="/countries/" class="nav-link">Countries</a>
+          <a href="/bars/" class="nav-link">Units</a>
           <a href="/salons/" class="nav-link">Salons</a>
+          <a href="/method/" class="nav-link">Method</a>
           <a href="/about/" class="nav-link">About</a>
-          <!-- A separate page, not a view of this one: leaves the site.
-               It exists in both languages as two files, so the link follows
-               whichever one the visitor is reading. See applyLang. -->
-          <a href="/invest/en/" class="nav-link" data-invest="">Invest</a>
           <a href="/enquiry/" class="nav-link">Enquire</a>
         </nav>
         <div class="lang" role="group" aria-label="Language">
@@ -1263,14 +1318,14 @@
       <div class="hero" id="hero">
         <div class="hero-media"></div>
         <div class="hero-scrim"></div>
-        <span class="hero-rail">Korsakov Group &nbsp;·&nbsp; Montenegro</span>
+        <span class="hero-rail">Korsakov Group &nbsp;·&nbsp; Mobile units</span>
         <div class="container hero-inner">
-          <span class="eyebrow on-dark">First residences deploy Q1 2027</span>
-          <h1 data-i18n-html="hero-title">A house that moves to where the <em>season</em> is</h1>
-          <p class="hero-sub">Off-grid stone-clad residences placed on working farms. Seven days without a single connection to anything.</p>
+          <span class="eyebrow on-dark">Two seasons a year, one trailer</span>
+          <h1 data-i18n-html="hero-title">A bar that moves with the <em>season</em></h1>
+          <p class="hero-sub">Summer by the water, winter in the mountains. One trailer works two seasons in a year, where a built bar works one.</p>
           <div class="hero-actions">
-            <a class="btn btn-light" href="#choose-country">Choose a country</a>
-            <a class="btn btn-gold" href="#choose-residence">See the residences</a>
+            <a class="btn btn-light" href="/calculator/">Run the numbers for your country</a>
+            <a class="btn btn-gold" href="#units">See the units</a>
           </div>
         </div>
       </div>
@@ -1283,200 +1338,133 @@
       <!-- MANIFESTO -->
       <section class="manifesto">
         <div class="container">
-          <span class="eyebrow centered reveal">The idea</span>
-          <h2 class="manifesto-quote reveal d1" data-i18n-html="manifesto">A hotel is only as good as the <em>spot it was built on</em>.</h2>
-          <p class="manifesto-body reveal d2">Ours isn't built on one. It is engineered like a yacht and registered as a vehicle, so it can be lifted off one farm and set down on another in a matter of hours. When the mountains go quiet, it is already somewhere else.</p>
+          <h2 class="manifesto-quote reveal d1" data-i18n-html="manifesto">A bar is only as good as the <em>spot it stands on</em>.</h2>
+          <p class="manifesto-body reveal d2">Ours does not stand on one. It is a trailer on an 18ft platform, so when the season moves, it moves with it: the water in summer, the slopes in winter, and nothing left behind in either place.</p>
         </div>
       </section>
 
-      <!-- STEP ONE: COUNTRIES -->
-      <section class="countries" id="choose-country">
+      <!-- THE LINE-UP -->
+      <section class="specstrip" id="units">
         <div class="container">
           <div class="section-head reveal">
-            <span class="eyebrow">Step one</span>
-            <h2 class="serif">Choose a country</h2>
-            <p>Montenegro opens first. The rest follow as each farm network is built, one country at a time.</p>
+            <span class="eyebrow">The line-up</span>
+            <h2 class="serif">Three units, one platform</h2>
+            <p>The same 18ft chassis and shell, fitted out three ways. Prices are what the unit costs you, delivered.</p>
+          </div>
+          <!-- unit:lineup -->
+          <div class="specstrip-grid">
+            <div class="specstrip-item reveal">
+              <span class="specstrip-num">01</span>
+              <h3 class="serif">Coffee unit</h3>
+              <p class="unit-price">€52,000 to €80,000 <span class="src-tag">assumption</span></p>
+              <p>Espresso, filter and a short cold list. A two-group machine, two grinders, under-counter cold. The quiet one: it works mornings and it works in winter.</p>
+            </div>
+            <div class="specstrip-item reveal d1">
+              <span class="specstrip-num">02</span>
+              <h3 class="serif">Bar</h3>
+              <p class="unit-price">€52,000 to €79,500, working build €66,000 <span class="src-tag">assumption</span></p>
+              <p>Six taps as standard, a glycol chiller and a cooled cellar for six to eighteen kegs. The unit every figure in the calculator is run on.</p>
+            </div>
+            <div class="specstrip-item reveal d2">
+              <span class="specstrip-num">03</span>
+              <h3 class="serif">Salon</h3>
+              <p class="unit-price">€45,000 <span class="src-tag">assumption</span></p>
+              <p>Four nail stations or three barber chairs, with extraction at every seat. Sold to people who already do the work and want it to move.</p>
+            </div>
+          </div>
+          <!-- /unit:lineup -->
+          <p class="fineprint" style="margin-top:34px;">There is no bill of materials behind the salon figure yet, and the two prices above it are built up from component costs rather than from quotations. Read them as estimates, which is what the label says.</p>
+          <div class="trade-actions reveal d1" style="margin-top:30px;">
+            <a class="btn btn-line" href="/bars/">The bar and the coffee unit</a>
+            <a class="btn btn-line" href="/salons/">The salon</a>
+            <a class="btn btn-line" href="/bars/spec/">Full specification</a>
           </div>
         </div>
-        <div class="country-panels" id="country-panels">
-      <div class="country-panel" role="button" tabindex="0" onclick="openCountry('montenegro')">
-        <div class="country-panel-media"><picture><source type="image/webp" srcset="/montenegro-1024.webp 1024w, /montenegro-1440.webp 1440w, /montenegro-2048.webp 2048w" sizes="(max-width: 700px) 100vw, 25vw"><img class="photo-block" src="/montenegro.jpg" alt="Three residences standing on a working farm in Montenegro, vineyard and olive terraces below a limestone massif" loading="lazy" decoding="async"></picture></div>
-        <div class="country-panel-scrim"></div>
-        <div class="country-panel-body">
-          <span class="country-panel-index">01</span>
-          <h3 class="serif">Montenegro</h3>
-          <span class="country-panel-status">25 residences planned</span>
-        </div>
-      </div>
-      <div class="country-panel" role="button" tabindex="0" onclick="openCountry('croatia')">
-        <div class="country-panel-media"><div class="color-block" style="background-color:#4A4C50"></div></div>
-        <div class="country-panel-scrim"></div>
-        <div class="country-panel-body">
-          <span class="country-panel-index">02</span>
-          <h3 class="serif">Croatia</h3>
-          <span class="country-panel-status">Planned 2028</span>
-        </div>
-      </div>
-      <div class="country-panel" role="button" tabindex="0" onclick="openCountry('greece')">
-        <div class="country-panel-media"><div class="color-block" style="background-color:#54503F"></div></div>
-        <div class="country-panel-scrim"></div>
-        <div class="country-panel-body">
-          <span class="country-panel-index">03</span>
-          <h3 class="serif">Greece</h3>
-          <span class="country-panel-status">Planned 2029</span>
-        </div>
-      </div>
-      <div class="country-panel" role="button" tabindex="0" onclick="openCountry('switzerland')">
-        <div class="country-panel-media"><div class="color-block" style="background-color:#464B4E"></div></div>
-        <div class="country-panel-scrim"></div>
-        <div class="country-panel-body">
-          <span class="country-panel-index">04</span>
-          <h3 class="serif">Switzerland</h3>
-          <span class="country-panel-status">Planned 2029</span>
-        </div>
-      </div></div>
       </section>
 
-      <!-- SIGNATURE: SEASONAL ROUTE -->
+      <!-- TWO WAYS TO OWN -->
+      <section class="trade-band">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Two ways to own one</span>
+            <h2 class="serif">Buy it, or bring us in for a share</h2>
+            <p>Most people buy the unit outright and run it themselves. The second way exists because some countries interest us enough to put our own money in.</p>
+          </div>
+          <div class="duo" style="margin-top:40px;">
+            <div class="reveal">
+              <h3 class="serif">You buy it and you run it</h3>
+              <p>The unit is yours, on your company, with an invoice and a serial number. You choose the pitch, the menu and the staff, and you keep everything it makes. We build it, deliver it and answer the phone afterwards.</p>
+            </div>
+            <div class="reveal d1">
+              <h3 class="serif">We come in for a share</h3>
+              <p>In a country we want to be in, Korsakov Group puts up part of the unit and takes a share of the profit instead of the full price. Which countries those are changes, so this is a conversation rather than a form.</p>
+            </div>
+          </div>
+          <p class="fineprint" style="margin-top:30px;">A share only adds up on the numbers when the unit works two seasons in a year, at 30% to 40% of the profit. On one season it does not, for either side, and we will say so.</p>
+          <div class="trade-actions reveal d1" style="margin-top:30px;">
+            <a class="btn btn-line" href="/calculator/">Work out your own case</a>
+            <a class="btn btn-line" href="/enquiry/">Talk to us</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY ON WHEELS -->
       <section class="seasonal">
         <div class="container">
-          <span class="eyebrow on-dark reveal">The signature</span>
-          <h2 class="serif reveal">One residence, three seasons, one country</h2>
-          <p class="seasonal-lede reveal d1">Montenegro is small enough that the mountains, the wine country and the sea are a few hours apart. So the same house stands in all three across a year, and it is never the one that sits empty.</p>
+          <span class="eyebrow on-dark reveal">Why on wheels</span>
+          <h2 class="serif reveal">A building picks one season and stays in it</h2>
+          <p class="seasonal-lede reveal d1">A bar on a trailer does not. That is the whole argument, and it comes in three parts.</p>
 
           <div class="route reveal" id="route">
             <div class="route-line"></div>
             <div class="route-stops">
               <div class="route-stop">
-                <span class="route-season">June to September</span>
-                <h3 class="serif">The north</h3>
-                <p>Durmitor, the Tara canyon, Biogradska Gora. Mountain pastures at 1,450m where the summer katun season runs.</p>
+                <span class="route-season">First</span>
+                <h3 class="serif">Two seasons instead of one</h3>
+                <p>By the water through the summer, in the mountains through the winter. The same equipment and the same staff earn across two peaks a year rather than standing shut through the off months.</p>
               </div>
               <div class="route-stop">
-                <span class="route-season">April, May, October</span>
-                <h3 class="serif">The centre</h3>
-                <p>Skadar Lake, Cetinje, the Crmnica wine valleys. The shoulder months, when the coast is cold and the mountains are wet.</p>
+                <span class="route-season">Second</span>
+                <h3 class="serif">Nothing is built</h3>
+                <p>No foundations, no connections, no building permit on your side, and no capital locked into a place you may want to leave. A pitch that stops working is a tow away from one that does.</p>
               </div>
               <div class="route-stop">
-                <span class="route-season">Selected weeks</span>
-                <h3 class="serif">The south</h3>
-                <p>A short, deliberately small stretch of coast. Kotor, Bar, Ulcinj, and only where a farm sits behind the water.</p>
+                <span class="route-season">Third</span>
+                <h3 class="serif">The unit is the advertisement</h3>
+                <p>It is built in your own livery at the factory rather than wrapped afterwards, and a bar with a face gets photographed where a folding counter does not. We do not put a number on that, and neither should anyone selling you one.</p>
               </div>
             </div>
-            <p class="route-note">The residence travels on its own American chassis, by ordinary road, with nothing to dismantle and nothing to reconnect at the other end. It carries its own power, water and sanitation, which is what makes any of this possible.</p>
+            <p class="route-note">Moving between the two seasons is budgeted at €750, once a year, and that figure is in the calculator rather than hidden in a footnote.</p>
           </div>
         </div>
       </section>
 
-      <!-- STEP TWO: RESIDENCES -->
-      <section class="residences" id="choose-residence">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="eyebrow">Step two</span>
-            <h2 class="serif">Choose a residence</h2>
-            <p>Two sizes, the same systems inside. Both run a full week with nothing connected.</p>
-          </div>
-          <div id="residence-rows">
-    <div class="res-row  reveal">
-      <div class="res-media" role="button" tabindex="0" aria-label="See Residence 21ft" onclick="openResidence('residence-21')">
-        <picture><source type="image/webp" srcset="/residence-21-1024.webp 1024w, /residence-21-1440.webp 1440w, /residence-21-2048.webp 2048w" sizes="(max-width: 900px) 100vw, 50vw"><img class="photo-block" src="/residence-21.jpg" alt="Residence 21ft" loading="lazy" decoding="async"></picture>
-      </div>
-      <div class="res-text">
-        <span class="res-index serif">01</span>
-        <h3 class="serif">Residence 21ft</h3>
-        <p class="lede">Two guests, one long week, nothing plugged in.</p>
-        <div class="res-specs">
-          
-            <dl class="res-spec"><dt>Length</dt><dd>21 ft / 6.4 m</dd></dl>
-            <dl class="res-spec"><dt>Width</dt><dd>100" / 2.54 m</dd></dl>
-            <dl class="res-spec"><dt>Guests</dt><dd>2</dd></dl>
-            <dl class="res-spec"><dt>Autonomy</dt><dd>7 days off-grid</dd></dl>
-        </div>
-        <div class="res-cta">
-          <span class="res-rate">€280 <small>/ night, indicative</small></span>
-          <a class="btn btn-line" href="/residence/residence-21/">See the residence</a>
-        </div>
-      </div>
-    </div>
-    <div class="res-row flip reveal">
-      <div class="res-media" role="button" tabindex="0" aria-label="See Grand Residence 24ft" onclick="openResidence('residence-24')">
-        <picture><source type="image/webp" srcset="/residence-24-1024.webp 1024w, /residence-24-1440.webp 1440w, /residence-24-2048.webp 2048w" sizes="(max-width: 900px) 100vw, 50vw"><img class="photo-block" src="/residence-24.jpg" alt="Grand Residence 24ft" loading="lazy" decoding="async"></picture>
-      </div>
-      <div class="res-text">
-        <span class="res-index serif">02</span>
-        <h3 class="serif">Grand Residence 24ft</h3>
-        <p class="lede">Up to four guests, with room to stay longer.</p>
-        <div class="res-specs">
-          
-            <dl class="res-spec"><dt>Length</dt><dd>24 ft / 7.3 m</dd></dl>
-            <dl class="res-spec"><dt>Width</dt><dd>100" / 2.54 m</dd></dl>
-            <dl class="res-spec"><dt>Guests</dt><dd>2–4</dd></dl>
-            <dl class="res-spec"><dt>Autonomy</dt><dd>7+ days off-grid</dd></dl>
-        </div>
-        <div class="res-cta">
-          <span class="res-rate">€320 <small>/ night, indicative</small></span>
-          <a class="btn btn-line" href="/residence/residence-24/">See the residence</a>
-        </div>
-      </div>
-    </div></div>
-        </div>
-      </section>
-
-      <!-- SPEC STRIP -->
-      <section class="specstrip">
-        <div class="container">
-          <div class="specstrip-grid">
-            <div class="specstrip-item reveal">
-              <span class="specstrip-num">01</span>
-              <h3 class="serif">It runs on nothing</h3>
-              <p>Four lithium banks, seven solar panels, a shower that recycles most of its water and a toilet that needs no septic. Marine-grade climate control from -10°C to 40°C.</p>
-            </div>
-            <div class="specstrip-item reveal d1">
-              <span class="specstrip-num">02</span>
-              <h3 class="serif">It stands on a working farm</h3>
-              <p>Not a resort, not an empty field. You wake up on a farm that was already there, with the food, the animals and the people that come with it.</p>
-            </div>
-            <div class="specstrip-item reveal d2">
-              <span class="specstrip-num">03</span>
-              <h3 class="serif">It leaves nothing behind</h3>
-              <p>No foundations, no groundwork, no connection to any mains. When it goes, the field is a field again.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TRADE -->
-      <section class="trade-band">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="eyebrow">A different buyer</span>
-            <h2 class="serif">Built the same way, fitted out to serve</h2>
-            <p>Bars and coffee units are the other half of what we build. They go to venues that already have a name, they carry that name on the outside rather than ours, and they are sold with the arithmetic written out instead of a promise. If you run a bar rather than book one, start here.</p>
-          </div>
-          <div class="trade-strip reveal d1">
-            <a href="/bar/bar-draft/" aria-label="Draft &amp; Craft Bar"><picture><source type="image/webp" srcset="/bar-kerryman-1024.webp 1024w, /bar-kerryman-1440.webp 1440w, /bar-kerryman-2048.webp 2048w" sizes="(max-width: 760px) 100vw, 50vw"><img class="photo-block" src="/bar-kerryman.jpg" alt="A green public-house unit lettered in gold on a barrel roof, whiskey barrels and stools set out on the gravel beside it" loading="lazy" decoding="async"></picture></a>
-            <a href="/bar/bar-espresso/" aria-label="Espresso &amp; Cocktail Lounge"><picture><source type="image/webp" srcset="/cafe-alpine-1024.webp 1024w, /cafe-alpine-1440.webp 1440w, /cafe-alpine-2048.webp 2048w" sizes="(max-width: 760px) 100vw, 50vw"><img class="photo-block" src="/cafe-alpine.jpg" alt="A dark timber coffee unit lit from inside at dusk, the hatch open over a counter of coffee gear, snow and mountains behind it" loading="lazy" decoding="async"></picture></a>
-          </div>
-          <div class="trade-actions reveal d1" style="margin-top:36px;">
-            <a class="btn btn-line" href="/bars/">Bars and coffee</a>
-            <a class="btn btn-line" href="/salons/">Nails and barbering</a>
-            <a class="btn btn-line" href="/bars/economics/">Read the financial model</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- CTA -->
+      <!-- CALCULATOR CTA -->
       <div class="cta-band">
         <div class="cta-band-media"></div>
         <div class="container">
           <div class="cta-band-inner">
-            <span class="eyebrow on-dark">Not open yet</span>
-            <h2 class="serif">Be there for the first season</h2>
-            <p>The first residences deploy in Montenegro in Q1 2027. Leave your details and we write to you when dates open, before anything goes public.</p>
-            <a class="btn btn-light" href="/enquiry/">Register your interest</a>
+            <span class="eyebrow on-dark">The whole point of this site</span>
+            <h2 class="serif">Will it pay for itself where you are?</h2>
+            <p>Pick a country, a kind of place and how busy you expect to be. The calculator runs the same arithmetic we run, on figures you can edit, and shows the weak case beside the base one.</p>
+            <a class="btn btn-light" href="/calculator/">Open the calculator</a>
           </div>
         </div>
       </div>
+
+      <!-- RESIDENCES, THE OTHER HALF -->
+      <section class="residences" id="choose-residence">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">The other half of what we build</span>
+            <h2 class="serif">Tiny Mansion residences</h2>
+            <p>The same workshop builds stone-clad residences to stay in: two sizes, seven days off any grid, on their own wheels. A separate product with its own pages.</p>
+          </div>
+          <div class="trade-actions reveal d1" style="margin-top:30px;">
+            <a class="btn btn-line" href="/residences/">See the residences</a>
+          </div>
+        </div>
+      </section>
 
     </section>
 
@@ -1487,59 +1475,34 @@
       <div class="container page-top">
         <div class="breadcrumbs">
           <a class="breadcrumb-item" href="/">Home</a>
-          <span>/</span>
-          <span class="breadcrumb-current" id="country-breadcrumb-name">Country</span>
+          <span>/</span><a class="breadcrumb-item" href="/countries/">Countries</a>
+          <span>/</span><span class="breadcrumb-current" id="country-breadcrumb-name" lang="en">Country</span>
         </div>
-      </div>
+        <div class="section-pad">
+          <span class="eyebrow">Country</span>
+          <h1 class="page-title serif" id="country-title" lang="en">Country</h1>
+          <p class="page-lede" id="country-lede"></p>
 
-      <div class="country-hero">
-        <div class="country-hero-media" id="country-hero-media"></div>
-        <div class="country-hero-scrim"></div>
-        <div class="container country-hero-body">
-          <span class="status-tag" id="country-status">Opening Q1 2027</span>
-          <h1 id="country-title" class="serif">Country</h1>
-          <p id="country-desc"></p>
-        </div>
-      </div>
+          <h2 class="serif" style="margin-top:48px;">Three kinds of place</h2>
+          <div class="fig"><table class="calc-table"><thead id="country-head"></thead><tbody id="country-places"></tbody></table></div>
+          <p class="calc-note" id="country-places-note"></p>
 
-      <div class="container">
-        <div class="tabs-row" id="country-tabs-row" role="tablist" aria-label="What is in this country">
-          <button type="button" id="tabbtn-residences" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-residences" onclick="switchTab('residences')">Residences</button>
-          <button type="button" id="tabbtn-farms" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-farms" onclick="switchTab('farms')">Farms</button>
-          <button type="button" id="tabbtn-experiences" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-experiences" onclick="switchTab('experiences')">Experiences</button>
-        </div>
+          <h2 class="serif" style="margin-top:48px;">Tax</h2>
+          <p id="country-tax"></p>
 
-        <div id="tab-residences" class="tab-content active" role="tabpanel" aria-labelledby="tabbtn-residences">
-          <div class="cards-3" id="country-residences-grid"></div>
-        </div>
+          <h2 class="serif" style="margin-top:48px;">What a pitch costs</h2>
+          <div id="country-venue"></div>
 
-        <div id="tab-farms" class="tab-content" role="tabpanel" aria-labelledby="tabbtn-farms">
-          <div class="region-tags" id="country-region-tags"></div>
-          <div class="cards-2" id="country-farms-grid"></div>
-        </div>
+          <h2 class="serif" style="margin-top:48px;">Two seasons in a year</h2>
+          <div id="country-two"></div>
 
-        <div id="tab-experiences" class="tab-content" role="tabpanel" aria-labelledby="tabbtn-experiences">
-          <div id="country-experiences-grid"></div>
-        </div>
+          <h2 class="serif" style="margin-top:48px;">Red flags</h2>
+          <div id="country-flags"></div>
 
-        <div id="country-opening-content" style="display:none;">
-          <div class="opening-block">
-            <span class="eyebrow centered">Not open yet</span>
-            <h2 class="serif" id="country-opening-title">Not open yet</h2>
-            <p id="country-opening-desc"></p>
-            <div class="opening-actions">
-              <a class="btn btn-solid" href="/enquiry/">Tell us you want in</a>
-              <a class="btn btn-line" href="/host/">Offer your farm</a>
-            </div>
+          <div class="trade-actions" style="margin-top:40px;">
+            <a class="btn btn-solid" href="/calculator/">Run this country in the calculator</a>
+            <a class="btn btn-line" href="/countries/">Back to the countries</a>
           </div>
-        </div>
-      </div>
-
-      <div class="container">
-        <hr class="rule">
-        <div style="padding:40px 0 90px;font-size:16px;color:var(--body);">
-          Do you run a farm in <strong id="country-cta-name">this country</strong>?
-          <a href="/host/" style="text-decoration:underline;text-underline-offset:4px;margin-left:6px;display:inline-flex;align-items:center;min-height:26px;">Host a residence</a>
         </div>
       </div>
     </section>
@@ -1613,41 +1576,6 @@
       </div>
     </section>
 
-    <!-- ======================================================
-         FARM DETAIL
-         ====================================================== -->
-    <section id="view-farm-detail" class="view-section">
-      <div class="container page-top">
-        <div class="breadcrumbs">
-          <a class="breadcrumb-item" href="/">Home</a>
-          <span>/</span>
-          <a class="breadcrumb-item" id="farm-breadcrumb-country" href="/">Country</a>
-          <span>/</span>
-          <span class="breadcrumb-current" id="farm-breadcrumb-name">Farm</span>
-        </div>
-
-        <div class="farm-detail">
-          <div class="farm-detail-media" id="farm-detail-media"></div>
-          <div>
-            <span class="status-tag on-light">Framework agreement signed</span>
-            <h1 id="farm-title" class="serif">Farm</h1>
-
-            <div class="farm-facts" id="farm-facts"></div>
-
-            <div class="farm-story">
-              <p id="farm-p1"></p>
-              <p id="farm-p2"></p>
-            </div>
-
-            <div class="farm-actions">
-              <a class="btn btn-solid" href="/enquiry/">Register interest</a>
-              <a class="back-link" id="farm-back-link" href="/">← Back to the country</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div style="height:90px;"></div>
-    </section>
 
     <!-- ======================================================
          ALL RESIDENCES
@@ -1819,53 +1747,17 @@
           <p class="fineprint" style="margin-top:30px;">It comes with the unit at no separate charge, and it is a document rather than a service: we are not running your diary, taking a share or standing between you and your customer. It is not legal advice either: your own lawyer signs the licence off. It is the list of things you would otherwise spend a first season finding out one at a time.</p>
         </div>
 
-        <!-- ── economics ── -->
+        <!-- ── the numbers now live in the calculator ── -->
         <div class="section-pad">
           <span class="eyebrow">The numbers</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">What it earns, and when it is paid off</h2>
-          <p class="page-lede" style="margin-top:16px;">The rates below are not our projections. They are the published price lists of two working operators, a mobile pub in Ohio and a mobile coffee bar in Alberta, converted at $1 = €0.92. We do not model at that rate: every figure on the unit pages uses €1,450, our middle estimate for a European diary, which is below what these two charge.</p>
-
-          <figure class="fig">
-            <table>
-              <caption>What one outing brings in</caption>
-              <thead><tr><th>Line</th><th class="n">Coffee</th><th class="n">Bar</th></tr></thead>
-              <tbody>
-                <tr><td class="lbl">Charged for the outing</td><td class="n">€1,610</td><td class="n">€1,610</td></tr>
-                <tr><td class="lbl">Staff</td><td class="n">−€108</td><td class="n">−€144</td></tr>
-                <tr><td class="lbl">Cost of what is served</td><td class="n">−€165</td><td class="n">€0</td></tr>
-                <tr><td class="lbl">Fuel and towing</td><td class="n">−€60</td><td class="n">−€60</td></tr>
-                <tr><td class="lbl">Cleaning, consumables, line service</td><td class="n">−€40</td><td class="n">−€100</td></tr>
-                <tr class="tot"><td class="lbl">Left over</td><td class="n">€1,237</td><td class="n">€1,306</td></tr>
-              </tbody>
-            </table>
-            <figcaption class="fig-note">The coffee figure covers three hours and 150 drinks with one barista, the package the Alberta operator sells. The bar has no drinks cost because the client brings the kegs, which is how the Ohio operator writes it; in exchange the outing costs more to run, since a pub has to be towed, set up and taken down by two people.</figcaption>
-          </figure>
-
-          <figure class="fig">
-            <table>
-              <caption>Seasons to earn the unit back, at €1,237 left over per outing</caption>
-              <thead>
-                <tr><th>Price of the unit</th><th class="n">18 outings</th><th class="n">24</th><th class="n">30</th><th class="n">40</th></tr>
-              </thead>
-              <tbody>
-                <tr><td class="lbl">€70,000</td><td class="n slow">3.1</td><td class="n good">2.4</td><td class="n good">1.9</td><td class="n good">1.4</td></tr>
-                <tr><td class="lbl">€80,000</td><td class="n slow">3.6</td><td class="n slow">2.7</td><td class="n good">2.2</td><td class="n good">1.6</td></tr>
-                <tr><td class="lbl">€90,000</td><td class="n slow">4.0</td><td class="n slow">3.0</td><td class="n good">2.4</td><td class="n good">1.8</td></tr>
-                <tr><td class="lbl">€110,000</td><td class="n slow">4.9</td><td class="n slow">3.7</td><td class="n slow">3.0</td><td class="n good">2.2</td></tr>
-                <tr><td class="lbl">€130,000</td><td class="n slow">5.8</td><td class="n slow">4.4</td><td class="n slow">3.5</td><td class="n slow">2.6</td></tr>
-              </tbody>
-            </table>
-            <figcaption class="fig-note">Taken at the coffee figure, the lower of the two; the bar pays back a little faster. Read it against your own diary rather than ours. A season of private events in Europe is roughly twenty weekends, so a busy operator lands between 24 and 40 outings. Anything at two and a half seasons or under is marked: that is the point at which the unit is a piece of equipment rather than a bet.</figcaption>
-          </figure>
-
-          <p style="margin-top:34px;"><a class="btn btn-line" href="/bars/economics/">See the whole working</a></p>
-          <div class="trade-actions" style="margin-top:20px;">
-            <a class="btn btn-line" href="/bars/calculator/">Run it on your own menu</a>
-            <a class="btn btn-line" href="/bars/spec/">The full specification</a>
-            <a class="btn btn-line" href="/bars/permits/">Permits, country by country</a>
+          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">What it earns is a question about your country</h2>
+          <p class="page-lede" style="margin-top:16px;">There is no single figure for what a unit takes in a day: a cocktail is €6.26 by the water in Uzbekistan and €12.25 in the Georgian mountains, and the season is 75 days in one place and 150 in another. So the arithmetic is a calculator rather than a number, and it runs on figures you can edit and a source label on every one of them.</p>
+          <div class="trade-actions" style="margin-top:30px;">
+            <a class="btn btn-solid" href="/calculator/">Work out your own case</a>
+            <a class="btn btn-line" href="/countries/">The four countries</a>
+            <a class="btn btn-line" href="/method/">Where the figures come from</a>
           </div>
-
-          <p class="fineprint" style="margin-top:34px;">Counted: what you charge, less staff, stock, fuel and the running of the unit. Not counted: VAT, insurance, the cost of borrowing, the vehicle that tows it, or what the unit is still worth when it is paid off. The first four lengthen the payback and the last one shortens it. Every figure is at €18 an hour for labour.</p>
+          <p class="fineprint" style="margin-top:34px;">Counted: what you charge, less the cost of goods, card acquiring, tax, consumables, labour, running costs and the pitch. Not counted: delivery and customs clearance of the unit, the tow vehicle, insurance, and alcohol licences.</p>
         </div>
 
         <!-- ── delivery ── -->
@@ -1984,11 +1876,9 @@
 
         <div class="section-pad">
           <span class="eyebrow">The numbers</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">What one outing leaves you</h2>
-          <p class="page-lede" style="margin-top:16px;" id="unit-money"></p>
-          <p class="fineprint" style="margin-top:26px;">€1,450 is an estimate, and we say so. The rate we can actually cite is North American: two working operators publish €1,610 for a booking of this kind, converted from dollars. We model below what they charge rather than at it, and your own diary decides how many outings a season holds.</p>
-          <p style="margin-top:26px;"><a class="btn btn-line" href="/bars/economics/">See how that is worked out</a></p>
-          <p style="margin-top:18px;"><a class="btn btn-line" href="/bars/calculator/">Run it on your own menu</a></p>
+          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">What it leaves depends on where it stands</h2>
+          <p class="page-lede" style="margin-top:16px;">Pick the country, the kind of place and how busy you expect to be, and the calculator gives you profit a day, profit a season, the payback and the number of drinks a day that covers the costs. Every figure in it is editable and labelled as a fact or as our assumption.</p>
+          <p style="margin-top:26px;"><a class="btn btn-solid" href="/calculator/">Open the calculator</a></p>
           <p style="margin-top:18px;"><a class="btn btn-line" href="/bars/spec/">The full specification</a></p>
         </div>
 
@@ -2286,94 +2176,6 @@
       </div>
     </section>
 
-    <!-- ======================================================
-         MOBILE BARS: your menu, your payback
-         ====================================================== -->
-    <section id="view-unit-calculator" class="view-section">
-      <div class="container page-top">
-        <div class="breadcrumbs">
-          <a class="breadcrumb-item" href="/">Home</a>
-          <span>/</span>
-          <a class="breadcrumb-item" href="/bars/">Mobile bars</a>
-          <span>/</span><span class="breadcrumb-current">Your numbers</span>
-        </div>
-
-        <div class="section-pad">
-          <span class="eyebrow">Your menu</span>
-          <h1 class="page-title serif">Put your own prices in</h1>
-          <p class="page-lede">Type in below every line you would actually serve, and the same arithmetic that is published on the economics page runs on your numbers instead of ours.</p>
-          <p style="margin-top:22px;max-width:62ch;">One difference worth naming before you start. The figures we publish are a <strong>hire</strong>: an organiser books the unit for a fixed fee, and on a draft bar they often bring the stock themselves. This page is the other way of earning: <strong>the till</strong>, where guests buy from you and the stock is yours. Most operators do both, and the two give different paybacks on the same unit, which is exactly why it is worth putting your own numbers in.</p>
-        </div>
-
-        <div class="section-pad">
-          <div class="calc-tabs" role="group" aria-label="Which unit">
-            <button type="button" class="calc-tab active" data-kind="bar">Draft bar</button>
-            <button type="button" class="calc-tab" data-kind="coffee">Espresso bar</button>
-          </div>
-
-          <span class="eyebrow">What you sell</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">One outing, line by line</h2>
-          <p class="page-lede" style="margin-top:16px;">Price is what the guest pays. Cost is what the contents cost you: the beer, the beans, the milk, the cup. Quantity is how many of that line go out in a single outing.</p>
-
-          <div class="calc">
-            <table class="calc-table calc-table--menu">
-              <thead>
-                <tr>
-                  <th>Item</th>
-                  <th class="n">Price, €</th>
-                  <th class="n">Cost, €</th>
-                  <th class="n">Per outing</th>
-                  <th class="n">Leaves</th>
-                  <th><span class="visually-hidden">Remove</span></th>
-                </tr>
-              </thead>
-              <tbody id="calc-rows"></tbody>
-            </table>
-            <div class="calc-actions">
-              <button type="button" class="btn btn-line" id="calc-add">Add a line</button>
-              <button type="button" class="btn btn-line" id="calc-reset">Start again</button>
-              <span class="calc-note" id="calc-saved"></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-pad">
-          <span class="eyebrow">What the outing costs you</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">The lines that do not come off the menu</h2>
-          <p class="page-lede" style="margin-top:16px;">These start at the figures behind the economics page. Change any of them to your own.</p>
-          <div class="calc">
-            <table class="calc-table calc-table--lines">
-              <tbody>
-                <tr><td><label class="calc-line" for="calc-staff">Staff for the outing, €</label></td>
-                    <td class="n"><input class="calc-in n" id="calc-staff" type="number" min="0" step="1" inputmode="decimal"></td></tr>
-                <tr><td><label class="calc-line" for="calc-fuel">Fuel and towing, €</label></td>
-                    <td class="n"><input class="calc-in n" id="calc-fuel" type="number" min="0" step="1" inputmode="decimal"></td></tr>
-                <tr><td><label class="calc-line" for="calc-run">Cleaning, consumables, line service, €</label></td>
-                    <td class="n"><input class="calc-in n" id="calc-run" type="number" min="0" step="1" inputmode="decimal"></td></tr>
-                <tr><td><label class="calc-line" for="calc-outings">Outings you can fill in a season</label></td>
-                    <td class="n"><input class="calc-in n" id="calc-outings" type="number" min="1" step="1" inputmode="numeric"></td></tr>
-                <tr><td><label class="calc-line" for="calc-price">What the unit costs you, €</label></td>
-                    <td class="n"><input class="calc-in n" id="calc-price" type="number" min="0" step="500" inputmode="numeric"></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="section-pad">
-          <span class="eyebrow">What it comes to</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">One outing, one season, and the payback</h2>
-          <dl class="calc-out" id="calc-out"></dl>
-          <div class="calc-answer">
-            <span class="eyebrow on-dark">Payback</span>
-            <strong id="calc-payback">&nbsp;</strong>
-            <p id="calc-verdict"></p>
-          </div>
-          <p class="fineprint" style="margin-top:34px;">This is your arithmetic, not our promise. It assumes every outing sells the quantities you typed and nothing spoils, and it leaves out what your own business already costs you: the vehicle that tows it, insurance, your accountant, the diary you have to fill. Nothing is sent anywhere: the numbers stay in this browser.</p>
-          <p style="margin-top:26px;"><a class="btn btn-line" href="/bars/economics/">Where our own figures come from</a></p>
-          <p style="margin-top:18px;"><a class="btn btn-solid" href="/enquiry/">Send us your numbers and we will price the unit around them</a></p>
-        </div>
-      </div>
-    </section>
 
     <!-- ======================================================
          MOBILE BARS: the unit, specified
@@ -2540,234 +2342,98 @@
       </div>
     </section>
 
+
+
     <!-- ======================================================
-         MOBILE BARS: the working behind the numbers
+         CALCULATOR
          ====================================================== -->
-    <section id="view-unit-economics" class="view-section">
+    <section id="view-calculator" class="view-section">
       <div class="container page-top">
         <div class="breadcrumbs">
           <a class="breadcrumb-item" href="/">Home</a>
-          <span>/</span>
-          <a class="breadcrumb-item" href="/bars/">Mobile bars</a>
-          <span>/</span><span class="breadcrumb-current">The working</span>
+          <span>/</span><span class="breadcrumb-current">Calculator</span>
         </div>
-
         <div class="section-pad">
-          <span class="eyebrow">Price and economics</span>
-          <h1 class="page-title serif">What the price is made of, and when it comes back</h1>
-          <p class="page-lede">Every component we costed, what each one adds, and the arithmetic of a season, separately for the bar and for the coffee bar. Disagree with a line rather than with the conclusion.</p>
-        </div>
+          <span class="eyebrow">The calculator</span>
+          <h1 class="page-title serif">Will it pay for itself where you are?</h1>
+          <p class="page-lede">Pick the case below, then correct any figure that is wrong for you. It is counted in your browser and nothing is sent anywhere.</p>
 
-        <div class="section-pad">
-          <span class="eyebrow">Why the price moves</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">The shell is ours. The equipment is your choice.</h2>
-          <p class="page-lede" style="margin-top:16px;">Two units off the same drawing can differ by twenty thousand euro, and all of that difference sits in the equipment. Some buyers already own machines. Some have a supplier they have worked with for years. Some want one particular espresso machine and nothing else. We build the trailer around whatever you decide, and the price follows that decision rather than a price list of ours.</p>
-          <p class="fineprint" style="margin-top:26px;">If you bring your own equipment, its line simply comes out of the quotation. What stays is the shell, the services and the fitting, and we will say plainly whether what you have will work in a trailer that moves.</p>
-        </div>
+          <div id="calc-choices" class="calc-choices"></div>
 
-        <div class="section-pad">
-          <span class="eyebrow">What we build</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">The shell, and everything that makes it road-legal</h2>
-          <p class="page-lede" style="margin-top:16px;">This part does not change with the fit-out. It is the same trailer under a draft bar and under an espresso counter: the chassis, the body, the services, the paint and the papers.</p>
-          <figure class="fig">
-            <table>
-              <caption>The shell, line by line</caption>
-              <thead><tr><th>Component</th><th class="n">Price</th></tr></thead>
-              <tbody>
-        <tr><td class="lbl">Twin-axle braked chassis, 18 ft, EU type approval</td><td class="n">€6,500 – €8,500</td></tr>
-        <tr><td class="lbl">Frame and insulated sandwich panels, body</td><td class="n">€7,000 – €10,000</td></tr>
-        <tr><td class="lbl">Serving hatch, roller shutter, awning</td><td class="n">€2,000 – €3,500</td></tr>
-        <tr><td class="lbl">Door, glazing, lock</td><td class="n">€1,000 – €1,500</td></tr>
-        <tr><td class="lbl">Interior finish: stainless steel, food-grade floor</td><td class="n">€3,000 – €4,000</td></tr>
-        <tr><td class="lbl">Electrics: consumer unit, CEE inlet, sockets, lighting</td><td class="n">€2,000 – €3,000</td></tr>
-        <tr><td class="lbl">Water: tanks, pump, water heater, two sinks</td><td class="n">€1,500 – €2,500</td></tr>
-        <tr><td class="lbl">Buffer battery, 5 kWh, and inverter</td><td class="n">€2,500 – €4,000</td></tr>
-        <tr><td class="lbl">Paint and the customer's livery</td><td class="n">€1,500 – €3,000</td></tr>
-        <tr><td class="lbl">Assembly, labour</td><td class="n">€7,000 – €10,500</td></tr>
-        <tr><td class="lbl">Homologation, registration, documents</td><td class="n">€1,500 – €3,000</td></tr>
-        <tr class="tot"><td class="lbl">The shell, complete</td><td class="n">€36,000 – €53,500</td></tr>
-              </tbody>
-            </table>
-            <figcaption class="fig-note">A buffer battery, not autonomy. A bar at an event stands on shore power; it does not need the week of independence a residence is built for, and it is not paying for it.</figcaption>
-          </figure>
-        </div>
+          <h2 class="serif" style="margin-top:52px;">The figures it is counting with</h2>
+          <p class="calc-note">Every one of them can be changed. The label says whether we have a source for it or whether it is our estimate.</p>
+          <table class="calc-table calc-table--lines"><tbody id="calc-lines"></tbody></table>
 
-        <div class="section-pad">
-          <span class="eyebrow">The draft bar</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">What goes into pouring</h2>
-          <p class="page-lede" style="margin-top:16px;">Built around the glycol line, because that is what decides whether the last pour at midnight is the same temperature as the first one at noon.</p>
-          <figure class="fig">
-            <table>
-              <caption>The bar fit-out, line by line</caption>
-              <thead><tr><th>Component</th><th class="n">Price</th></tr></thead>
-              <tbody>
-        <tr><td class="lbl">Glycol chiller</td><td class="n">€3,500 – €5,000</td></tr>
-        <tr><td class="lbl">Python line and fittings for six taps</td><td class="n">€1,500 – €2,500</td></tr>
-        <tr><td class="lbl">Font tower, six taps</td><td class="n">€1,000 – €2,000</td></tr>
-        <tr><td class="lbl">Refrigeration unit for the keg room</td><td class="n">€2,500 – €4,000</td></tr>
-        <tr><td class="lbl">Two under-counter fridges</td><td class="n">€1,500 – €2,500</td></tr>
-        <tr><td class="lbl">Ice well and speed rail</td><td class="n">€1,000 – €1,500</td></tr>
-        <tr><td class="lbl">Glass wash sink, hand basin, water heater</td><td class="n">€1,000 – €2,000</td></tr>
-        <tr><td class="lbl">Pouring counter, drip tray, glass rinser</td><td class="n">€2,500 – €4,000</td></tr>
-        <tr><td class="lbl">Back bar: shelving, lighting</td><td class="n">€1,000 – €2,000</td></tr>
-        <tr><td class="lbl">CO₂ and nitrogen: cylinders, regulators, gas line</td><td class="n">€500 – €1,000</td></tr>
-        <tr class="tot"><td class="lbl">The bar fit-out</td><td class="n">€16,500 – €26,000</td></tr>
-              </tbody>
-            </table>
-            <figcaption class="fig-note">Six taps is the common configuration; four and twelve are both possible and both move the chiller, the python and the tower.</figcaption>
-          </figure>
-        </div>
+          <div class="calc-out" id="calc-out"></div>
+          <div class="calc-answer" id="calc-answer"></div>
+          <p class="calc-note" id="calc-low"></p>
 
-        <div class="section-pad">
-          <span class="eyebrow">The espresso bar</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">Where the choice of machine changes everything</h2>
-          <p class="page-lede" style="margin-top:16px;">The espresso machine and the grinders are the single largest variable in the whole quotation. A mid-range two-group and a La Marzocco Linea are eight thousand euro apart, and the trailer around them is identical.</p>
-          <figure class="fig">
-            <table>
-              <caption>The coffee fit-out, line by line</caption>
-              <thead><tr><th>Component</th><th class="n">Price</th></tr></thead>
-              <tbody>
-        <tr><td class="lbl">Two-group espresso machine, mid-range</td><td class="n">€8,500 – €12,500</td></tr>
-        <tr><td class="lbl">Two on-demand grinders, mid-range</td><td class="n">€1,500 – €3,500</td></tr>
-        <tr><td class="lbl">Water treatment, softener, pump</td><td class="n">€1,000 – €2,000</td></tr>
-        <tr><td class="lbl">Under-counter milk fridge</td><td class="n">€1,000 – €1,500</td></tr>
-        <tr><td class="lbl">Tamper, knock box, tools</td><td class="n">€500</td></tr>
-        <tr><td class="lbl">Bar station: speed rail, ice well, gastronorm inserts</td><td class="n">€1,000 – €2,000</td></tr>
-        <tr><td class="lbl">Blender and shaker station</td><td class="n">€500 – €1,500</td></tr>
-        <tr><td class="lbl">Glass wash sink, hand basin, water heater</td><td class="n">€1,000 – €2,000</td></tr>
-        <tr><td class="lbl">Back counter, shelving, lighting, POS stand</td><td class="n">€1,000 – €2,000</td></tr>
-        <tr class="tot"><td class="lbl">The coffee fit-out</td><td class="n">€16,000 – €27,000</td></tr>
-        <tr class="tot"><td class="lbl">The same, with top-tier machine and grinders</td><td class="n">€28,500 – €39,000</td></tr>
-              </tbody>
-            </table>
-            <figcaption class="fig-note">The top-tier line replaces the machine and the grinders and leaves the rest untouched. That is the whole difference between the two figures.</figcaption>
-          </figure>
-        </div>
+          <details class="qa-details" id="calc-sources" style="margin-top:34px;">
+            <summary>Which of these are facts and which are assumptions</summary>
+            <div id="calc-sources-body"></div>
+          </details>
 
-        <div class="section-pad">
-          <span class="eyebrow">The price</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">What a unit comes to</h2>
-          <p class="page-lede" style="margin-top:16px;">Delivered to your gate, in your own livery, with the papers. The spread inside each line is the equipment, not our margin, which stays the same across the whole range.</p>
-          <figure class="fig">
-            <table>
-              <caption>Delivered price</caption>
-              <thead><tr><th>Unit</th><th class="n">Price</th></tr></thead>
-              <tbody>
-        <tr><td class="lbl">Draft bar</td><td class="n">€52,000 – €79,500</td></tr>
-        <tr><td class="lbl">Espresso bar, mid-range equipment</td><td class="n">€52,000 – €80,000</td></tr>
-        <tr><td class="lbl">Espresso bar, top-tier equipment</td><td class="n">€64,000 – €92,000</td></tr>
-              </tbody>
-            </table>
-            <figcaption class="fig-note">Quoted per order against the specification you approve. Bring your own equipment and those lines come out; specify something we have not costed and we will price it before you commit.</figcaption>
-          </figure>
-        </div>
-
-        <div class="section-pad">
-          <span class="eyebrow">The bar, in numbers</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">What a draft bar earns</h2>
-          <p class="page-lede" style="margin-top:16px;">The client brings the kegs, so there is no drinks cost on our side. In exchange the outing costs more to run: a pub has to be towed, set up and taken down by two people.</p>
-          <figure class="fig">
-            <table>
-              <caption>One outing</caption>
-              <thead><tr><th>Line</th><th class="n">Amount</th></tr></thead>
-              <tbody>
-        <tr><td class="lbl">Charged for the outing</td><td class="n">€1,450</td></tr>
-        <tr><td class="lbl">Staff, two people for four hours</td><td class="n">−€144</td></tr>
-        <tr><td class="lbl">Fuel and towing</td><td class="n">−€60</td></tr>
-        <tr><td class="lbl">Cleaning, consumables, line service</td><td class="n">−€100</td></tr>
-        <tr class="tot"><td class="lbl">Left over</td><td class="n">€1,146</td></tr>
-              </tbody>
-            </table>
-            <figcaption class="fig-note">At €1,450 an outing and €18 an hour for labour, a middle estimate for western Europe. The one rate we can point at is North American: the Ohio and Alberta operators who publish theirs.</figcaption>
-          </figure>
-          <figure class="fig">
-            <table>
-              <caption>A season, and when the unit is paid off at €66,000</caption>
-              <thead><tr><th>Season</th><th class="n">Left over</th><th class="n">Seasons to pay off</th></tr></thead>
-              <tbody>
-        <tr><td class="lbl">18 outings</td><td class="n">€20,628</td><td class="n">3.2</td></tr>
-        <tr><td class="lbl">24 outings</td><td class="n">€27,504</td><td class="n">2.4</td></tr>
-        <tr><td class="lbl">30 outings</td><td class="n">€34,380</td><td class="n">1.9</td></tr>
-        <tr><td class="lbl">40 outings</td><td class="n">€45,840</td><td class="n">1.4</td></tr>
-              </tbody>
-            </table>
-            <figcaption class="fig-note">Taken at €66,000, the middle of the range. A cheaper build pays back sooner, a dearer one later, and the arithmetic is the same either way.</figcaption>
-          </figure>
-        </div>
-
-        <div class="section-pad">
-          <span class="eyebrow">The coffee bar, in numbers</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">What an espresso bar earns</h2>
-          <p class="page-lede" style="margin-top:16px;">One barista, three hours on site, a hundred and fifty drinks: the package the Alberta operator sells. Here the drinks do cost something, because you are the one supplying them.</p>
-          <figure class="fig">
-            <table>
-              <caption>One outing</caption>
-              <thead><tr><th>Line</th><th class="n">Amount</th></tr></thead>
-              <tbody>
-        <tr><td class="lbl">Charged for the outing</td><td class="n">€1,450</td></tr>
-        <tr><td class="lbl">Barista, six hours including travel</td><td class="n">−€108</td></tr>
-        <tr><td class="lbl">Beans, milk, cups: 150 drinks</td><td class="n">−€165</td></tr>
-        <tr><td class="lbl">Fuel and towing</td><td class="n">−€60</td></tr>
-        <tr><td class="lbl">Cleaning and consumables</td><td class="n">−€40</td></tr>
-        <tr class="tot"><td class="lbl">Left over</td><td class="n">€1,077</td></tr>
-              </tbody>
-            </table>
-            <figcaption class="fig-note">At €1,450 an outing and €18 an hour for labour, a middle estimate for western Europe. The one rate we can point at is North American: the Ohio and Alberta operators who publish theirs.</figcaption>
-          </figure>
-          <figure class="fig">
-            <table>
-              <caption>A season, and when the unit is paid off at €66,000</caption>
-              <thead><tr><th>Season</th><th class="n">Left over</th><th class="n">Seasons to pay off</th></tr></thead>
-              <tbody>
-        <tr><td class="lbl">18 outings</td><td class="n">€19,386</td><td class="n">3.4</td></tr>
-        <tr><td class="lbl">24 outings</td><td class="n">€25,848</td><td class="n">2.6</td></tr>
-        <tr><td class="lbl">30 outings</td><td class="n">€32,310</td><td class="n">2.0</td></tr>
-        <tr><td class="lbl">40 outings</td><td class="n">€43,080</td><td class="n">1.5</td></tr>
-              </tbody>
-            </table>
-            <figcaption class="fig-note">Taken at €66,000, the mid-range build. The top-tier machine adds about twelve thousand to the price and nothing to the revenue. It buys queue speed and the look of the counter, not a higher rate.</figcaption>
-          </figure>
-        </div>
-
-        <div class="section-pad">
-          <span class="eyebrow">The edges</span>
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.08;letter-spacing:-0.01em;margin-top:14px;">What these numbers rest on</h2>
-          <p class="page-lede" style="margin-top:16px;">Component prices here are market estimates, not quotations we have been given. The rate of €1,450 an outing is an estimate for western Europe; the only rates we can point at are the two North American operators who publish theirs. Both will move when we have invoices and European operators to compare against, and we will publish what changes.</p>
-          <p class="fineprint" style="margin-top:26px;">Not in the price: VAT, the vehicle that tows it, your insurance, and whatever your own municipality asks of a business serving food or drink.</p>
-        </div>
-
-        <div class="section-pad">
-          <a class="btn btn-solid" href="/enquiry/">Ask for a quotation</a>
-          <p style="margin-top:26px;"><a class="btn btn-line" href="/bars/">Back to the units</a></p>
+          <p class="fineprint" style="margin-top:34px;">Left out of all of it: delivery and customs clearance of the unit, the tow vehicle, insurance, and alcohol licences. How many drinks a day you sell is the one figure nobody can hand you, and payback moves three to ten times on it.</p>
+          <div class="trade-actions" style="margin-top:30px;">
+            <a class="btn btn-line" href="/method/">Where the figures come from</a>
+            <a class="btn btn-line" href="/countries/">The countries</a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================
-         ALL FARMS
+         COUNTRIES
          ====================================================== -->
-    <section id="view-all-farms" class="view-section">
+    <section id="view-countries" class="view-section">
       <div class="container page-top">
         <div class="breadcrumbs">
           <a class="breadcrumb-item" href="/">Home</a>
-          <span>/</span><span class="breadcrumb-current">Farms</span>
+          <span>/</span><span class="breadcrumb-current">Countries</span>
         </div>
         <div class="section-pad">
-          <span class="eyebrow">The network</span>
-          <h1 class="page-title serif">Farms</h1>
-          <p class="page-lede">Working households and highland pastures that host our residences. Each one was already there, doing its own work.</p>
+          <span class="eyebrow">Where we have the numbers</span>
+          <h1 class="page-title serif">Countries</h1>
+          <p class="page-lede">Four countries where we have collected menu prices, season lengths and tax rates. The figure beside each one is a year of two seasons, by the water in summer and in the mountains in winter, on the base case and a working build.</p>
 
-          <!-- The eight farms below carry no photograph yet, so the page opens
-               on what a partner yard actually looks like. Generic on purpose:
-               it illustrates the arrangement, it does not stand for any one
-               household. -->
-          <figure class="network-band">
-            <img src="/farm-yard.jpg" alt="A residence standing at the edge of a working farmyard: stone house, timber barn, tractor, vegetable beds and grazing goats" loading="lazy" decoding="async">
-            <figcaption>A corner of the yard, and nothing built for us</figcaption>
-          </figure>
+          <div id="countries-list" style="margin-top:46px;"></div>
 
-          <div class="region-tags" id="farms-filter-pills"></div>
-          <div class="cards-2" id="all-farms-grid"></div>
+          <h2 class="serif" style="margin-top:56px;">On request</h2>
+          <div id="countries-request"></div>
+          <p class="fineprint" style="margin-top:30px;">We name the country and the kind of place, never a town, a resort or a venue. The arithmetic does not depend on which beach it is, and a page that names one is selling you a daydream.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         METHOD
+         ====================================================== -->
+    <section id="view-method" class="view-section">
+      <div class="container page-top">
+        <div class="breadcrumbs">
+          <a class="breadcrumb-item" href="/">Home</a>
+          <span>/</span><span class="breadcrumb-current">Method</span>
+        </div>
+        <div class="section-pad prose">
+          <h1 class="page-title serif" style="margin-bottom:34px;">Where the figures come from</h1>
+
+          <h2 class="serif">The sources</h2>
+          <p>Cocktail prices are read off the menus of working bars in each country, published between 2023 and 2026. Tax rates come from the national tax codes. Pitch fees come from municipal auction results. Everything is converted at central bank rates.</p>
+          <div id="method-rates"></div>
+
+          <h2 class="serif">What is a fact and what is ours</h2>
+          <p>A figure marked as a fact is one we can point at: a menu, a code, an auction. A figure marked as an assumption is our estimate, and most of the cost side is ours. Labour, running costs and how many drinks a day the unit sells are all assumptions, and they are the figures that decide the answer.</p>
+          <div id="method-assumptions"></div>
+
+          <h2 class="serif">What is left out</h2>
+          <p>Delivery and customs clearance of the unit, the tow vehicle, insurance, and alcohol licences are all outside the calculation. They are real money and they differ too much by country and by buyer for a figure on a web page to mean anything.</p>
+
+          <h2 class="serif">The one that matters</h2>
+          <p>How many drinks a day you sell is the main unknown. Payback moves three to ten times across the range we show, which is why the weak case is printed beside the base one everywhere on this site rather than hidden behind a tab.</p>
+
+          <h2 class="serif">How the day is counted</h2>
+          <p>Profit a day is the number of drinks times what is left of the average check after the cost of goods, card acquiring, tax and the consumables on each drink, less labour, running costs and the pitch. The average check is taken at three quarters of the cocktail price, because people order beer and coffee as well. A season is that figure times the number of days. Two seasons are the two added together, less the cost of moving the unit once.</p>
+          <div id="method-formula"></div>
         </div>
       </div>
     </section>
@@ -2820,76 +2486,6 @@
       </div>
     </section>
 
-    <!-- ======================================================
-         HOST A RESIDENCE
-         ====================================================== -->
-    <section id="view-host" class="view-section">
-      <div class="container page-top">
-        <div class="breadcrumbs">
-          <a class="breadcrumb-item" href="/">Home</a>
-          <span>/</span><span class="breadcrumb-current">Host a residence</span>
-        </div>
-        <div class="section-pad">
-          <span class="eyebrow">For farm owners</span>
-          <h1 class="page-title serif">Host a residence on your farm</h1>
-          <p class="page-lede">You keep farming. We put a residence on a corner of your land and bring the guests to it.</p>
-
-          <div class="specstrip-grid" style="margin:60px 0;">
-            <div class="specstrip-item">
-              <span class="specstrip-num">01</span>
-              <h2 class="serif">No rent, in either direction</h2>
-              <p>There is no lease and no site fee either way. What you get instead is guests: people who arrive, eat, buy and book what you already offer.</p>
-            </div>
-            <div class="specstrip-item">
-              <span class="specstrip-num">02</span>
-              <h2 class="serif">You sell your own produce</h2>
-              <p>Farm Store sales run through the platform and you keep 85%. Dinners, tastings, riding, walks and classes are yours to price and yours to run.</p>
-            </div>
-            <div class="specstrip-item">
-              <span class="specstrip-num">03</span>
-              <h2 class="serif">Nothing to build</h2>
-              <p>The residence brings its own power, water and sanitation. No connections, no groundwork, no building permit on your side.</p>
-            </div>
-          </div>
-
-          <div class="note-block" style="margin-bottom:64px;">
-            <h2 class="serif">Where we actually are</h2>
-            <p>No residence has been built to production specification yet. There is one prototype, from 2023, and the first units are due in Montenegro in Q1 2027.</p>
-            <p>So we can't promise you a number of guests or a season's income. What exists today is signed framework agreements with farms, a confirmed manufacturer, and terms that cost you nothing until a residence is actually standing on your land.</p>
-          </div>
-
-          <h2 class="serif" style="font-size:var(--t-section);line-height:1.1;margin-bottom:12px;">Write to us</h2>
-          <p style="font-size:16px;color:var(--muted);margin-bottom:34px;">Tell us where the farm is and what you already do there.</p>
-
-          <form method="POST" class="form" data-mailform="">
-            <input type="hidden" name="_subject" value="Tiny Mansion farm partner enquiry">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="https://tinymansion.co/thanks/">
-            <p style="display:none" aria-hidden="true"><input name="_honey" tabindex="-1" autocomplete="off"></p>
-
-            <div class="form-row">
-              <label class="sr-only" for="host-name">Your name</label>
-              <input type="text" id="host-name" name="name" placeholder="Your name" autocomplete="name" required="">
-              <label class="sr-only" for="host-email">Email</label>
-              <input type="email" id="host-email" name="email" placeholder="Email" autocomplete="email" required="">
-            </div>
-            <div class="form-row">
-              <label class="sr-only" for="host-farm">Farm name</label>
-              <input type="text" id="host-farm" name="farm" placeholder="Farm name" required="">
-              <label class="sr-only" for="host-location">Country and region</label>
-              <input type="text" id="host-location" name="location" placeholder="Country and region" required="">
-            </div>
-            <label class="sr-only" for="host-link">Website or Instagram</label>
-            <input type="text" id="host-link" name="link" placeholder="Website or Instagram">
-            <label class="sr-only" for="host-message">What you do on the farm today</label>
-            <textarea id="host-message" name="message" placeholder="What you do on the farm today"></textarea>
-            <button type="submit" class="btn btn-solid">Send</button>
-            <p class="form-hint">We read every message and answer ourselves.</p>
-          </form>
-        </div>
-      </div>
-    </section>
 
     <!-- ======================================================
          ABOUT
@@ -3047,7 +2643,7 @@
       <div class="footer-content">
         <div class="footer-brand">
           <span class="footer-wordmark" lang="en">Tiny Mansion</span>
-          <p class="footer-desc">Off-grid residences on working farms. A Korsakov Group project. First deployment Montenegro, Q1 2027.</p>
+          <p class="footer-desc">Mobile bars, coffee units and salons on an 18ft trailer, and off-grid residences. A Korsakov Group project.</p>
           <!-- Ссылка, а не просто имя: поисковик связывает два сайта по
                ссылке и по разметке, а упоминание текстом ему ничего не
                говорит. Стоит внутри <p>, чтобы считаться ссылкой в тексте
@@ -3057,17 +2653,16 @@
 
         <div class="footer-nav-group">
           <div class="footer-column">
-            <span class="footer-title">Stay</span>
+            <span class="footer-title">Units and numbers</span>
             <ul class="footer-links">
-              <li><a href="/#choose-country" class="footer-link">Countries</a></li>
-              <li><a href="/residences/" class="footer-link">Residences</a></li>
-              <li><a href="/farms/" class="footer-link">Farms</a></li>
+              <li><a href="/calculator/" class="footer-link">Calculator</a></li>
+              <li><a href="/countries/" class="footer-link">Countries</a></li>
               <li><a href="/bars/" class="footer-link">Mobile bars</a></li>
               <li><a href="/salons/" class="footer-link">Mobile salons</a></li>
-              <li><a href="/bars/economics/" class="footer-link">The financial model</a></li>
-              <li><a href="/bars/calculator/" class="footer-link">Your own numbers</a></li>
               <li><a href="/bars/spec/" class="footer-link">Specification</a></li>
               <li><a href="/bars/permits/" class="footer-link">Permits</a></li>
+              <li><a href="/method/" class="footer-link">Method</a></li>
+              <li><a href="/residences/" class="footer-link">Residences</a></li>
               <li><a href="/enquiry/" class="footer-link">Enquire</a></li>
             </ul>
           </div>
@@ -3075,7 +2670,6 @@
           <div class="footer-column">
             <span class="footer-title">Partners</span>
             <ul class="footer-links">
-              <li><a href="/host/" class="footer-link">Host a residence</a></li>
               <li><a href="/about/" class="footer-link">About</a></li>
             </ul>
           </div>
@@ -3295,79 +2889,32 @@ const UNITS = [
 
 ];
 
-const DATA = {
-  countries: {
-    montenegro: {
-      id: 'montenegro', index: '01', name: 'Montenegro',
-      color: '#3E4438', photo: 'montenegro.jpg',
-      alt: 'Three residences standing on a working farm in Montenegro, vineyard and olive terraces below a limestone massif',
-      /* The panel is a tall column and shows the residences; the page opens on
-         a panorama of the country itself, so the two want different frames. */
-      heroPhoto: 'montenegro-north.jpg',
-      heroAlt: 'Highland pasture in northern Montenegro, mountain huts on the meadow and the snow-covered Durmitor range behind',
-      status: 'Opening Q1 2027', isOpeningSoon: false,
-      caption: '25 residences planned',
-      desc: 'The first country. Mountains in the north, wine country and a lake in the middle, a short and selective stretch of coast in the south. Small enough that a residence moves between all three in a few hours, which is the whole point.',
-      regions: ['All regions', 'North', 'Center', 'South'],
-      farms: [
-        { id: 'f-djedovina', countryId: 'montenegro', name: 'Ethno Household \u0110edovina', region: 'Center', city: 'Nik\u0161i\u0107', photo: null, color: '#3E4438', type: 'Heritage farm', season: 'Year-round',
-          p1: 'A traditional stone-built household in the central Montenegrin highlands, run by the same family all year.',
-          p2: 'Certified organic, with culinary classes and a seasonal calendar of farm activities already in place. English spoken.' },
-        { id: 'f-karadzic', countryId: 'montenegro', name: 'Household Karad\u017ei\u0107', region: 'North', city: 'Durmitor National Park', photo: null, color: '#37402F', type: 'Inside a national park', season: 'Year-round',
-          p1: 'A thirteen-bed working household inside Durmitor National Park, a UNESCO World Heritage site.',
-          p2: 'Horse riding and cooking classes are already on offer. The hosts speak English and Italian.' },
-        { id: 'f-pony', countryId: 'montenegro', name: 'Charming Pony Village House', region: 'North', city: '\u017dabljak', photo: null, color: '#434A3B', type: 'Working pony farm', season: 'Summer season',
-          p1: 'A mountain household at 1,450m on the Durmitor plateau, in the park buffer zone.',
-          p2: 'A working pony farm with a long history of hosting guests, run by Bogdan.' },
-        { id: 'f-djedovdo', countryId: 'montenegro', name: 'Etno Katun \u0110edov Do', region: 'North', city: 'High-mountain katun', photo: null, color: '#3B4334', type: 'Traditional summer pasture', season: 'Summer season',
-          p1: 'An authentic katun, the centuries-old high-mountain summer pasture settlement, run today as a heritage stay.',
-          p2: 'Traditional cooking and horses on site, in a place that has been used the same way for generations.' },
-        { id: 'f-pesic', countryId: 'montenegro', name: 'Household Pe\u0161i\u0107', region: 'North', city: 'Bijelo Polje', photo: null, color: '#464E3E', type: 'Gastronomy and working farm', season: 'Year-round',
-          p1: 'A working-farm gastronomy destination on the national Gastro Route, with a fifty-person dining hall.',
-          p2: 'Homemade brandy production and a monthly calendar of farm activities. A large family operation, English spoken.' },
-        { id: 'f-pavicevic', countryId: 'montenegro', name: 'Household Pavi\u0107evi\u0107', region: 'North', city: 'Durmitor plateau', photo: null, color: '#37402F', type: 'Certified organic farm', season: 'April to December',
-          p1: 'A working organic farm at 1,450m inside Durmitor National Park.',
-          p2: 'Multi-certified: Gastro Route, organic, specialized and protected zone. Russian and English spoken.' },
-        { id: 'f-medojevic', countryId: 'montenegro', name: 'Household Medojevi\u0107, Ravni', region: 'North', city: 'Mojkovac', photo: null, color: '#3E4438', type: 'Organic farm and food destination', season: 'Year-round',
-          p1: 'A working organic farm in Bojna Njiva with commercial chokeberry juice production.',
-          p2: 'Seven kilometres from Biogradska Gora National Park and its UNESCO beech forests. Good for families.' },
-        { id: 'f-ekooaza', countryId: 'montenegro', name: 'Eko Oaza "Tear of Europe"', region: 'North', city: 'Dobrilovina, Tara canyon', photo: null, color: '#3D4536', type: 'Eco-camping concept', season: 'Summer season',
-          p1: 'On the Tara, the deepest canyon in Europe, in the Durmitor buffer zone.',
-          p2: 'Already running off-grid and to sustainability standards close to our own specification.' }
-      ]
-    },
+/* ==========================================================
+   THE NUMBERS
+   ==========================================================
+   Everything the calculator and the country pages count with comes from
+   data.json and is written in here by gen_data.py. Do not edit between the
+   markers: the next run overwrites it. Change data.json and run
 
-    croatia: {
-      id: 'croatia', index: '02', name: 'Croatia',
-      color: '#4A4C50', photo: null /* add croatia.jpg to the repo to use a photo here */,
-      status: 'Planned 2028', isOpeningSoon: true, caption: 'Planned 2028',
-      desc: 'Istria and the Dalmatian interior, after Montenegro has run a full season.',
-      openingTitle: 'Croatia is not open',
-      openingDesc: 'Istria and the Dalmatian interior come after Montenegro is running. We are looking for farms there now.',
-      regions: [], farms: []
-    },
+       python3 gen_data.py && node build.mjs
 
-    greece: {
-      id: 'greece', index: '03', name: 'Greece',
-      color: '#54503F', photo: null /* add greece.jpg to the repo to use a photo here */,
-      status: 'Planned 2029', isOpeningSoon: true, caption: 'Planned 2029',
-      desc: 'The Peloponnese and a small number of island hubs.',
-      openingTitle: 'Greece is not open',
-      openingDesc: 'The Peloponnese and island hubs are on the map for 2029. Nothing is confirmed there yet.',
-      regions: [], farms: []
-    },
+   Every value carries src, "fact" or "assumption", and the page prints that
+   label next to the number. A number with no label is a number nobody can
+   argue with, which is the opposite of what this site is for. */
+/* data:numbers */
+const NUM = {"meta":{"preparedOn":"2026-11-29","ratesAsOf":"late November 2026","rates":{"GEL":2.8406,"AMD":394.84,"AZN":1.864,"UZS":13180},"sources":["menus of working bars in each country, 2023 to 2026","national tax codes","municipal pitch auctions","central bank exchange rates"],"excluded":["delivery and customs clearance of the unit","the tow vehicle","insurance","alcohol licences"]},"model":{"cogs":{"v":0.22,"src":"assumption","label":"cost of goods, share of the check"},"acquiring":{"v":0.02,"src":"assumption","label":"card acquiring, share of the check"},"consumablesPerDrink":{"v":0.15,"src":"assumption","label":"cups, straws, ice, per drink, euro"},"checkShareOfCocktail":{"v":0.75,"src":"assumption","label":"average check as a share of the cocktail price"},"moveBetweenSeasons":{"v":750,"src":"assumption","label":"moving the unit between the two seasons, euro"},"defaultVenuePerDay":{"v":25,"src":"assumption","label":"pitch inside fixedPerDay by default: a cheap one on the edge of town, euro a day"},"equipmentThresholdSeasons":2.5},"demand":{"src":"assumption","city":{"low":40,"base":80,"high":160},"water":{"low":60,"base":120,"high":220},"mountain":{"low":60,"base":120,"high":220}},"units":[{"id":"coffee","name":"Coffee unit","platformFt":18,"priceLow":52000,"priceHigh":80000,"priceWorking":66000,"src":"assumption","note":"built up from a bill of materials, retail at cost plus 40%"},{"id":"bar","name":"Bar","platformFt":18,"priceLow":52000,"priceHigh":79500,"priceWorking":66000,"src":"assumption","note":"built up from a bill of materials, retail at cost plus 40%"},{"id":"salon","name":"Salon","platformFt":18,"priceLow":45000,"priceHigh":45000,"priceWorking":45000,"src":"assumption","note":"no bill of materials behind this figure yet"}],"calculatorUnitPrices":[52000,66000,79500],"labourPerDay":{"src":"assumption","ge":100,"am":90,"az":90,"uz":60},"venuePerDay":{"centre":{"low":96,"high":370,"src":"fact","note":"municipal auctions in Georgia, 2026"},"edge":{"low":20,"high":30,"src":"assumption","note":""},"own":{"low":0,"high":0,"src":"fact","note":"the venue's own ground, no pitch fee"}},"placeTypes":[{"id":"city","name":"City"},{"id":"water","name":"By the water"},{"id":"mountain","name":"Mountains"}],"countries":[{"id":"georgia","code":"ge","name":"Georgia","taxNote":"1% for small business, but VAT of 18% becomes compulsory above 100,000 GEL of turnover in twelve months, so the base and high cases are run at 13%.","places":{"city":{"cocktail":{"v":7.74,"src":"assumption","note":"from 2026 price reviews"},"seasonDays":{"v":150,"src":"assumption"},"tax":{"low":0.01,"base":0.13,"high":0.13,"src":"fact","note":"1% small business, 13% once VAT applies"},"fixedPerDay":{"v":155,"src":"assumption"}},"water":{"cocktail":{"v":9.1,"src":"fact","note":"menus"},"seasonDays":{"v":100,"src":"fact"},"tax":{"low":0.13,"base":0.13,"high":0.13,"src":"fact"},"fixedPerDay":{"v":221,"src":"assumption"}},"mountain":{"cocktail":{"v":12.25,"src":"fact","note":"menus"},"seasonDays":{"v":90,"src":"assumption"},"tax":{"low":0.13,"base":0.13,"high":0.13,"src":"fact"},"fixedPerDay":{"v":160,"src":"assumption"}}},"redFlags":["VAT of 18% becomes compulsory above 100,000 GEL of turnover in twelve months.","Pitch fees in the centre of resort towns rose three to seven times at the 2026 municipal auctions.","The rules for selling alcohol from a mobile point are not confirmed."]},{"id":"azerbaijan","code":"az","name":"Azerbaijan","taxNote":"Simplified tax, and the rate depends on where the unit stands.","places":{"city":{"cocktail":{"v":9.6,"src":"fact","note":"menus"},"seasonDays":{"v":150,"src":"assumption"},"tax":{"low":0.02,"base":0.02,"high":0.02,"src":"fact"},"fixedPerDay":{"v":145,"src":"assumption"}},"water":{"cocktail":{"v":12.18,"src":"fact","note":"menus"},"seasonDays":{"v":100,"src":"assumption"},"tax":{"low":0.06,"base":0.06,"high":0.06,"src":"fact"},"fixedPerDay":{"v":165,"src":"assumption"}},"mountain":{"cocktail":{"v":10.06,"src":"fact","note":"menus"},"seasonDays":{"v":100,"src":"assumption"},"tax":{"low":0.02,"base":0.02,"high":0.02,"src":"fact"},"fixedPerDay":{"v":150,"src":"assumption"}}},"redFlags":[]},{"id":"uzbekistan","code":"uz","name":"Uzbekistan","taxNote":"Turnover tax, taken at 4%, which is an assumption rather than a confirmed rate for this activity.","places":{"city":{"cocktail":{"v":7.59,"src":"assumption"},"seasonDays":{"v":150,"src":"assumption"},"tax":{"low":0.04,"base":0.04,"high":0.04,"src":"assumption"},"fixedPerDay":{"v":95,"src":"assumption"}},"water":{"cocktail":{"v":6.26,"src":"fact","note":"menus, 2023"},"seasonDays":{"v":90,"src":"assumption"},"tax":{"low":0.04,"base":0.04,"high":0.04,"src":"assumption"},"fixedPerDay":{"v":95,"src":"assumption"}},"mountain":{"cocktail":{"v":9.77,"src":"fact","note":"menus, 2023"},"seasonDays":{"v":90,"src":"assumption"},"tax":{"low":0.04,"base":0.04,"high":0.04,"src":"assumption"},"fixedPerDay":{"v":105,"src":"assumption"}}},"redFlags":["An alcohol permit in catering may require premises with a store room; whether that applies to a trailer is not confirmed.","The menu prices behind these figures are from 2023."]},{"id":"armenia","code":"am","name":"Armenia","taxNote":"Turnover tax taken at 6%, an assumption inside a range of 3.5% to 12%.","places":{"city":{"cocktail":{"v":8.61,"src":"fact","note":"menus"},"seasonDays":{"v":150,"src":"assumption"},"tax":{"low":0.06,"base":0.06,"high":0.06,"src":"assumption","note":"range 3.5% to 12%"},"fixedPerDay":{"v":145,"src":"assumption"}},"water":{"cocktail":{"v":7.85,"src":"fact","note":"source about a year old"},"seasonDays":{"v":75,"src":"assumption"},"tax":{"low":0.06,"base":0.06,"high":0.06,"src":"assumption"},"fixedPerDay":{"v":135,"src":"assumption"}},"mountain":{"cocktail":{"v":9.12,"src":"fact","note":"menus"},"seasonDays":{"v":90,"src":"assumption"},"tax":{"low":0.06,"base":0.06,"high":0.06,"src":"assumption"},"fixedPerDay":{"v":150,"src":"assumption"}}},"redFlags":["Delivery runs through Georgia only: the border with Turkey is closed.","The mountain premium over the city is about 6%."]}],"onRequest":[{"name":"Kyrgyzstan","note":"Alcohol was taken off the largest ski resort, on data from December 2024."},{"name":"Turkey","note":""}]};
+/* /data:numbers */
 
-    switzerland: {
-      id: 'switzerland', index: '04', name: 'Switzerland',
-      color: '#464B4E', photo: null /* add switzerland.jpg to the repo to use a photo here */,
-      status: 'Planned 2029', isOpeningSoon: true, caption: 'Planned 2029',
-      desc: 'Alpine valleys and lake regions.',
-      openingTitle: 'Switzerland is not open',
-      openingDesc: 'Alpine valleys and lake regions are on the map for 2029. Nothing is confirmed there yet.',
-      regions: [], farms: []
-    }
-  }
-};
+/* The country records the router and the build need, derived from NUM so
+   that there is one list of countries, not two. */
+const DATA = { countries: {} };
+(NUM.countries || []).forEach((c, i) => {
+  DATA.countries[c.id] = {
+    id: c.id, name: c.name, index: ('0' + (i + 1)).slice(-2),
+    color: ['#3E4438', '#4A4C50', '#54503F', '#464B4E'][i % 4],
+    photo: null, caption: '', desc: '', regions: []
+  };
+});
 
 /* ==========================================================
    STATE
@@ -3375,8 +2922,6 @@ const DATA = {
 let currentView = 'home';
 let currentCountry = null;
 let currentResidence = null;
-let currentFarm = null;
-let activeFarmsFilter = 'ALL';
 
 /* ==========================================================
    HELPERS
@@ -3420,13 +2965,6 @@ function media(photo, color, alt, eager, size) {
    would resolve against the directory, not the site root. */
 function asset(p) { return /^[a-z]+:|^\//.test(p) ? p : '/' + p; }
 function countryOf(id) { return DATA.countries[id]; }
-function allFarms() {
-  let list = [];
-  Object.values(DATA.countries).forEach(c => {
-    (c.farms || []).forEach(f => list.push(Object.assign({}, f, { countryName: c.name })));
-  });
-  return list;
-}
 
 /* ==========================================================
    REVEAL + HEADER
@@ -3471,17 +3009,16 @@ function initHeaderState() {
    a reload. */
 const VIEW_PATH = {
   'home':            '/',
-  'all-residences':  '/residences/',
-  'all-farms':       '/farms/',
+  'calculator':      '/calculator/',
+  'countries':       '/countries/',
+  'method':          '/method/',
   'all-units':       '/bars/',
-  'unit-economics':  '/bars/economics/',
   'unit-spec':       '/bars/spec/',
-  'unit-calculator': '/bars/calculator/',
   'unit-permits':    '/bars/permits/',
   'salons':          '/salons/',
   'salon-economics': '/salons/economics/',
+  'all-residences':  '/residences/',
   'enquiry':         '/enquiry/',
-  'host':            '/host/',
   'about':           '/about/',
   'terms':           '/terms/',
   'privacy':         '/privacy/',
@@ -3492,12 +3029,12 @@ Object.keys(VIEW_PATH).forEach(v => { PATH_VIEW[VIEW_PATH[v]] = v; });
 
 /* Links that were shared while the site still used #/ addresses. */
 const LEGACY_HASH = {
-  'home': '/', 'all-residences': '/residences/', 'all-farms': '/farms/',
-  'all-units': '/bars/', 'unit-economics': '/bars/economics/',
+  'home': '/', 'calculator': '/calculator/', 'countries': '/countries/',
+  'method': '/method/', 'all-units': '/bars/',
   'unit-spec': '/bars/spec/', 'unit-permits': '/bars/permits/',
-  'unit-calculator': '/bars/calculator/',
   'salons': '/salons/', 'salon-economics': '/salons/economics/',
-  'enquiry': '/enquiry/', 'host': '/host/', 'about': '/about/',
+  'all-residences': '/residences/',
+  'enquiry': '/enquiry/', 'about': '/about/',
   'terms': '/terms/', 'privacy': '/privacy/', 'thanks': '/thanks/'
 };
 
@@ -3509,29 +3046,33 @@ const SITE = 'https://tinymansion.co';
    descriptions under ~155, which is what a result listing shows. */
 const HEAD_META = {
   '/': {
-    title: 'Tiny Mansion: off-grid residences on working farms',
-    desc:  'Premium off-grid residences placed on working farms. Seven-day autonomy, yacht-class systems. First residences deploy in Montenegro, Q1 2027.',
+    title: 'Tiny Mansion: a mobile bar that works two seasons a year',
+    desc:  'Bars, coffee units and salons on an 18ft trailer. By the water in summer, in the mountains in winter. Work out whether one pays for itself in your country, on figures you can argue with.',
     /* A shared card is read at a glance, not scanned in a result list, so
        the home page keeps a shorter line for it. Anything without one
        falls back to the description above. */
-    og:    'Seven days off-grid, on a working farm. First residences deploy in Montenegro, Q1 2027.',
-    tw:    'Seven days off-grid, on a working farm.'
+    og:    'A bar that moves with the season. Two seasons a year on one trailer.',
+    tw:    'A bar that moves with the season.'
+  },
+  '/calculator/': {
+    title: 'Will a mobile bar pay for itself? · Tiny Mansion',
+    desc:  'Pick a country, a kind of place and how busy you expect to be. Profit a day, profit a season, payback and the break-even number of drinks, on figures you can edit.'
+  },
+  '/countries/': {
+    title: 'Countries · Tiny Mansion',
+    desc:  'Georgia, Azerbaijan, Uzbekistan and Armenia: menu prices, season lengths, tax rates and what a year of two seasons leaves. Kyrgyzstan and Turkey on request.'
+  },
+  '/method/': {
+    title: 'Where the figures come from · Tiny Mansion',
+    desc:  'Menus of working bars from 2023 to 2026, national tax codes, municipal auctions and central bank rates. What is a fact, what is our assumption, and what is left out.'
   },
   '/residences/': {
     title: 'The residences · Tiny Mansion',
     desc:  'Two residences, 21ft and 24ft: stone-clad, road-legal, seven days off any grid. Full specification, layout and photography.'
   },
-  '/farms/': {
-    title: 'The farms · Tiny Mansion',
-    desc:  'The working farms hosting the residences: national parks, high-mountain pastures, organic smallholdings and heritage households.'
-  },
   '/bars/': {
     title: 'Mobile bars and coffee units · Tiny Mansion',
     desc:  'A draft bar and an espresso bar on a trailer built to European towing dimensions, carrying your own brand. Delivered to your yard anywhere in the EU, with the economics written out.'
-  },
-  '/bars/economics/': {
-    title: 'What a mobile bar costs · Tiny Mansion',
-    desc:  'Every component we costed, what each one adds to the price, and the arithmetic of a season, separately for the draft bar and for the espresso bar.'
   },
   '/salons/': {
     title: 'Mobile salons · Tiny Mansion',
@@ -3540,10 +3081,6 @@ const HEAD_META = {
   '/salons/economics/': {
     title: 'What a mobile salon earns · Tiny Mansion',
     desc:  'Four stations, eighteen shifts a month, three levels of occupancy: revenue, costs, the owner\'s profit, how long the unit takes to pay for itself, and what the table leaves out.'
-  },
-  '/bars/calculator/': {
-    title: 'Your menu, your payback · Tiny Mansion',
-    desc:  'Put your own menu in, every line with your prices and your cost of goods, and see what an outing leaves and how many seasons the unit takes to pay for itself.'
   },
   '/bars/spec/': {
     title: 'The unit, specified · Tiny Mansion',
@@ -3556,10 +3093,6 @@ const HEAD_META = {
   '/enquiry/': {
     title: 'Register your interest · Tiny Mansion',
     desc:  'Booking is not open yet for the residences. Tell us which country and which residence interests you, and we will write when dates open. Trade enquiries about a bar or coffee unit are answered with a quotation.'
-  },
-  '/host/': {
-    title: 'Host a residence on your farm · Tiny Mansion',
-    desc:  'We place residences on working farms and share the revenue. No construction, no permits, no capital from you.'
   },
   '/about/': {
     title: 'About us · Tiny Mansion',
@@ -3600,10 +3133,18 @@ function headMetaFor(p) {
   const t = s => (typeof T === 'function' ? T(s) : s);
 
   if (parts[0] === 'country') {
-    const c = DATA.countries[parts[1]];
+    const c = countryNum(parts[1]);
     if (!c) return null;
-    return { title: t(c.name) + ' · Tiny Mansion',
-             desc: clamp(longer(t(c.desc), t(c.openingDesc || '')), 155) };
+    /* Описание собирается из самих цифр страны: оно обязано отличаться от
+       соседней страны, иначе четыре страницы выйдут с одним текстом. */
+    const w = c.places.water, m = c.places.mountain;
+    return {
+      title: t(c.name) + ' · Tiny Mansion',
+      desc: clamp(t(c.name) + ': ' + t('Average cocktail price') + ' ' +
+                  calcMoney(w.cocktail.v, 2) + ' ' + t('By the water') .toLowerCase() + ', ' +
+                  calcMoney(m.cocktail.v, 2) + ' ' + t('Mountains').toLowerCase() + '. ' +
+                  t(c.taxNote), 155)
+    };
   }
   if (parts[0] === 'bar') {
     const u = UNITS.find(x => x.id === parts[1]);
@@ -3616,19 +3157,6 @@ function headMetaFor(p) {
     if (!r) return null;
     return { title: t(r.name) + ' · Tiny Mansion',
              desc: clamp(join(t(r.tagline || ''), t(r.desc || '')), 155) };
-  }
-  if (parts[0] === 'farm') {
-    let f = null;
-    Object.values(DATA.countries).forEach(c => {
-      const hit = (c.farms || []).find(x => x.id === parts[1]);
-      if (hit) f = hit;
-    });
-    if (!f) return null;
-    const country = DATA.countries[f.countryId];
-    return {
-      title: clamp(t(f.name), 44) + ' · Tiny Mansion',
-      desc:  clamp(t(f.type) + ', ' + t(f.city) + ', ' + t(country.name) + '. ' + t(f.p1 || ''), 155)
-    };
   }
   return null;
 }
@@ -3645,9 +3173,10 @@ function showView(viewId) {
     if (VIEW_PATH[viewId]) setPath(VIEW_PATH[viewId]);
   }
   if (viewId === 'all-residences') renderResidenceRows('all-residence-rows');
-  if (viewId === 'all-farms') renderAllFarms();
+  if (viewId === 'countries') renderCountries();
+  if (viewId === 'calculator') initCalculator();
+  if (viewId === 'method') renderMethod();
   if (viewId === 'all-units') renderUnitRows();
-  if (viewId === 'unit-calculator') initCalc();
   if (viewId === 'enquiry') prefillEnquiry();
   if (window.__updateHeader) window.__updateHeader();
   refreshReveal();
@@ -3886,18 +3415,428 @@ function renderTicker() {
   document.getElementById('ticker-track').innerHTML = one + one;
 }
 
-function renderCountryPanels() {
-  document.getElementById('country-panels').innerHTML =
-    Object.values(DATA.countries).map(c => `
-      <div class="country-panel" role="button" tabindex="0" onclick="openCountry('${c.id}')">
-        <div class="country-panel-media">${media(c.photo, c.color, c.alt || c.name, false, 'panel')}</div>
-        <div class="country-panel-scrim"></div>
-        <div class="country-panel-body">
-          <span class="country-panel-index">${c.index}</span>
-          <h3 class="serif">${c.name}</h3>
-          <span class="country-panel-status">${c.caption}</span>
-        </div>
-      </div>`).join('');
+/* ==========================================================
+   THE MODEL
+   ==========================================================
+   One place where the arithmetic lives. The calculator, the country pages
+   and the home page all call these, so a page cannot quietly disagree with
+   the calculator. Reference results from the brief are asserted by
+   checks/model.mjs against the page as it ships, not against a copy. */
+const LEVELS = ['low', 'base', 'high'];
+const PLACES = ['city', 'water', 'mountain'];
+
+function countryNum(id) { return (NUM.countries || []).find(c => c.id === id); }
+
+/* What a single drink leaves after goods, acquiring, tax and consumables. */
+function marginPerDrink(cocktail, tax) {
+  const m = NUM.model;
+  return m.checkShareOfCocktail.v * cocktail * (1 - m.cogs.v - m.acquiring.v - tax)
+       - m.consumablesPerDrink.v;
+}
+
+/* The default case for a country, a kind of place and a level of demand.
+   fixedPerDay in the data is the whole of the cost side, so it is split
+   here into the three lines the calculator lets you edit. */
+function defaults(countryId, place, level) {
+  const c = countryNum(countryId), p = c.places[place];
+  const labour = NUM.labourPerDay[c.code];
+  const venue = NUM.model.defaultVenuePerDay.v;
+  return {
+    cocktail: p.cocktail.v,
+    drinks: NUM.demand[place][level],
+    days: p.seasonDays.v,
+    tax: p.tax[level],
+    labour: labour,
+    other: Math.max(0, p.fixedPerDay.v - labour - venue),
+    venue: venue
+  };
+}
+
+function dayProfit(o) {
+  return o.drinks * marginPerDrink(o.cocktail, o.tax) - (o.labour + o.other + o.venue);
+}
+function seasonProfit(o) { return dayProfit(o) * o.days; }
+function breakEvenDrinks(o) {
+  const m = marginPerDrink(o.cocktail, o.tax);
+  return m > 0 ? (o.labour + o.other + o.venue) / m : Infinity;
+}
+
+/* A year of two seasons: by the water in summer, in the mountains in
+   winter, less one move. */
+function twoSeasonYear(countryId, level, price) {
+  const w = seasonProfit(defaults(countryId, 'water', level));
+  const m = seasonProfit(defaults(countryId, 'mountain', level));
+  const year = w + m - NUM.model.moveBetweenSeasons.v;
+  return { water: w, mountain: m, year: year, seasons: price / year };
+}
+
+/* ==========================================================
+   HOME RENDER
+   ========================================================== */
+function renderTicker() {
+  const one = TICKER_ITEMS.map(t => '<span>' + t + '</span>').join('');
+  document.getElementById('ticker-track').innerHTML = one + one;
+}
+
+/* ==========================================================
+   COUNTRIES
+   ========================================================== */
+function srcTag(node) {
+  const label = node && node.src === 'fact' ? 'fact' : 'assumption';
+  return '<span class="src-tag">' + T(label) + '</span>';
+}
+
+function renderCountries() {
+  const price = workingPrice();
+  document.getElementById('countries-list').innerHTML = (NUM.countries || []).map(c => {
+    const two = twoSeasonYear(c.id, 'base', price);
+    const low = twoSeasonYear(c.id, 'low', price);
+    return `
+      <a class="country-row" href="/country/${c.id}/">
+        <span class="country-row-name serif">${T(c.name)}</span>
+        <span class="country-row-num">${money(two.year)}<span class="country-row-sub">${T('a year, two seasons, base case')}</span></span>
+        <span class="country-row-num">${money(low.year)}<span class="country-row-sub">${T('the weak case')}</span></span>
+      </a>`;
+  }).join('');
+  document.getElementById('countries-request').innerHTML = (NUM.onRequest || []).map(r => `
+    <div class="res-spec" style="flex:1 1 100%;">
+      <dt>${T(r.name)}</dt><dd>${r.note ? T(r.note) : T('No figures collected yet. Ask and we will go and get them.')}</dd>
+    </div>`).join('');
+}
+
+function workingPrice() {
+  const bar = (NUM.units || []).find(u => u.id === 'bar');
+  return bar ? bar.priceWorking : 66000;
+}
+
+function openCountry(countryId) {
+  const c = countryNum(countryId);
+  if (!c) return false;
+  currentCountry = DATA.countries[countryId];
+
+  document.getElementById('country-breadcrumb-name').innerText = T(c.name);
+  document.getElementById('country-title').innerText = T(c.name);
+  document.getElementById('country-lede').innerText =
+    T('Menu prices, season lengths and the tax rate we count with. Every figure carries the label of what it is.');
+
+  document.getElementById('country-head').innerHTML =
+    '<tr><th>' + T('Kind of place') + '</th><th class="n">' + T('Average cocktail') +
+    '</th><th class="n">' + T('Season, days') + '</th><th class="n">' + T('Fixed costs a day') +
+    '</th><th class="n">' + T('Profit a season, base case') + '</th></tr>';
+
+  document.getElementById('country-places').innerHTML = PLACES.map(pl => {
+    const p = c.places[pl], o = defaults(c.id, pl, 'base');
+    return `<tr>
+      <td class="lbl">${T(placeName(pl))}</td>
+      <td class="n">${money(p.cocktail.v, 2)} ${srcTag(p.cocktail)}</td>
+      <td class="n">${p.seasonDays.v} ${srcTag(p.seasonDays)}</td>
+      <td class="n">${money(p.fixedPerDay.v)} ${srcTag(p.fixedPerDay)}</td>
+      <td class="n">${money(seasonProfit(o))}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('country-places-note').innerText =
+    T('The average check is three quarters of the cocktail price, because people order beer and coffee too. Fixed costs are labour, running costs and a cheap pitch on the edge of town.');
+
+  document.getElementById('country-tax').innerText = T(c.taxNote);
+
+  const v = NUM.venuePerDay;
+  document.getElementById('country-venue').innerHTML = `
+    <dl class="res-specs" style="max-width:none;">
+      <div class="res-spec"><dt>${T('Paid pitch in the centre')}</dt><dd>${money(v.centre.low)} ${T('to')} ${money(v.centre.high)} ${srcTag(v.centre)}</dd></div>
+      <div class="res-spec"><dt>${T('Cheap pitch on the edge')}</dt><dd>${money(v.edge.low)} ${T('to')} ${money(v.edge.high)} ${srcTag(v.edge)}</dd></div>
+      <div class="res-spec"><dt>${T("The venue's own ground")}</dt><dd>${money(0)} ${srcTag(v.own)}</dd></div>
+    </dl>`;
+
+  const price = workingPrice();
+  const two = twoSeasonYear(c.id, 'base', price), low = twoSeasonYear(c.id, 'low', price);
+  document.getElementById('country-two').innerHTML = `
+    <dl class="res-specs" style="max-width:none;">
+      <div class="res-spec"><dt>${T('By the water, summer')}</dt><dd>${money(two.water)}</dd></div>
+      <div class="res-spec"><dt>${T('In the mountains, winter')}</dt><dd>${money(two.mountain)}</dd></div>
+      <div class="res-spec"><dt>${T('Less the move between them')}</dt><dd>${money(-NUM.model.moveBetweenSeasons.v)}</dd></div>
+      <div class="res-spec"><dt>${T('A year, base case')}</dt><dd>${money(two.year)}</dd></div>
+      <div class="res-spec"><dt>${T('A year, the weak case')}</dt><dd>${money(low.year)}</dd></div>
+      <div class="res-spec"><dt>${T('Pays back a working build in')}</dt><dd>${two.seasons.toFixed(1)} ${T('years')}</dd></div>
+    </dl>`;
+
+  const flags = c.redFlags || [];
+  document.getElementById('country-flags').innerHTML = flags.length
+    ? '<ul class="bullets">' + flags.map(f => '<li>' + T(f) + '</li>').join('') + '</ul>'
+    : '<p>' + T('Nothing we have found so far that you would want to hear about late.') + '</p>';
+
+  setHead('/country/' + countryId + '/');
+  setPath('/country/' + countryId + '/');
+  showView('country');
+  return true;
+}
+
+function placeName(pl) {
+  return pl === 'city' ? 'City' : pl === 'water' ? 'By the water' : 'Mountains';
+}
+
+/* ==========================================================
+   THE CALCULATOR
+   ==========================================================
+   Шесть строк выбора сверху, под ними все цифры, которыми он считает, и
+   каждую можно переписать. Смена страны, места или спроса перезагружает
+   цифры: иначе правленая ставка налога уехала бы в другую страну и никто
+   бы не заметил.
+
+   Низкий сценарий считается всегда и стоит рядом с основным ответом. Это
+   требование к странице, а не украшение: разница между ними втрое, и
+   показывать только базовый случай значит продавать мечту. */
+
+const CALC_CHOICES = [
+  { key: 'country', label: 'Country' },
+  { key: 'place',   label: 'Kind of place' },
+  { key: 'mode',    label: 'How it works' },
+  { key: 'level',   label: 'How busy' },
+  { key: 'venue',   label: 'The pitch' },
+  { key: 'price',   label: 'What the unit costs you' }
+];
+const MODE_LABEL = { one: 'One season', two: 'Two seasons a year' };
+const LEVEL_LABEL = { low: 'Quiet', base: 'Base', high: 'Busy' };
+const VENUE_LABEL = { centre: 'Paid, in the centre', edge: 'Cheap, on the edge', own: "The venue's own ground" };
+
+let calc = null;
+
+function venueCost(kind) {
+  const v = NUM.venuePerDay[kind];
+  return kind === 'edge' ? NUM.model.defaultVenuePerDay.v : Math.round((v.low + v.high) / 2);
+}
+
+/* Цифры одного сезона: из data.json, затем поверх выбор площадки. */
+function calcSeed(place) {
+  const o = defaults(calc.country, place, calc.level);
+  o.venue = venueCost(calc.venue);
+  return o;
+}
+
+function calcReset() {
+  calc.vals = { water: calcSeed('water'), mountain: calcSeed('mountain'), city: calcSeed('city') };
+}
+
+function initCalculator() {
+  if (!calc) {
+    calc = { country: (NUM.countries[0] || {}).id, place: 'water', mode: 'one',
+             level: 'base', venue: 'edge', price: workingPrice(), vals: null };
+  }
+  calcReset();
+  drawChoices();
+  drawLines();
+  recalc();
+}
+
+function drawChoices() {
+  const opts = {
+    country: NUM.countries.map(c => [c.id, c.name]),
+    place: PLACES.map(pl => [pl, placeName(pl)]),
+    mode: ['one', 'two'].map(m => [m, MODE_LABEL[m]]),
+    level: LEVELS.map(l => [l, LEVEL_LABEL[l]]),
+    venue: ['centre', 'edge', 'own'].map(v => [v, VENUE_LABEL[v]]),
+    price: NUM.calculatorUnitPrices.map(v => [String(v), calcMoney(v)])
+  };
+  document.getElementById('calc-choices').innerHTML = CALC_CHOICES.map(row => {
+    /* В режиме двух сезонов место не выбирается: оно по определению вода
+       летом и горы зимой. */
+    if (row.key === 'place' && calc.mode === 'two') return '';
+    const cur = String(calc[row.key]);
+    return '<div class="calc-choice"><span class="calc-choice-label">' + T(row.label) + '</span>' +
+      '<div class="calc-tabs">' + opts[row.key].map(([v, label]) =>
+        '<button type="button" class="calc-tab' + (v === cur ? ' active' : '') +
+        '" data-choice="' + row.key + '" data-value="' + v + '">' + T(label) + '</button>').join('') +
+      '</div></div>';
+  }).join('');
+}
+
+function calcLineRows() {
+  const m = NUM.model;
+  return [
+    ['cocktail', 'Average cocktail price', 2, 'cocktail'],
+    ['drinks',   'Drinks sold a day',      0, 'demand'],
+    ['days',     'Days in the season',     0, 'season'],
+    ['taxPct',   'Tax, % of the check',    1, 'tax'],
+    ['labour',   'Labour a day',           0, 'labour'],
+    ['other',    'Running costs a day',    0, 'other'],
+    ['venue',    'The pitch a day',        0, 'venue']
+  ];
+}
+
+function calcColumns() {
+  return calc.mode === 'two' ? ['water', 'mountain'] : [calc.place];
+}
+
+function drawLines() {
+  const cols = calcColumns();
+  const head = cols.length > 1
+    ? '<tr><td class="lbl"></td>' + cols.map(c => '<td class="n">' + T(placeName(c)) + '</td>').join('') + '</tr>'
+    : '';
+  const body = calcLineRows().map(([key, label, dp]) =>
+    '<tr><td class="lbl">' + T(label) + '</td>' + cols.map(c => {
+      const v = key === 'taxPct' ? calc.vals[c].tax * 100 : calc.vals[c][key];
+      return '<td class="n"><input class="calc-in n" type="number" inputmode="decimal" step="' +
+        (dp ? '0.01' : '1') + '" data-line="' + key + '" data-col="' + c +
+        '" value="' + (dp ? v.toFixed(dp) : Math.round(v)) + '" aria-label="' + T(label) + '"></td>';
+    }).join('') + '</tr>').join('');
+  const extra = calc.mode === 'two'
+    ? '<tr><td class="lbl">' + T('Moving between the two seasons, once a year') + '</td><td class="n" colspan="' +
+      cols.length + '">' + calcMoney(NUM.model.moveBetweenSeasons.v) + '</td></tr>'
+    : '';
+  document.getElementById('calc-lines').innerHTML = head + body + extra;
+}
+
+/* Деньги в формате выбранного языка: разряды и дробная часть у каждого свои. */
+function money(v, dp) { return calcMoney(v, dp); }
+function calcMoney(v, dp) {
+  const d = dp === undefined ? 0 : dp;
+  const f = NUM_FMT();
+  const s = Math.abs(v).toFixed(d).split('.');
+  s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, f.group);
+  return (v < 0 ? '−' : '') + '€' + (s.length > 1 ? s[0] + f.dec + s[1] : s[0]);
+}
+function NUM_FMT() { return (typeof NUM_SEP !== 'undefined' && NUM_SEP[lang]) || { group: ',', dec: '.' }; }
+
+function calcCase(col) {
+  const v = calc.vals[col];
+  return { cocktail: v.cocktail, drinks: v.drinks, days: v.days, tax: v.tax,
+           labour: v.labour, other: v.other, venue: v.venue };
+}
+
+/* Тот же случай, но на низком спросе: он считается от данных, а не от
+   правленых полей, иначе «слабый сценарий» показывал бы чужие цифры. */
+function lowCase(col) {
+  const o = calcSeed(col);
+  o.drinks = NUM.demand[col].low;
+  const p = countryNum(calc.country).places[col];
+  o.tax = p.tax.low;
+  return o;
+}
+
+function recalc() {
+  const cols = calcColumns();
+  const money = v => calcMoney(v);
+  const per = cols.map(c => ({ col: c, o: calcCase(c) }));
+  const seasons = per.map(x => seasonProfit(x.o));
+  const move = calc.mode === 'two' ? NUM.model.moveBetweenSeasons.v : 0;
+  const total = seasons.reduce((a, b) => a + b, 0) - move;
+  const price = calc.price;
+  const unitWord = calc.mode === 'two' ? 'years' : 'seasons';
+
+  const rows = [];
+  per.forEach((x, i) => {
+    const name = cols.length > 1 ? T(placeName(x.col)) + ': ' : '';
+    rows.push([name + T('profit a day'), money(dayProfit(x.o))]);
+    rows.push([name + T('profit a season'), money(seasons[i])]);
+    rows.push([name + T('break-even, drinks a day'),
+               isFinite(breakEvenDrinks(x.o)) ? Math.ceil(breakEvenDrinks(x.o)) : T('never on these figures')]);
+  });
+  if (calc.mode === 'two') rows.push([T('less the move between seasons'), money(-move)]);
+  rows.push([calc.mode === 'two' ? T('a year, in all') : T('the season, in all'), money(total)]);
+
+  document.getElementById('calc-out').innerHTML = rows.map(([a, b]) =>
+    '<div class="calc-row"><span>' + a + '</span><span class="n">' + b + '</span></div>').join('');
+
+  const low = cols.map(c => seasonProfit(lowCase(c))).reduce((a, b) => a + b, 0) - move;
+  const payback = total > 0 ? price / total : Infinity;
+  const lowPayback = low > 0 ? price / low : Infinity;
+  const verdict = !isFinite(payback)
+    ? T('On these figures it does not pay for itself at all.')
+    : payback <= NUM.model.equipmentThresholdSeasons
+      ? T('At two and a half or under, this is a piece of equipment rather than a bet.')
+      : T('Above two and a half, this is a bet rather than a piece of equipment.');
+
+  document.getElementById('calc-answer').innerHTML =
+    '<span class="calc-answer-num">' + (isFinite(payback) ? payback.toFixed(1) + ' ' + T(unitWord) : T('never')) +
+    '</span><p>' + verdict + '</p>';
+
+  document.getElementById('calc-low').innerText =
+    T('The weak case, on quiet demand:') + ' ' + money(low) + ' ' +
+    (calc.mode === 'two' ? T('a year') : T('a season')) + ', ' +
+    (isFinite(lowPayback) ? lowPayback.toFixed(1) + ' ' + T(unitWord) : T('never')) + '.';
+
+  drawSources();
+}
+
+function drawSources() {
+  const c = countryNum(calc.country);
+  const cols = calcColumns();
+  const out = [];
+  const add = (label, node, value) =>
+    out.push('<div class="res-spec"><dt>' + label + ' ' + srcTag(node) + '</dt><dd>' + value + '</dd></div>');
+  cols.forEach(col => {
+    const p = c.places[col];
+    const pre = cols.length > 1 ? T(placeName(col)) + ': ' : '';
+    add(pre + T('Average cocktail price'), p.cocktail, calcMoney(p.cocktail.v, 2));
+    add(pre + T('Days in the season'), p.seasonDays, String(p.seasonDays.v));
+    add(pre + T('Tax'), p.tax, (p.tax[calc.level] * 100).toFixed(1) + '%');
+    add(pre + T('Fixed costs a day'), p.fixedPerDay, calcMoney(p.fixedPerDay.v));
+  });
+  add(T('Drinks sold a day'), { src: 'assumption' }, String(NUM.demand[cols[0]][calc.level]));
+  add(T('Cost of goods'), NUM.model.cogs, (NUM.model.cogs.v * 100) + '%');
+  add(T('Card acquiring'), NUM.model.acquiring, (NUM.model.acquiring.v * 100) + '%');
+  add(T('Consumables on a drink'), NUM.model.consumablesPerDrink, calcMoney(NUM.model.consumablesPerDrink.v, 2));
+  add(T('Average check as a share of the cocktail price'), NUM.model.checkShareOfCocktail,
+      (NUM.model.checkShareOfCocktail.v * 100) + '%');
+  add(T('The pitch'), NUM.venuePerDay[calc.venue], calcMoney(venueCost(calc.venue)));
+  document.getElementById('calc-sources-body').innerHTML =
+    '<dl class="res-specs" style="max-width:none;">' + out.join('') + '</dl>';
+}
+
+function initCalculatorEvents() {
+  const root = document.getElementById('view-calculator');
+  if (!root) return;
+  root.addEventListener('click', e => {
+    const tab = e.target.closest('.calc-tab');
+    if (!tab) return;
+    const key = tab.getAttribute('data-choice');
+    let v = tab.getAttribute('data-value');
+    if (key === 'price') v = Number(v);
+    if (String(calc[key]) === String(v)) return;
+    calc[key] = v;
+    /* Цена юнита не меняет ни одной строки расходов, поэтому поля не
+       сбрасываются: только пересчёт. */
+    if (key !== 'price') calcReset();
+    drawChoices(); drawLines(); recalc();
+  });
+  root.addEventListener('input', e => {
+    const f = e.target.closest('.calc-in');
+    if (!f) return;
+    const key = f.getAttribute('data-line'), col = f.getAttribute('data-col');
+    const n = parseFloat(String(f.value).replace(',', '.'));
+    if (!isFinite(n) || n < 0) return;
+    if (key === 'taxPct') calc.vals[col].tax = n / 100;
+    else calc.vals[col][key] = n;
+    recalc();
+  });
+}
+
+/* ==========================================================
+   METHOD
+   ========================================================== */
+function renderMethod() {
+  const m = NUM.meta;
+  document.getElementById('method-rates').innerHTML =
+    '<dl class="res-specs" style="max-width:none;">' +
+    Object.keys(m.rates).map(k => '<div class="res-spec"><dt>' + k +
+      '</dt><dd>' + m.rates[k] + ' ' + T('to one euro') + '</dd></div>').join('') +
+    '</dl><p class="calc-note">' + T('Central bank rates, late November 2026.') + '</p>';
+
+  const mo = NUM.model;
+  document.getElementById('method-assumptions').innerHTML =
+    '<dl class="res-specs" style="max-width:none;">' +
+    [[T('Cost of goods'), (mo.cogs.v * 100) + '%', mo.cogs],
+     [T('Card acquiring'), (mo.acquiring.v * 100) + '%', mo.acquiring],
+     [T('Consumables on a drink'), calcMoney(mo.consumablesPerDrink.v, 2), mo.consumablesPerDrink],
+     [T('Average check as a share of the cocktail price'), (mo.checkShareOfCocktail.v * 100) + '%', mo.checkShareOfCocktail],
+     [T('Moving between the two seasons'), calcMoney(mo.moveBetweenSeasons.v), mo.moveBetweenSeasons],
+     [T('Labour a day, two people, ten hours'),
+      Object.keys(NUM.labourPerDay).filter(k => k.length === 2)
+        .map(k => calcMoney(NUM.labourPerDay[k])).join(' / '), { src: 'assumption' }]
+    ].map(([a, b, node]) => '<div class="res-spec"><dt>' + a + ' ' + srcTag(node) +
+      '</dt><dd>' + b + '</dd></div>').join('') + '</dl>';
+
+  document.getElementById('method-formula').innerHTML =
+    '<p class="calc-note">' + T('profit a day = drinks × (average check × (1 − cost of goods − acquiring − tax) − consumables) − labour − running costs − pitch') + '</p>';
 }
 
 /* On the home page these rows sit under a section head, so they are h3.
@@ -3925,122 +3864,6 @@ function renderResidenceRows(targetId) {
       </div>
     </div>`).join('');
   refreshReveal();
-}
-
-/* ==========================================================
-   COUNTRY
-   ========================================================== */
-function openCountry(countryId) {
-  const c = countryOf(countryId);
-  if (!c) return false;
-  currentCountry = c;
-
-  document.getElementById('country-breadcrumb-name').innerText = c.name;
-  document.getElementById('country-title').innerText = c.name;
-  document.getElementById('country-desc').innerText = c.desc;
-  document.getElementById('country-status').innerText = c.status;
-  document.getElementById('country-cta-name').innerText = c.name;
-  document.getElementById('country-hero-media').innerHTML =
-    media(c.heroPhoto || c.photo, c.color, c.heroAlt || c.alt || c.name, true, 'hero');
-
-  const tabsRow = document.getElementById('country-tabs-row');
-  const opening = document.getElementById('country-opening-content');
-  const tabs = ['tab-residences','tab-farms','tab-experiences'].map(id => document.getElementById(id));
-  const tags = document.getElementById('country-region-tags');
-
-  if (c.isOpeningSoon) {
-    tabsRow.style.display = 'none';
-    tags.style.display = 'none';
-    tabs.forEach(el => el.style.display = 'none');
-    opening.style.display = 'block';
-    document.getElementById('country-opening-title').innerText = c.openingTitle || 'Not open yet';
-    document.getElementById('country-opening-desc').innerText = c.openingDesc || '';
-  } else {
-    tabsRow.style.display = 'flex';
-    tags.style.display = 'flex';
-    tabs.forEach(el => el.style.display = '');
-    opening.style.display = 'none';
-
-    /* Only the regions that actually hold a farm, so no pill leads to an
-       empty list. 'All regions' stays first. */
-    const present = (c.regions || []).filter((r, idx) =>
-      idx === 0 || (c.farms || []).some(f => f.region === r));
-
-    tags.innerHTML = '';
-    tags.style.display = present.length > 1 ? 'flex' : 'none';
-    present.forEach((r, idx) => {
-      const pill = document.createElement('span');
-      pill.className = 'tag-pill' + (idx === 0 ? ' active' : '');
-      pill.innerText = r;
-      pill.onclick = () => {
-        tags.querySelectorAll('.tag-pill').forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        renderCountryFarms(r);
-      };
-      tags.appendChild(pill);
-    });
-
-    renderCountryResidences();
-    renderCountryFarms();
-    renderCountryExperiences();
-    switchTab('residences');
-  }
-
-  setPath('/country/' + countryId + '/');
-  showView('country');
-  return true;
-}
-
-function switchTab(tabId) {
-  document.querySelectorAll('#country-tabs-row .tab-btn').forEach(btn => {
-    const on = btn.getAttribute('onclick').indexOf("'" + tabId + "'") !== -1;
-    btn.classList.toggle('active', on);
-    btn.setAttribute('aria-selected', on ? 'true' : 'false');
-  });
-  document.querySelectorAll('#view-country .tab-content').forEach(el => {
-    el.classList.toggle('active', el.id === 'tab-' + tabId);
-  });
-}
-
-function renderCountryResidences() {
-  document.getElementById('country-residences-grid').innerHTML = RESIDENCES.map(r => `
-    <div class="res-card" role="button" tabindex="0" onclick="openResidence('${r.id}')">
-      <div class="res-card-media">${media(r.photo, r.color, r.name, false, 'card')}</div>
-      <div class="res-card-body">
-        <h2 class="serif">${r.name}</h2>
-        <div class="res-card-meta">${r.specs[2][1]} guests \u00B7 ${r.specs[3][1]}</div>
-        <div class="res-card-rate">from \u20AC${r.rate} / night</div>
-      </div>
-    </div>`).join('');
-}
-
-function renderCountryFarms(region) {
-  const grid = document.getElementById('country-farms-grid');
-  let list = currentCountry.farms || [];
-  if (region && region.indexOf('All') !== 0) list = list.filter(f => f.region === region);
-
-  grid.innerHTML = !list.length
-    ? '<div class="empty-msg">No farms listed in this region yet</div>'
-    : list.map(f => `
-    <div class="farm-card" role="button" tabindex="0" onclick="openFarm('${f.id}')">
-      <div class="farm-card-media">${media(f.photo, f.color, f.name + ', ' + f.city, false, 'card')}</div>
-      <div class="farm-card-scrim"></div>
-      <div class="farm-card-body">
-        <span class="farm-card-type">${f.type}</span>
-        <h2 class="serif">${f.name}</h2>
-        <div class="farm-card-meta">${f.city} \u00B7 ${f.season}</div>
-      </div>
-    </div>`).join('');
-  applyLang();
-}
-
-function renderCountryExperiences() {
-  document.getElementById('country-experiences-grid').innerHTML = EXPERIENCES.map(e => `
-    <div class="exp-card">
-      <h2 class="serif">${e.name}</h2>
-      <p>${e.desc}</p>
-      <div class="exp-meta">${e.meta}</div>
-    </div>`).join('');
 }
 
 /* ==========================================================
@@ -4153,25 +3976,13 @@ function renderUnitRows() {
     </div>`).join('');
 }
 
-/* Composed in script, so the language walk cannot reach it: redraw instead. */
-function writeUnitMoney(u) {
-  const el = document.getElementById('unit-money');
-  if (!el || !u || !u.money) return;
-  /* Значения приходят сгруппированными по-английски, запятой: здесь она
-     меняется на тот разделитель, который принят в выбранном языке. */
-  const n = v => '\u20AC' + v.replace(',', (NUM[lang] || NUM.en).group);
-  el.innerText = T('At €1,450 an outing, our middle estimate for a European diary, this unit leaves about {n} once staff, stock, fuel and its own running are paid. A season of twenty-four outings is roughly {s24}; thirty is roughly {s30}.')
-    .replace('{n}', n(u.money.outing))
-    .replace('{s24}', n(u.money.s24))
-    .replace('{s30}', n(u.money.s30));
-}
 
 function writeUnitLengths(u) {
   const el = document.getElementById('unit-lengths');
   if (!el || !u) return;
   /* Numbers and a unit name, so it is composed here rather than looked up
      as a finished sentence. */
-  const f = NUM[lang] || NUM.en, w = UNIT_WORDS[lang] || UNIT_WORDS.en;
+  const f = NUM_SEP[lang] || NUM_SEP.en, w = UNIT_WORDS[lang] || UNIT_WORDS.en;
   el.innerText = PLATFORM.m.replace('.', f.dec) + ' ' + w.m +
                  ' · ' + PLATFORM.ft + ' ' + w.ft +
                  ' · ' + T('price on application');
@@ -4186,7 +3997,6 @@ function openUnit(unitId) {
   document.getElementById('unit-eyebrow').innerText = 'Unit ' + u.index;
   document.getElementById('unit-title').innerText = u.name;
   writeUnitLengths(u);
-  writeUnitMoney(u);
   document.getElementById('unit-media').innerHTML =
     media(u.photo, u.color, (u.photos && u.photos[0] && u.photos[0].alt) || u.name, true, 'hero');
   /* Same strip as a residence, same aria label composed in applyLang(). */
@@ -4214,281 +4024,6 @@ function openUnit(unitId) {
 function insideAltOf(u) {
   const p = (u.photos || []).find(x => x.src === u.insidePhoto);
   return p ? p.alt : u.name;
-}
-
-/* ==========================================================
-   THE OPERATOR'S OWN ARITHMETIC
-   ==========================================================
-   /bars/calculator/ runs the same sum as /bars/economics/: revenue less
-   what is served, less staff, fuel and running, except that the first two lines
-   come from the visitor's own menu instead of our estimate of a European
-   diary. The cost lines start where bars.py leaves them and are editable.
-
-   Everything here is composed in script, so the language walk cannot reach
-   it: drawCalc() runs again on a language switch, and the seeded menu is
-   re-seeded in the new language only while the visitor has not edited it. */
-
-const CALC_KEY = 'tm-calc';
-
-/* Staff, fuel and running as bars.py has them at €18 an hour: a bar is two
-   people for four hours and costs more to set up; a coffee unit is one for
-   six. Stock is not here: it comes off the menu below. */
-const CALC_SEED = {
-  bar: {
-    staff: 144, fuel: 60, run: 100, outings: 30, price: 66000,
-    rows: [
-      ['Pint of lager',        6.5,  1.6, 120],
-      ['Craft beer, 0.4',      7.5,  2.3,  70],
-      ['Glass of wine',        6.0,  1.7,  45],
-      ['Cider',                6.5,  1.9,  30],
-      ['Soft drink',           3.0,  0.5,  35]
-    ]
-  },
-  coffee: {
-    staff: 108, fuel: 60, run: 40, outings: 30, price: 66000,
-    rows: [
-      ['Cappuccino',           3.5,  0.55, 160],
-      ['Espresso',             2.5,  0.35,  60],
-      ['Filter coffee',        3.0,  0.40,  50],
-      ['Pastry',               3.5,  1.20,  70],
-      ['Cold drink',           3.5,  0.90,  40]
-    ]
-  }
-};
-
-let calc = null;
-
-function calcNum(v, fallback) {
-  const n = parseFloat(String(v).replace(',', '.'));
-  return isFinite(n) && n >= 0 ? n : fallback;
-}
-
-/* €1,146 in English, €1 146 in Russian, and a decimal comma where there is
-   a decimal at all. The site formats money this way everywhere else. */
-function calcMoney(v, dp) {
-  const d = dp === undefined ? 0 : dp;
-  const s = Math.abs(v).toFixed(d);
-  const parts = s.split('.');
-  const f = NUM[lang] || NUM.en;
-  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, f.group);
-  const joined = parts.length > 1 ? parts[0] + f.dec + parts[1] : parts[0];
-  return (v < 0 ? '−' : '') + '€' + joined;
-}
-
-function calcSave() {
-  try { localStorage.setItem(CALC_KEY, JSON.stringify(calc)); } catch (e) { /* private mode */ }
-  const el = document.getElementById('calc-saved');
-  if (el) el.innerText = T('Kept in this browser, not sent anywhere.');
-}
-
-function calcSeed(kind) {
-  const seed = CALC_SEED[kind];
-  return {
-    kind: kind, dirty: false,
-    staff: seed.staff, fuel: seed.fuel, run: seed.run,
-    outings: seed.outings, price: seed.price,
-    rows: seed.rows.map(r => ({ name: T(r[0]), price: r[1], cost: r[2], qty: r[3] }))
-  };
-}
-
-function initCalc() {
-  if (!calc) {
-    try {
-      const saved = JSON.parse(localStorage.getItem(CALC_KEY) || 'null');
-      if (saved && saved.rows && saved.rows.length) calc = saved;
-    } catch (e) { /* private mode, or something we did not write */ }
-  }
-  if (!calc) calc = calcSeed('bar');
-  drawCalc();
-}
-
-function drawCalc() {
-  const body = document.getElementById('calc-rows');
-  if (!body) return;
-
-  /* An untouched menu follows the language; an edited one is the visitor's
-     own words and is never overwritten. */
-  if (!calc.dirty) {
-    const seed = CALC_SEED[calc.kind].rows;
-    calc.rows.forEach((r, i) => { if (seed[i]) r.name = T(seed[i][0]); });
-  }
-
-  document.querySelectorAll('.calc-tab').forEach(b =>
-    b.classList.toggle('active', b.getAttribute('data-kind') === calc.kind));
-
-  /* data-label carries the column heading down to the phone layout, where
-     the header row is hidden, and it is one of the attributes applyLang
-     translates, so it follows the language like everything else. */
-  body.innerHTML = calc.rows.map((r, i) => `
-    <tr>
-      <td><input class="calc-in calc-name" data-f="name" data-i="${i}" value="${esc(r.name)}"
-                 aria-label="${esc(T('Item'))}" placeholder="${esc(T('Item'))}"></td>
-      <td class="n" data-label="${esc(T('Price, €'))}"><input class="calc-in n" data-f="price" data-i="${i}"
-                 type="number" min="0" step="0.1" inputmode="decimal" value="${r.price}"
-                 aria-label="${esc(T('Price, €'))}"></td>
-      <td class="n" data-label="${esc(T('Cost, €'))}"><input class="calc-in n" data-f="cost" data-i="${i}"
-                 type="number" min="0" step="0.1" inputmode="decimal" value="${r.cost}"
-                 aria-label="${esc(T('Cost, €'))}"></td>
-      <td class="n" data-label="${esc(T('Per outing'))}"><input class="calc-in n" data-f="qty" data-i="${i}"
-                 type="number" min="0" step="1" inputmode="numeric" value="${r.qty}"
-                 aria-label="${esc(T('Per outing'))}"></td>
-      <td class="n calc-foot" data-label="${esc(T('Leaves'))}"><span class="calc-line">${calcMoney((r.price - r.cost) * r.qty)}</span>
-        <button type="button" class="calc-del" data-del="${i}"
-                aria-label="${esc(T('Remove this line'))}">&times;</button></td>
-    </tr>`).join('');
-
-  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-  set('calc-staff', calc.staff); set('calc-fuel', calc.fuel); set('calc-run', calc.run);
-  set('calc-outings', calc.outings); set('calc-price', calc.price);
-
-  recalcCalc();
-}
-
-function recalcCalc() {
-  const out = document.getElementById('calc-out');
-  if (!out || !calc) return;
-
-  const gross = calc.rows.reduce((a, r) => a + r.price * r.qty, 0);
-  const goods = calc.rows.reduce((a, r) => a + r.cost * r.qty, 0);
-  const running = calc.staff + calc.fuel + calc.run;
-  const left = gross - goods - running;
-  const season = left * calc.outings;
-
-  const rows = [
-    [T('What the menu takes'), calcMoney(gross)],
-    [T('Cost of what is served'), '−' + calcMoney(goods)],
-    [T('Staff, fuel, running'), '−' + calcMoney(running)]
-  ];
-  out.innerHTML = rows.map(r =>
-    `<div class="calc-row"><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('') +
-    `<div class="calc-row sum"><dt>${esc(T('One outing leaves'))}</dt>` +
-    `<dd>${esc(calcMoney(left))}</dd></div>` +
-    `<div class="calc-row"><dt>${esc(T('A season of {n} outings').replace('{n}', calc.outings))}</dt>` +
-    `<dd>${esc(calcMoney(season))}</dd></div>`;
-
-  const pay = document.getElementById('calc-payback');
-  const verdict = document.getElementById('calc-verdict');
-  if (!pay || !verdict) return;
-
-  if (left <= 0) {
-    pay.innerText = T('Never, on these numbers');
-    verdict.innerText = T('An outing costs more than it takes. Raise a price, cut a cost line, or serve more of something: the sum above shows which line is doing it.');
-    return;
-  }
-  const seasons = calc.price / season;
-  const n = seasons.toFixed(1).replace('.', (NUM[lang] || NUM.en).dec);
-  pay.innerText = T('{n} seasons').replace('{n}', n);
-  verdict.innerText = seasons <= 2.5
-    ? T('At two and a half seasons or under, the unit is a piece of equipment rather than a bet. That is the line we hold ourselves to.')
-    : T('Above two and a half seasons we would rather talk before you order. Either the diary needs more outings in it, or the unit needs less equipment in it. Both are things we can change.');
-}
-
-function calcBind() {
-  const wrap = document.getElementById('view-unit-calculator');
-  if (!wrap || wrap.__bound) return;
-  wrap.__bound = true;
-
-  wrap.addEventListener('input', e => {
-    const t = e.target;
-    if (!calc) return;
-    if (t.dataset && t.dataset.f !== undefined) {
-      const r = calc.rows[+t.dataset.i];
-      if (!r) return;
-      if (t.dataset.f === 'name') { r.name = t.value; calc.dirty = true; }
-      else r[t.dataset.f] = calcNum(t.value, 0);
-      /* Redrawing here would move the caret, so only the line total changes. */
-      const cell = t.closest('tr').querySelector('.calc-line');
-      if (cell) cell.textContent = calcMoney((r.price - r.cost) * r.qty);
-      recalcCalc(); calcSave(); return;
-    }
-    const map = { 'calc-staff': 'staff', 'calc-fuel': 'fuel', 'calc-run': 'run',
-                  'calc-outings': 'outings', 'calc-price': 'price' };
-    if (map[t.id]) {
-      calc[map[t.id]] = calcNum(t.value, t.id === 'calc-outings' ? 1 : 0);
-      if (t.id === 'calc-outings' && calc.outings < 1) calc.outings = 1;
-      recalcCalc(); calcSave();
-    }
-  });
-
-  wrap.addEventListener('click', e => {
-    const tab = e.target.closest('.calc-tab');
-    if (tab) {
-      const kind = tab.getAttribute('data-kind');
-      if (kind === calc.kind) return;
-      /* Switching the unit replaces an untouched menu and keeps an edited
-         one: losing someone's typing to a mis-click would be rude. */
-      if (calc.dirty) { calc.kind = kind; Object.assign(calc, {
-          staff: CALC_SEED[kind].staff, fuel: CALC_SEED[kind].fuel, run: CALC_SEED[kind].run }); }
-      else calc = calcSeed(kind);
-      drawCalc(); calcSave(); return;
-    }
-    const del = e.target.closest('[data-del]');
-    if (del) {
-      if (calc.rows.length > 1) calc.rows.splice(+del.getAttribute('data-del'), 1);
-      calc.dirty = true; drawCalc(); calcSave(); return;
-    }
-    if (e.target.closest('#calc-add')) {
-      calc.rows.push({ name: '', price: 0, cost: 0, qty: 0 });
-      calc.dirty = true; drawCalc(); calcSave();
-      const last = document.querySelectorAll('#calc-rows input[data-f="name"]');
-      if (last.length) last[last.length - 1].focus();
-      return;
-    }
-    if (e.target.closest('#calc-reset')) {
-      calc = calcSeed(calc.kind);
-      try { localStorage.removeItem(CALC_KEY); } catch (err) { /* private mode */ }
-      drawCalc();
-      const el = document.getElementById('calc-saved');
-      if (el) el.innerText = '';
-    }
-  });
-}
-
-function swapUnitPhoto(el, index) {
-  const ph = currentUnit && currentUnit.photos && currentUnit.photos[index];
-  if (!ph) return;
-  document.getElementById('unit-media').innerHTML =
-    media(ph.src, currentUnit.color, ph.alt, true, 'hero');
-  document.querySelectorAll('#unit-thumbnails .res-thumb').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  applyLang();
-}
-
-/* ==========================================================
-   ALL FARMS
-   ========================================================== */
-function renderAllFarms() {
-  const pills = document.getElementById('farms-filter-pills');
-  /* A country with no farms yet would only ever produce an empty list. */
-  const names = ['ALL'].concat(
-    Object.values(DATA.countries).filter(c => (c.farms || []).length).map(c => c.name));
-  if (names.indexOf(activeFarmsFilter) === -1) activeFarmsFilter = 'ALL';
-  pills.innerHTML = '';
-  names.forEach(n => {
-    const pill = document.createElement('span');
-    pill.className = 'tag-pill' + (activeFarmsFilter === n ? ' active' : '');
-    pill.innerText = n;
-    pill.onclick = () => { activeFarmsFilter = n; renderAllFarms(); };
-    pills.appendChild(pill);
-  });
-
-  let list = allFarms();
-  if (activeFarmsFilter !== 'ALL') list = list.filter(f => f.countryName === activeFarmsFilter);
-
-  const grid = document.getElementById('all-farms-grid');
-  grid.innerHTML = !list.length
-    ? '<div class="empty-msg">No farms listed here yet</div>'
-    : list.map(f => `
-    <div class="farm-card" role="button" tabindex="0" onclick="openFarm('${f.id}')">
-      <div class="farm-card-media">${media(f.photo, f.color, f.name + ', ' + f.city, false, 'card')}</div>
-      <div class="farm-card-scrim"></div>
-      <div class="farm-card-body">
-        <span class="farm-card-type">${f.type}</span>
-        <h2 class="serif">${f.name}</h2>
-        <div class="farm-card-meta">${f.city}, ${f.countryName} \u00B7 ${f.season}</div>
-      </div>
-    </div>`).join('');
-  applyLang();
 }
 
 /* ==========================================================
@@ -4521,8 +4056,9 @@ const LANGS = ['en', 'ru', 'sr', 'tr'];
 const DICT = window.DICT || (window.DICT = {});
 
 /* Thousands and decimals are not the same mark everywhere: English groups
-   with a comma, Russian with a space, Serbian and Turkish with a dot. */
-const NUM = {
+   with a comma, Russian with a space, Serbian and Turkish with a dot.
+   Имя NUM занято объектом данных из data.json, отсюда NUM_SEP. */
+const NUM_SEP = {
   en: { group: ',', dec: '.' },
   ru: { group: '\u00A0', dec: ',' },
   sr: { group: '.', dec: ',' },
@@ -4536,10 +4072,10 @@ const UNIT_WORDS = {
   sr: { m: 'm', ft: 'ft' },
   tr: { m: 'm', ft: 'ft' }
 };
-/* The investor pages are separate files per language, not one page that
-   translates itself. /invest/ is Russian for historical reasons: the address
-   is already in circulation, so it stays where it is. */
-const INVEST = { en: '/invest/en/', ru: '/invest/', sr: '/invest/sr/', tr: '/invest/tr/' };
+/* Страницы инвесторам сняты с сайта 2026-11-29: они описывают модель
+   резиденций, а сайт теперь продаёт бары. Генератор gen_invest.py и
+   модель club.py на месте, страницы собираются одной командой, когда
+   будет чем их наполнить. */
 
 /* Одно правило на загрузчик в <head> и на initLang: совпадение по первым
    двум буквам, потому что браузер присылает ru-RU, sr-Latn-ME, tr-TR. */
@@ -4602,9 +4138,6 @@ function applyLang() {
 
   setHead(location.pathname);
 
-  document.querySelectorAll('[data-invest]').forEach(a =>
-    a.setAttribute('href', INVEST[lang] || INVEST.en));
-
   document.querySelectorAll('.lang-btn').forEach(b =>
     b.classList.toggle('active', b.getAttribute('data-lang') === lang));
 
@@ -4634,8 +4167,13 @@ function setLang(next) {
     applyLang();
     /* Composed in script, so the walk above cannot reach it. */
     writeUnitLengths(currentUnit);
-    writeUnitMoney(currentUnit);
-    if (calc) drawCalc();
+    /* Всё, что собрано скриптом, язык не переводит: эти перерисовываются.
+       Калькулятор помнит правленые поля, поэтому перерисовка идёт по
+       сохранённому состоянию, а не с нуля. */
+    if (calc && currentView === 'calculator') { drawChoices(); drawLines(); recalc(); }
+    if (currentView === 'countries') renderCountries();
+    if (currentView === 'country' && currentCountry) openCountry(currentCountry.id);
+    if (currentView === 'method') renderMethod();
   };
   withDict(next, go);
 }
@@ -4724,13 +4262,11 @@ function initForms() {
    ========================================================== */
 window.addEventListener('DOMContentLoaded', () => {
   renderTicker();
-  renderCountryPanels();
-  renderResidenceRows('residence-rows');
+  initCalculatorEvents();
   initReveal();
   initHeaderState();
   initHeaderHeight();
   initForms();
-  calcBind();
   initLang();
 
   const q = new URLSearchParams(location.search);

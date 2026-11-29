@@ -43,8 +43,7 @@ await new Promise(r=>srv.listen(8335,r));
    попадают, а на них стоят и юрлицо, и квартал, и почта. */
 const sm=fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8');
 const pages=[...sm.matchAll(/<loc>https:\/\/tinymansion\.co([^<]*)<\/loc>/g)].map(m=>m[1])
-  .concat(['/404.html','/deck/deck.html','/drafts/invest-en.html',
-           '/invest/','/invest/en/','/invest/sr/','/invest/tr/']);
+  .concat(['/404.html','/deck/deck.html','/drafts/invest-en.html']);
 
 const b=await pw.chromium.launch({args:['--no-proxy-server']});
 let problems=0;
