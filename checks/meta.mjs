@@ -25,7 +25,7 @@ for (const u of pages) {
   await page.waitForTimeout(200);
   EN[u]=await desc(u);
 }
-for (const lang of ['ru']) {
+for (const lang of ['ru','sr','tr']) {
   await page.goto('http://127.0.0.1:8320/',{waitUntil:'networkidle'});
   await page.click('.lang-btn[data-lang="'+lang+'"]'); await page.waitForTimeout(300);
   console.log('=== '+lang);

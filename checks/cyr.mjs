@@ -12,9 +12,9 @@ const sm=fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8');
 const pages=[...sm.matchAll(/<loc>https:\/\/tinymansion\.co([^<]*)<\/loc>/g)].map(m=>m[1]);
 /* Кириллица неуместна в трёх версиях из четырёх: английской, сербской
    латиницей и турецкой. Утёкшая русская строка видна сразу по письму. */
-const NAMES={en:'английской'};
+const NAMES={en:'английской',sr:'сербской',tr:'турецкой'};
 let total=0;
-for (const lang of ['en']) {
+for (const lang of ['en','sr','tr']) {
   const page=await b.newPage({viewport:{width:1280,height:900}});
   await page.route('**://fonts.g*.com/**',r=>r.abort());
   await page.addInitScript(l=>{try{localStorage.setItem('tm-lang',l);}catch(e){}}, lang);
@@ -30,6 +30,19 @@ for (const lang of ['en']) {
     if(hits.length){ total+=hits.length;
       console.log('\n'+u+'  кириллица в '+NAMES[lang]+' версии: '+hits.length);
       hits.slice(0,60).forEach(h=>console.log('   '+h));}
+
+    /* Турецкая i. При lang="tr" браузер поднимает i до İ, как и положено
+       по-турецки, и английское имя собственное под text-transform
+       превращается в «RESİDENCE 21FT» и «TİNY MANSİON». Лечится атрибутом
+       lang="en" на самом имени, а ловится здесь. */
+    if (lang === 'tr') {
+      const dotted = await page.evaluate(() => {
+        const rx = /RESİDENCE|MANSİON|VİCTRON|İNSTAGRAM|RADİSSON|LİNEA|NUKİ|ORBİTAL|BEST WESTERN İ/g;
+        return [...new Set((document.body.innerText.match(rx) || []))];
+      });
+      if (dotted.length) { total += dotted.length;
+        console.log('\n'+u+'  турецкая İ в английском имени: '+dotted.join(', ')); }
+    }
 
   }
   await page.close();

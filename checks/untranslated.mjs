@@ -72,7 +72,7 @@ async function snapshots(lang) {
 
 const en = await snapshots('en');
 let total = 0;
-for (const lang of ['ru']) {
+for (const lang of ['ru','sr','tr']) {
   const got = await snapshots(lang);
   let n = 0;
   for (const u of pages) {

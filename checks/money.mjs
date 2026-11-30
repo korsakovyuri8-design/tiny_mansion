@@ -14,7 +14,9 @@ const b=await pw.chromium.launch({args:['--no-proxy-server']});
 const sm=fs.readFileSync(path.join(ROOT,'sitemap.xml'),'utf8');
 const pages=[...sm.matchAll(/<loc>https:\/\/tinymansion\.co([^<]*)<\/loc>/g)].map(m=>m[1]);
 for (const [lang, bad, want] of [['ru', /€\s?\d{1,3},\d{3}/, 'запятая в русском'],
-                                 ['en', /€\s?\d{1,3} \d{3}/, 'пробел в английском']]) {
+                                 ['en', /€\s?\d{1,3} \d{3}/, 'пробел в английском'],
+                                 ['sr', /€\s?\d{1,3}[, ]\d{3}/, 'запятая или пробел в сербском'],
+                                 ['tr', /€\s?\d{1,3}[, ]\d{3}/, 'запятая или пробел в турецком']]) {
   const page=await b.newPage({viewport:{width:1280,height:2000}});
   await page.route('**://fonts.g*.com/**',r=>r.abort());
   await page.addInitScript(l=>{try{localStorage.setItem('tm-lang',l);}catch(e){}}, lang);

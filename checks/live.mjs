@@ -109,7 +109,7 @@ for (const [w, h, dev] of [[390, 844, 'телефон'], [1280, 900, 'компь
     await page.goto('http://127.0.0.1:8410' + u, { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
     const en = await page.locator('main').innerText();
-    for (const l of ['ru']) {
+    for (const l of ['ru', 'sr', 'tr']) {
       await page.locator('.lang-btn[data-lang="' + l + '"]').click(); await page.waitForTimeout(400);
       const other = await page.locator('main').innerText();
       await page.locator('.lang-btn[data-lang="en"]').click(); await page.waitForTimeout(400);

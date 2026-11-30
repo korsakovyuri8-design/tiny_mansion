@@ -107,7 +107,7 @@ console.log('\n--- language switch still round-trips on a built page ---');
 await page.goto(B + '/', { waitUntil: 'networkidle' });
 const view = () => page.evaluate(() => document.querySelector('.view-section.active').innerText);
 const en = await view();
-for (const l of ['ru']) {
+for (const l of ['ru', 'sr', 'tr']) {
   await page.click('.lang-btn[data-lang="' + l + '"]'); await page.waitForTimeout(350);
   const other = await view();
   await page.click('.lang-btn[data-lang="en"]'); await page.waitForTimeout(350);

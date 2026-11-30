@@ -35,7 +35,7 @@ Also hand-written:
 
 | File | What it is |
 | --- | --- |
-| `lang/ru.js` | The Russian dictionary, keyed by the English source string. The only one: Serbian and Turkish came off the site on 30 November 2026 and are in `archive/montenegro-2026-11/`. |
+| `lang/ru.js` `lang/sr.js` `lang/tr.js` | The dictionaries: Russian, Serbian and Turkish. One file per language, keyed by the English source string. |
 | `invest/invest.css` | Styles shared by all four investor pages. The pages themselves are generated, see below. |
 | `404.html` | What GitHub Pages serves for an address that does not exist. |
 | `analytics.js` | Inert until `SRC` and `ID` are filled in. See the comment at the top of it. |
@@ -264,7 +264,6 @@ to the same plan as the bars page:
 | --- | --- |
 | `/residence/residence-21/`, `/residence/residence-24/` | The rates, the spec tables and the galleries went with them. Both homes are two lines and a photograph on `/residences/` now. |
 | `/thanks/` | It existed for the form to land on. There is no form. |
-| The Serbian and Turkish switcher | Two languages, not four. Both dictionaries are intact in `archive/montenegro-2026-11/`. |
 | `€280` and `€320` a night | Nothing on the site is bookable, so a nightly rate was a number nobody could act on. |
 
 **No translation was deleted, in either cut.** `lang/ru.js` still carries
@@ -295,20 +294,21 @@ keep in step.
 
 ## Translation
 
-The site is in two languages: English and Russian. English is the source.
-`applyLang()` walks the document and swaps text against the Russian
-dictionary, keyed by the English source string. So **changing an English
+The site is in four languages: English, Russian, Serbian (Latin) and
+Turkish. English is the source. `applyLang()` walks the document and swaps
+text against the dictionary of the chosen language, keyed by the English
+source string. So **changing an English
 string means changing its dictionary key too**, or that string stops being
 translated. Page titles and descriptions live in `HEAD_META` and go through
 the same dictionary.
 
-### Where the dictionary lives
+### Where the dictionaries live
 
 One file per language in `lang/`, each declaring its own branch of one global:
 
 ```
 window.DICT = window.DICT || {};
-window.DICT.ru = { text: { … }, html: { … } };
+window.DICT.sr = { text: { … }, html: { … } };
 ```
 
 `text` holds the text nodes and the translated attributes (`placeholder`,
@@ -323,41 +323,58 @@ duplicate-key guard runs over it. Adding it to the switcher is two lines in
 
 A bootstrap in `<head>` decides the language before anything paints: a
 remembered choice, else the browser's, and for anything but English it pulls
-`/{lang}.js` in synchronously, so a Russian reader never sees a flash of
-English. An English reader never downloads a byte of it. When a reader
-clicks the other language, `withDict` fetches the file then; if the fetch
-fails the page simply stays in English.
+`/{lang}.js` in synchronously, so a Russian, Serbian or Turkish
+reader never sees a flash of English. An English reader never downloads a
+byte of any of them. When a reader clicks another language, `withDict`
+fetches that file then; if the fetch fails the page simply stays in English.
 
-The language is not in the address: one URL serves both and the switch
+The language is not in the address: one URL serves all four and the switch
 changes the text, not the path. So the `hreflang` block in `<head>` points
 every language at the same address, which is a self-reference rather than a
 set of alternatives, and `setHead()` keeps it pointing at whichever view is
 open. A crawler is always served the English build. Separate addresses per
-language would be the thing to build if the Russian ever needs to rank on
-its own.
+language would be the thing to build if the translations ever need to rank
+on their own.
 
 `node.__en` keeps the original English on the node, so switching back is
 byte-identical rather than a translation of a translation. `routes`, `live`
 and `resilient` all assert that round trip.
 
-### Serbian and Turkish, and what is left of them
+### The Turkish i
 
-The site carried four languages until 30 November 2026. The switcher offers
-two now, and `lang/sr.js` and `lang/tr.js` moved to
-`archive/montenegro-2026-11/`. Nothing was translated away: both files are
-complete, 1,023 keys each against the English of the day, and bringing a
-language back is the file, a line in `LANGS` and a button.
+`text-transform: uppercase` is not the same operation in every language.
+Under `lang="tr"` the browser applies Turkish casing, where `i` becomes `İ`,
+which is right for Turkish words and wrong for English names: the wordmark
+came out `TİNY MANSİON` and the model name `RESİDENCE 21FT`. The fix is
+`lang="en"` on the name itself, so the browser knows which language's rules
+to cap it by. `checks/cyr.mjs` looks for the dotted capital inside the
+English names it knows, so a new one is caught rather than shipped.
 
-Two things went with them. `checks/cyr.mjs` no longer looks for the Turkish
-dotted capital, where `text-transform: uppercase` under `lang="tr"` turns
-`i` into `İ` and an English name into `TİNY MANSİON`; the `lang="en"` on the
-brand names that fixed it is still in the markup, and the check comes back
-with the language. `checks/money.mjs` no longer tests the dot that Serbian
-and Turkish group thousands with.
+### Taking a language off, and putting it back
 
-A translation is not review: the Serbian and the Turkish were written
-without a native reviewer, and that is one reason they are off rather than
-on.
+Serbian and Turkish came off the switcher on 30 November 2026 and went back
+on the same day. That round trip is worth recording, because it is the
+cheapest thing this architecture does and the most expensive thing about it.
+
+Cheap: the dictionaries are files. Taking a language off is a line in
+`LANGS`, a button, and moving `lang/xx.js` out; putting it back is the same
+three things in reverse, and the file comes back with every string it ever
+had.
+
+Expensive: **copy written while a language is off does not wait for it.**
+`/residences/` was rebuilt in those few hours, and 51 strings per language
+had to be written before the switcher could come back, plus the first
+screen's heading, which carries its own markup and lives in `html` rather
+than `text`. `checks/untranslated.mjs` is what makes that a known number
+instead of a surprise: it reported exactly 51, twice, and zero once they
+were in.
+
+So the rule is: if a language is coming back, bring it back before the next
+page is written, not after.
+
+A translation is not review. The Serbian and the Turkish were written
+without a native reviewer, and `/terms/` and `/privacy/` say things someone
+could rely on.
 
 ### A key that looks unused usually is not
 
@@ -448,7 +465,7 @@ string it emits against all three dictionaries and names the ones with no
 translation.
 
 `checks/identity.mjs` reads `company.json`, keeps the retired values in
-`GONE`, and reads every served page in both languages: nothing from
+`GONE`, and reads every served page in all four languages: nothing from
 `GONE` may survive (Tivat is in that list now), every page that carries legal
 detail must carry all of it, every `mailto:` href must equal its own link
 text (they are separate strings in the code), and every form must post to the
@@ -554,14 +571,14 @@ dobro, the farm names) is struck out by the shared `KEEP` list in
 dictionary key or a term that belongs on that list. Run against the English
 build it reports over a thousand, which is the check proving it is looking.
 
-Letters could not do that job for Serbian or Turkish, where Latin *is* the
+Letters cannot do that job for Serbian or Turkish, where Latin *is* the
 language, so `untranslated.mjs` compares strings instead of scripts. It
 snapshots the text nodes and translated attributes of every page in English,
-then in the translation, and flags a node that came back identical to the
+then in each translation, and flags a node that came back identical to the
 English and reads as prose. The same `KEEP` list exempts the names that are
-supposed to match. It is the coverage check, and the reason the dictionary
-was built key-for-key against the English rather than by eye. It outlived
-the two languages it was written for, and still earns its place.
+supposed to match. That makes it the coverage check for all three
+translations, and the reason the dictionaries were built key-for-key against
+the English rather than by eye.
 
 `checks/money.mjs` catches thousands grouped the wrong way round. English uses
 a comma (`€25,000`), Russian a space (`€25 000`), Serbian and Turkish a dot
@@ -591,9 +608,12 @@ failure: the four language buttons are 3px apart so the switch still fits a
 360px header, and each is 27×26, over the 24×24 minimum, which is what the
 success criterion actually asks for.
 
-`checks/clip.mjs`, `checks/longword.mjs` and `checks/devices.mjs` all run in
-English and Russian. Russian is the binding case for a layout: its words are
-the longest, so a line that fits in Russian fits in English.
+`checks/clip.mjs` and `checks/longword.mjs` run in all four languages, and
+`checks/devices.mjs`, which is most of the suite's running time, runs in
+English and Russian only. Russian is the longest of the four: Serbian and
+Turkish sit between it and the English, so Russian is the binding case for a
+layout, while the per-language overflow checks still read every page in
+every language at 320, 360 and 390.
 
 `checks/anchors.mjs` clicks every in-page anchor and checks where it lands
 relative to the header. Raising those tap targets made the header eighteen
@@ -605,7 +625,8 @@ fallback for the first paint and for no script.
 `checks/live.mjs` and `checks/resilient.mjs` are the ones that click things:
 count the cards in the strip and push it sideways, read the one price off
 the page, click the first-screen button and check the form actually comes
-into view, switch into Russian and back on four views, open a gallery thumbnail, read the form's action and `_next`. Then
+into view, switch into each of the three translations and back on four
+views, open a gallery thumbnail, read the form's action and `_next`. Then
 the same site with JavaScript off, with `/ru.js` blocked, and with the back
 button. Both probes have reported failures that were bugs in the probe
 rather than in the site, `form[data-mailform]` matching two forms among
@@ -613,14 +634,13 @@ them. Read a failure here twice before believing it.
 
 ## Still to do
 
-- The Serbian and the Turkish were translated without a native reviewer.
-  The terms, the privacy notice and the company details state things
-  someone could rely on, and a wrong word there is not a typo. Have each
-  language read by someone who works in it before it is used to sell
-  anything. The brief for the one page asks for English and Russian only;
-  the switcher still offers four, because the two extra languages are
-  already written and paid for. Say the word and the switcher drops to two
-  without losing a single dictionary.
+- The Serbian and the Turkish were translated without a native reviewer,
+  and that has not changed: they came off the switcher on 30 November 2026
+  and went back on the same day, 51 strings per language heavier. The terms,
+  the privacy notice and the company details state things someone could rely
+  on, and a wrong word there is not a typo. Have each language read by
+  someone who works in it before it is used to sell anything. Neither
+  language is aimed at any of the four countries the site sells into.
 - The sixteen cards in the two strips are other people's claims about
   themselves, taken from their own sites and from their builders' and
   operators' materials. Tap Truck's "100+ licensees by 2023" is the figure
