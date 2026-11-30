@@ -8,6 +8,7 @@
 window.DICT = window.DICT || {};
 window.DICT.ru = {
   text: {
+  "Homes from €60,000.": "Цена дома от €60 000.",
   "Tiny Mansion bars": "Бары Tiny Mansion",
   "Bars and homes on wheels, built for one owner. A Korsakov Group project.": "Бары и дома на колёсах под конкретного владельца. Проект Korsakov Group.",
   "Nothing on this site is a booking or an offer of one. Writing to us registers your interest and starts a conversation. Prices shown are indicative and are not confirmed until we have agreed what we are building.": "Ничто на этом сайте не является бронированием или предложением забронировать. Письмо нам фиксирует ваш интерес и начинает разговор. Цены на сайте ориентировочные и подтверждаются только тогда, когда мы договорились, что строим.",
@@ -58,7 +59,7 @@ window.DICT.ru = {
   "Site and configuration.": "Место и конфигурация.",
   "Delivery and setup.": "Доставка и установка.",
   "Tiny Mansion: a home that stands where the view is": "Tiny Mansion: дом, который встаёт там, где красиво",
-  "We build an off-grid home on wheels for your land, winery or farm. Residence 21ft for two, Grand Residence 24ft for up to four.": "Строим автономный дом на колёсах под ваш участок, винодельню или ферму. Residence 21ft для двоих, Grand Residence 24ft до четырёх гостей.",
+  "We build an off-grid home on wheels for your land, winery or farm. Residence 21ft for two, Grand Residence 24ft for four. Homes from €60,000.": "Строим автономный дом на колёсах под ваш участок, винодельню или ферму. Residence 21ft для двоих, Grand Residence 24ft для четверых. Цена от €60 000.",
   "A home that stands where the view is. Built for your land, winery or farm.": "Дом, который встаёт там, где красиво. Под ваш участок, винодельню или ферму.",
   "A home that stands where the view is.": "Дом, который встаёт там, где красиво.",
   /* Два способа работать и строка под столбцами, правка 30 ноября 2026 */

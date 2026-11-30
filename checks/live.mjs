@@ -57,18 +57,27 @@ for (const [w, h, dev] of [[390, 844, 'телефон'], [1280, 900, 'компь
   });
   slid ? ok('лента листается вбок на ' + Math.round(slid) + 'px') : no('лента не листается вбок');
 
-  /* Единственная наша цифра на сайте, и она написана в двух местах: в
-     строке формата и в описании страницы для поиска. Проба не держит её
-     у себя, иначе цену пришлось бы менять ещё и здесь, а сверяет два
-     места между собой: разъехались, значит одно из них забыли. */
+  /* У каждой страницы своя единственная цифра, и написана она дважды: в
+     строке формата и в описании страницы для поиска. Проба не держит цену
+     у себя, иначе её пришлось бы менять ещё и здесь, а сверяет два места
+     между собой: разъехались, значит одно из них забыли. Цена дома может
+     и отсутствовать: пока её не назвали, строки на странице нет, и это не
+     ошибка. А вот стоять на странице и не стоять в описании она не может. */
   const euro = t => (String(t).match(/\u20ac\s?[\d  .,]*\d/g) || []).map(x => x.replace(/[^\d]/g, ''));
-  const priced = await page.locator('.big-list-price').innerText();
-  const metaDesc = await page.getAttribute('meta[name="description"]', 'content');
-  const onPage = euro(priced), inMeta = euro(metaDesc);
-  if (!onPage.length) no('цены юнита на странице нет: ' + priced);
-  else if (!inMeta.includes(onPage[0]))
-    no('цена на странице ' + onPage[0] + ', а в описании страницы ' + (inMeta.join(', ') || 'её нет'));
-  else ok('цена юнита на месте и совпадает с описанием: ' + priced.trim());
+  for (const [u, what] of [['/', 'бар'], ['/residences/', 'дом']]) {
+    await page.goto('http://127.0.0.1:8410' + u, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const priced = await page.locator('.view-section.active .big-list-price').innerText().catch(() => '');
+    const metaDesc = await page.getAttribute('meta[name="description"]', 'content');
+    const onPage = euro(priced), inMeta = euro(metaDesc);
+    if (!onPage.length && u === '/') no('цены бара на странице нет: ' + priced);
+    else if (!onPage.length) ok('цены ' + what + 'а на странице нет, её ещё не назвали');
+    else if (!inMeta.includes(onPage[0]))
+      no('цена ' + what + 'а на странице ' + onPage[0] + ', а в описании ' + (inMeta.join(', ') || 'её нет'));
+    else ok('цена ' + what + 'а на месте и совпадает с описанием: ' + priced.trim());
+  }
+  await page.goto('http://127.0.0.1:8410/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(300);
 
   /* Кнопка первого экрана обязана доводить до формы, а не просто менять
      адрес. Ждать фиксированное время нельзя: прокрутка плавная, и с каждым

@@ -3,7 +3,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tiny Mansion: a home that stands where the view is</title>
-  <meta name="description" content="We build an off-grid home on wheels for your land, winery or farm. Residence 21ft for two, Grand Residence 24ft for up to four.">
+  <meta name="description" content="We build an off-grid home on wheels for your land, winery or farm. Residence 21ft for two, Grand Residence 24ft for four. Homes from €60,000.">
 
   <!-- Live address of the site. The CNAME file in the repository root is what
        points GitHub Pages at this domain; keep the two in step. -->
@@ -1505,8 +1505,8 @@
           </div>
           <p class="talk-line reveal">Tell us what and where. We reply ourselves.</p>
           <div class="talk-actions reveal d1">
-            
-            
+            <a class="btn btn-light" data-contact="whatsapp" href="https://wa.me/995591079533" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-light" data-contact="telegram" href="https://t.me/korsakovgroup" target="_blank" rel="noopener">Telegram</a>
             <a class="btn btn-light" data-contact="email" href="mailto:yuri@korsakovgroup.com">Email</a>
           </div>
         </div>
@@ -1550,7 +1550,7 @@
             <li>Grand Residence 24ft: up to four guests.</li>
             <li>Off-grid: its own power and water, no foundation.</li>
             <li>Designed for your place: stone, wood, tile.</li>
-            
+            <li class="big-list-price" data-home-price="">Homes from €60,000.</li>
           </ul>
           <div class="gallery-grid gallery-grid--two">
             <figure class="gallery-cell reveal">
@@ -1730,8 +1730,8 @@
           </div>
           <p class="talk-line reveal">Tell us what and where. We reply ourselves.</p>
           <div class="talk-actions reveal d1">
-            
-            
+            <a class="btn btn-light" data-contact="whatsapp" href="https://wa.me/995591079533" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-light" data-contact="telegram" href="https://t.me/korsakovgroup" target="_blank" rel="noopener">Telegram</a>
             <a class="btn btn-light" data-contact="email" href="mailto:yuri@korsakovgroup.com">Email</a>
           </div>
         </div>
@@ -1992,7 +1992,7 @@ const HEAD_META = {
   },
   '/residences/': {
     title: 'Tiny Mansion: a home that stands where the view is',
-    desc:  'We build an off-grid home on wheels for your land, winery or farm. Residence 21ft for two, Grand Residence 24ft for up to four.',
+    desc:  'We build an off-grid home on wheels for your land, winery or farm. Residence 21ft for two, Grand Residence 24ft for four. Homes from €60,000.',
     og:    'A home that stands where the view is. Built for your land, winery or farm.',
     tw:    'A home that stands where the view is.'
   },
@@ -2484,14 +2484,14 @@ function initHeaderHeight() {
    telegram: имя без собачки: 'korsakovgroup'
    ========================================================== */
 const CONTACTS = {
-  whatsapp: '',
-  telegram: ''
+  whatsapp: '995591079533',
+  telegram: 'korsakovgroup'
 };
 
 /* Цена дома на /residences/. Пустая строка значит, что строки с ценой на
    странице нет: выдумывать её мы не будем, а поставить «уточняйте» на
    место единственной цифры хуже, чем промолчать. */
-const HOME_PRICE = '';
+const HOME_PRICE = '60,000';
 
 function initContacts() {
   const href = {

@@ -162,17 +162,24 @@ are written:
 
 ```js
 const CONTACTS = {
-  whatsapp: '',          // digits only, international: '38269123456'
-  telegram: ''           // the name without the @: 'korsakovgroup'
+  whatsapp: '995591079533',   // digits only, international
+  telegram: 'korsakovgroup'   // the name without the @
 };
-const HOME_PRICE = '';   // the figure alone: '45,000'
+const HOME_PRICE = '60,000';  // the figure alone, grouped as English does
 ```
 
 **A button with no address is removed rather than shown dead**, and the price
-line on `/residences/` is removed while `HOME_PRICE` is empty. As this is
-written all three are empty: only the Email button is on the site, and the
-homes have no price on them. Fill the strings in and the build puts them
-back; nothing else has to change.
+line on `/residences/` is removed while `HOME_PRICE` is empty. All three
+shipped empty for a day, which is what that is for: the site went out with
+only an Email button and no price on the homes rather than with a dead link
+and an invented figure.
+
+`HOME_PRICE` writes the English string, which is then a dictionary key like
+any other: adding the figure means adding `"Homes from €60,000."` to
+`lang/ru.js` too, or the line stays English on a Russian page. The price
+also belongs in that page's description in `HEAD_META`, and
+`checks/live.mjs` compares the two: it caught them apart within a minute of
+the figure landing.
 
 The email address is not in `CONTACTS`. It has its own single source,
 `siteMail()`, because it also appears in the footer and in the `<noscript>`
@@ -180,8 +187,9 @@ notice. See **The contact address** below.
 
 ## The price
 
-`from €25,000` is the only figure of ours anywhere on the site. It is set by
-the owner, it is not computed, and nothing in the repository derives it.
+`from €25,000` for a bar and `from €60,000` for a home are the only two
+figures of ours anywhere on the site. Both are set by the owner, neither is
+computed, and nothing in the repository derives either.
 
 That matters because it used to look derived. `bars.py` prices a build from
 named components and retails it at a fixed margin, which gave €52,000 to
@@ -200,11 +208,14 @@ translation silently; `checks/untranslated.mjs` is what catches that. English
 groups thousands with a comma and Russian with a space, and
 `checks/money.mjs` is what catches getting that wrong.
 
-**The home price works differently.** It has no figure yet, so it is a
-single constant, `HOME_PRICE` in `src/index.html`, and the line is removed
-from the page while that constant is empty. Filling it in is one string, and
-the Russian follows from `NUM_SEP` rather than from a dictionary key. See
-**Contacts, and the two blanks in the page** above.
+**The home price is written once**, as `HOME_PRICE` in `src/index.html`,
+and the line is removed from `/residences/` entirely while that constant is
+empty. It still has the same three other places to reach: the English string
+it composes is a dictionary key like any other, so `lang/ru.js` needs
+`"Homes from €60,000."` or the line stays English on a Russian page, and the
+figure belongs in that page's description in `HEAD_META` as well.
+`checks/live.mjs` compares the line against the description on both pages,
+and caught them apart within a minute of the figure landing.
 
 ## Two things the copy deliberately does not say
 
@@ -623,10 +634,6 @@ them. Read a failure here twice before believing it.
   November 2026, which is the owner's claim, not a check made here. Open
   all eight before that line is a year old, and whenever one of those
   businesses looks like it has moved or closed.
-- **Two blanks are waiting on the owner and the site ships around them.**
-  `CONTACTS.whatsapp` and `CONTACTS.telegram` are empty, so only the Email
-  button is on either page. `HOME_PRICE` is empty, so `/residences/` shows
-  no price at all. Fill the three strings in `src/index.html` and rebuild.
 - **The eight outbound links on `/residences/` were never opened from this
   repository**, the same as the eight on `/`. The network here reaches
   tinymansion.co and nothing else. Both fine-print lines say the projects
@@ -641,9 +648,10 @@ them. Read a failure here twice before believing it.
   the privacy notice names the wrong processor.
 - Terms: the cancellation terms still have to be decided before booking
   opens on the residences.
-- `from €25,000` is the only figure of ours on the site and it is the one
-  number a buyer will hold us to. It is an owner's decision, not a derived
-  figure: see **The price** above.
+- `from €25,000` for a bar and `from €60,000` for a home are the only two
+  figures of ours on the site, and they are the numbers a buyer will hold us
+  to. Both are the owner's decision, neither is derived from anything in
+  this repository: see **The price** above.
 - The bar imagery is renders, not photographs: no unit has been built to
   production specification. Keep that in mind before the pictures are used
   anywhere that implies a delivered unit.
