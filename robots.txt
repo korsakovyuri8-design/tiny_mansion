@@ -7,7 +7,6 @@
 # result pointing at one would be worse than no result at all.
 User-agent: *
 Disallow: /invest/
-Disallow: /thanks/
 Disallow: /src/
 Disallow: /deck/
 Disallow: /drafts/
@@ -28,7 +27,6 @@ User-agent: Slackbot-LinkExpanding
 User-agent: Discordbot
 User-agent: SkypeUriPreview
 User-agent: vkShare
-Disallow: /thanks/
 Disallow: /src/
 Disallow: /deck/
 Disallow: /drafts/

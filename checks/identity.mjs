@@ -47,7 +47,7 @@ const pages=[...sm.matchAll(/<loc>https:\/\/tinymansion\.co([^<]*)<\/loc>/g)].ma
 
 const b=await pw.chromium.launch({args:['--no-proxy-server']});
 let problems=0;
-for (const lang of ['en','ru','sr','tr']) {
+for (const lang of ['en','ru']) {
   const page=await b.newPage({viewport:{width:1280,height:900}});
   await page.route('**://fonts.g*.com/**',r=>r.abort());
   await page.addInitScript(l=>{try{localStorage.setItem('tm-lang',l);}catch(e){}}, lang);
@@ -62,10 +62,16 @@ for (const lang of ['en','ru','sr','tr']) {
     }));
     const say = m => { problems++; console.log('  ' + lang + ' ' + u + ': ' + m); };
     for (const g of GONE) if (r.html.includes(g)) say('осталось «' + g + '»');
-    /* Текст ссылки и её href это разные строки в коде, поэтому и сверяются. */
+    /* Текст ссылки и её href это разные строки в коде, поэтому и
+       сверяются. Подписью может быть сам адрес, и тогда он обязан
+       совпадать с href, либо слово «Почта»: кнопка в блоке связи
+       подписана словом нарочно. Чего быть не должно никогда, так это
+       другого адреса в подписи, и именно это правило ловит. */
     for (const [href, text] of r.mails) {
       if (href !== WANT.mail) say('mailto ведёт на ' + href);
-      if (text !== WANT.mail) say('подпись ссылки ' + text);
+      const looksLikeMail = /@/.test(text);
+      if (looksLikeMail && text !== WANT.mail) say('в подписи ссылки другой адрес: ' + text);
+      if (!looksLikeMail && !text.trim()) say('ссылка на почту без подписи');
     }
     for (const a of r.forms)
       if (!a.includes(WANT.mail) && !/formsubmit\.co\/[a-f0-9]{8,}/.test(a))

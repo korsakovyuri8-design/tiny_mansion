@@ -15,7 +15,7 @@ console.log('\n═══ JavaScript выключен');
   const ctx = await b.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.route('**://fonts.g*.com/**', r => r.abort());
-  for (const u of ['/', '/residences/', '/residence/residence-21/', '/terms/', '/privacy/']) {
+  for (const u of ['/', '/residences/', '/terms/', '/privacy/']) {
     await page.goto('http://127.0.0.1:8411' + u, { waitUntil: 'domcontentloaded' });
     const r = await page.evaluate(() => {
       const v = document.querySelector('.view-section.active');
@@ -37,13 +37,13 @@ console.log('\n═══ JavaScript выключен');
     .join(' ');
   /korsakovgroup/.test(ns) ? ok('без скрипта на странице есть адрес почты')
                            : no('без скрипта адреса почты нет');
-  /* И что именно видно на странице резиденции без скрипта. */
-  await page.goto('http://127.0.0.1:8411/residence/residence-21/', { waitUntil: 'domcontentloaded' });
+  /* И что именно видно на странице резиденций без скрипта. */
+  await page.goto('http://127.0.0.1:8411/residences/', { waitUntil: 'domcontentloaded' });
   const rt = await page.evaluate(() => {
     const v = document.querySelector('.view-section.active');
     return v.innerText.replace(/\n{2,}/g, ' | ').slice(0, 400);
   });
-  console.log('    страница резиденции без скрипта: ' + rt);
+  console.log('    страница резиденций без скрипта: ' + rt);
   await ctx.close();
 }
 
@@ -80,7 +80,7 @@ console.log('\n═══ кнопки «назад» и «вперёд»');
   await page.goto('http://127.0.0.1:8411/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
   const trail = [];
-  for (const sel of ['footer a[href="/residences/"]', 'a[href="/residence/residence-21/"]',
+  for (const sel of ['header a[href="/residences/"]', 'header a[href="/"]',
                      'footer a[href="/terms/"]']) {
     await page.locator(sel).first().click(); await page.waitForTimeout(450);
     trail.push(await page.evaluate(() => location.pathname));
@@ -91,15 +91,15 @@ console.log('\n═══ кнопки «назад» и «вперёд»');
     seen.push(await page.evaluate(() => location.pathname + '|' +
       (document.querySelector('.view-section.active') || {}).id));
   }
-  const want = ['/residence/residence-21/|view-residence',
-                '/residences/|view-all-residences', '/|view-home'];
+  const want = ['/|view-home', '/residences/|view-all-residences', '/|view-home'];
   seen.every((v, i) => v.split('|')[0] === want[i].split('|')[0])
     ? ok('назад: ' + seen.join(' → '))
     : no('назад ведёт не туда: ' + seen.join(' → ') + '  (ждали ' + want.join(' → ') + ')');
   await page.goForward(); await page.waitForTimeout(450);
   const fwd = await page.evaluate(() => location.pathname + '|' +
     ((document.querySelector('.view-section.active') || {}).id || '?'));
-  fwd.startsWith('/residences/') ? ok('вперёд: ' + fwd) : no('вперёд ведёт не туда: ' + fwd);
+  fwd === '/residences/|view-all-residences' ? ok('вперёд: ' + fwd)
+    : no('вперёд ведёт не туда: ' + fwd);
   await page.close();
 }
 

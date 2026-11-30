@@ -9,13 +9,15 @@ from `main`, on the domain named in `CNAME`.
 This is the only page file to edit by hand. The translations live beside it in
 `lang/`, one file per language.
 
-The site is **one page**. A visitor should understand in half a minute that
-we build a bar on wheels for a named owner, see that the format already
-works elsewhere, and leave an enquiry. Eight blocks, each at most two lines
-of copy: the first screen, the format, how it works in the world, why it is
-interesting, two ways to work, how it goes, the countries, the form. Behind
-it sit `/residences/` and the two residence pages, which are the earlier
-business, plus `/terms/`, `/privacy/` and `/thanks/`.
+The site is **two landing pages built to the same plan**, one per line of
+business. `/` sells bars on wheels, `/residences/` sells off-grid homes on
+wheels. Each runs the same eight blocks, each block at most two lines of
+copy: the first screen, the format, how it works elsewhere, why it is
+interesting, two ways to work, how it goes, the countries, the contact.
+Behind them only `/terms/` and `/privacy/`.
+
+A visitor should understand in half a minute what is being built, see that
+the format already works elsewhere, and write to us.
 
 **One figure on the site is ours: `from €25,000`.** The numbers in the
 "how this works in the world" strip are facts about other people's
@@ -25,15 +27,15 @@ site calculates payback, profit or market size; what used to is in
 
 **No em dash anywhere**, in copy or in code. `checks/dashes.mjs` enforces it.
 
-Everything with an `index.html` in it (`/`, `residences/`,
-`residence/residence-21/`, …) is **generated**. Editing those files is
-wasted work: the next build overwrites them.
+Everything with an `index.html` in it (`/`, `residences/`, `terms/`,
+`privacy/`) is **generated**. Editing those files is wasted work: the next
+build overwrites them.
 
 Also hand-written:
 
 | File | What it is |
 | --- | --- |
-| `lang/ru.js` `lang/sr.js` `lang/tr.js` | The dictionaries: Russian, Serbian and Turkish. One file per language, keyed by the English source string. |
+| `lang/ru.js` | The Russian dictionary, keyed by the English source string. The only one: Serbian and Turkish came off the site on 30 November 2026 and are in `archive/montenegro-2026-11/`. |
 | `invest/invest.css` | Styles shared by all four investor pages. The pages themselves are generated, see below. |
 | `404.html` | What GitHub Pages serves for an address that does not exist. |
 | `analytics.js` | Inert until `SRC` and `ID` are filled in. See the comment at the top of it. |
@@ -82,67 +84,99 @@ still moves between them in the browser without a reload. Addresses shared
 back when the site used `#/` still work; they rewrite themselves to the real
 one.
 
-## The one page, block by block
+## The two pages, block by block
 
-| Block | What it is for | Where the words came from |
+Both pages run the same eight blocks in the same order. Only the subject
+changes.
+
+| Block | `/` bars | `/residences/` homes |
 | --- | --- | --- |
-| First screen | The one sentence: a bar that moves with the season | Owner's brief, verbatim |
-| The format | Five lines, ending in the only figure of ours on the site | Owner's brief, the price set by the owner on 30 November 2026 |
-| What yours could look like | Six renders of units, full width, no copy | Images already in the repository |
-| How this works in the world | Eight named projects in a strip you push sideways, each linking out to its own source | Owner's research, November 2026 |
-| Why it is interesting | Two columns, owners and investors, under a line about where a bar can work | Owner's brief; the line rewritten 30 November 2026 |
-| Two ways to work | Your own bar, or a joint project with a local operator | Rewritten 30 November 2026 |
-| How it goes | Four steps, one line each | Owner's brief, verbatim |
-| Countries | Four names and "others on request", nothing else | Owner's brief, verbatim |
-| The form | Name, country, WhatsApp or Telegram, one free field | Owner's brief, verbatim |
+| First screen | A bar that moves with the season | A home that stands where the view is |
+| The format | Five lines, ending in the price | Four lines plus the price, and the two homes side by side |
+| Elsewhere | Eight named bar projects in a strip | Eight named estates and farms in a strip |
+| Why it is interesting | Owners and investors | Estates and investors |
+| Two ways to work | Your own bar, or a joint project | Your own home, or a joint project |
+| How it goes | Four steps | Four steps |
+| Countries | The same four | The same four |
+| Contact | WhatsApp, Telegram, Email | WhatsApp, Telegram, Email |
 
 The strip is `.world-strip`: a flex row with `scroll-snap-type: x mandatory`
-and cards at 78% of the width on a phone, so the next card always shows and
+and cards at 82% of the width on a phone, so the next card always shows and
 the gesture is discoverable without an arrow. It is the only horizontally
 scrolling thing on the site, and `checks/ovf.mjs` is told it is allowed to
 be wider than the screen because it is its own scroll container.
 
-**The page is centred.** The site's measure is 1560px, which eight short
+**The pages are centred.** The site's measure is 1560px, which eight short
 blocks cannot fill: the copy hung on the left with half the screen empty
-beside it. Under `#view-home` the measure is 1180px, the blocks sit in the
-middle of it and every line of display copy is centred. Two things do not
-follow that rule, both on purpose: what a person types stays left-aligned,
-because a centred caret is unpleasant to write into, and the gallery and the
-examples strip run full width, edge to edge.
+beside it. Under `#view-home` and `#view-all-residences` the measure is
+1180px, the blocks sit in the middle of it and every line of display copy is
+centred. The gallery and the examples strip run full width, edge to edge.
 
-A centred column needs its width in **px, not `ch`**. `ch` is measured
-against the element's own font size, and a `<ul>` inherits the page's small
-sans while its `<li>` carry a large serif, so `max-width: 54ch` on
-`.big-list` came out about half the width intended and broke every Russian
-line into three. The measure there is px for that reason.
+A centred column needs its width in **px, not `ch`**, and `text-align`
+centres the lines inside a block rather than the block itself. Both have
+already cost a round of this: `max-width: 54ch` on `.big-list` came out half
+the width intended because `ch` measures against the `<ul>`'s inherited
+small sans, and the hero sat left of centre for a day because its own
+`max-width` had no auto margins.
 
-The gallery is six renders in a full-bleed grid, two columns on a phone and
-three above 820px, with the line that they are renders under it. Its alt
-text was already written and already translated: those images were on the
-unit pages before the rebuild, and the dictionaries kept every string.
-
-**Other companies' names appear as text and nothing else.** Tap Truck, The
-Wandering Druid, Pull Up Pubs, The Hidden Naggin, Hayloft Cafe, Masi Wines,
-Aperol, Treehouse Hotel: no logos, no photographs of theirs, none of their
-colours. Where a photograph would go there is a flat colour plate carrying
-the name in our own typeface, the colour coming from a `--plate` custom
-property set per card in the markup. Every one of the eight is dark enough
-to carry cream text at AA, which `checks/contrast.mjs` re-checks. The names
-are in `KEEP` in `checks/keep.mjs` so the translation checks stop asking why
-they are still in Latin on a Russian page.
+**Other companies' names appear as text and nothing else.** Where a
+photograph of theirs would go there is a flat colour plate carrying the name
+in our own typeface, the colour coming from a `--plate` custom property set
+per card in the markup. Every plate is dark enough to carry cream text at
+AA, which `checks/contrast.mjs` re-checks. The names are in `KEEP` in
+`checks/keep.mjs` so the translation check stops asking why they are still in
+Latin on a Russian page.
 
 Each card ends in a **Project story** link to that project's own page,
 `target="_blank" rel="noopener"`. `internalPath()` returns null for anything
 with `target="_blank"`, so the router leaves those clicks to the browser.
-Those eight addresses are the one thing on the site nobody here controls: a
-project that closes or moves takes its link with it. Check them when the
-date under the strip starts to look old.
+Those sixteen addresses are the one thing on the site nobody here controls: a
+project that closes or moves takes its link with it. Check them when the date
+under the strip starts to look old.
 
-The line under the strip is a date on the reading, not on the facts.
+Straight after each strip, before the fine print, is the contact button. The
+examples are the strongest part of the page and the point is to catch a
+reader there rather than make them scroll on.
 
-Straight after the strip, before the fine print, is the **Talk about your
-bar** button. The examples are the strongest part of the page and the point
-is to catch a reader there rather than make them scroll on.
+## The header, and which page you are on
+
+The header carries three links and shows two. On `/` they are **Format** and
+**Residences**; everywhere else **Bars** and **Residences**, with the current
+page underlined. The footer's "Also by us" column does the same in reverse:
+it offers the line you are not reading.
+
+Both sets sit in the markup and the stylesheet picks one, off a `data-view`
+attribute `showView()` writes on `<html>`. Building the menu in script would
+be shorter and would take its text out of the translator's walk, which is
+what makes the English round-trip byte for byte.
+
+## Contacts, and the two blanks in the page
+
+There is **no form on the site**. The contact block is three buttons:
+WhatsApp, Telegram, Email. A form needed a third-party receiver, a thank-you
+page and a privacy notice that named both; three buttons need none of it and
+reach us faster.
+
+`CONTACTS` in `src/index.html` is the only place the number and the handle
+are written:
+
+```js
+const CONTACTS = {
+  whatsapp: '',          // digits only, international: '38269123456'
+  telegram: ''           // the name without the @: 'korsakovgroup'
+};
+const HOME_PRICE = '';   // the figure alone: '45,000'
+```
+
+**A button with no address is removed rather than shown dead**, and the price
+line on `/residences/` is removed while `HOME_PRICE` is empty. As this is
+written all three are empty: only the Email button is on the site, and the
+homes have no price on them. Fill the strings in and the build puts them
+back; nothing else has to change.
+
+The email address is not in `CONTACTS`. It has its own single source,
+`siteMail()`, because it also appears in the footer and in the `<noscript>`
+notice. See **The contact address** below.
 
 ## The price
 
@@ -158,13 +192,19 @@ component prices are far above what the units will actually cost to build,
 or €25,000 is an entry price rather than a build cost. **Until that is
 settled, do not quote `bars.py` to anyone as the working behind the price.**
 
-To change the figure, change it in five places and nowhere else: the
+To change the bar price, change it in four places and nowhere else: the
 `big-list-price` line and the home page description in `src/index.html`, and
-the two strings in each of `lang/ru.js`, `lang/sr.js` and `lang/tr.js`. The
-English string is the dictionary key, so changing the English without
-changing the key drops the translation silently; `checks/untranslated.mjs`
-is what catches that. Each language groups thousands its own way, and
+the two matching strings in `lang/ru.js`. The English string is the
+dictionary key, so changing the English without changing the key drops the
+translation silently; `checks/untranslated.mjs` is what catches that. English
+groups thousands with a comma and Russian with a space, and
 `checks/money.mjs` is what catches getting that wrong.
+
+**The home price works differently.** It has no figure yet, so it is a
+single constant, `HOME_PRICE` in `src/index.html`, and the line is removed
+from the page while that constant is empty. Filling it in is one string, and
+the Russian follows from `NUM_SEP` rather than from a dictionary key. See
+**Contacts, and the two blanks in the page** above.
 
 ## Two things the copy deliberately does not say
 
@@ -206,9 +246,20 @@ investor pages. The owner's brief of 29 November 2026 took all of it off.
 | `/farms/`, `/farm/*/`, `/host/`, the Montenegro country pages | `archive/montenegro-2026-11/` |
 | `/invest/` in four languages | not published since 29 November 2026; `club.py` and `gen_invest.py --publish` write them again |
 
-**No translation was deleted.** `lang/ru.js`, `lang/sr.js` and `lang/tr.js`
-still carry every string of every removed page in all three languages, which
-is the expensive part: a restored page comes back translated.
+A second cut followed on 30 November 2026, when `/residences/` was rebuilt
+to the same plan as the bars page:
+
+| Gone | Why |
+| --- | --- |
+| `/residence/residence-21/`, `/residence/residence-24/` | The rates, the spec tables and the galleries went with them. Both homes are two lines and a photograph on `/residences/` now. |
+| `/thanks/` | It existed for the form to land on. There is no form. |
+| The Serbian and Turkish switcher | Two languages, not four. Both dictionaries are intact in `archive/montenegro-2026-11/`. |
+| `€280` and `€320` a night | Nothing on the site is bookable, so a nightly rate was a number nobody could act on. |
+
+**No translation was deleted, in either cut.** `lang/ru.js` still carries
+every string of every removed page, and the Serbian and Turkish files are
+complete where they sit. That is the expensive part: a restored page comes
+back translated.
 
 `checks/model.mjs` went with the calculator and `checks/invest.mjs` with the
 investor pages; both are in the archive folders rather than in `checks/`.
@@ -222,92 +273,94 @@ heading also carries `overflow-wrap: break-word` and `hyphens: auto`, which do
 nothing until a word genuinely will not fit: the guard for the next long word
 rather than a fix for this one. `checks/longword.mjs` is what notices.
 
-## Adding a residence
+## Adding a page
 
-Add the record to `RESIDENCES` in `src/index.html` and run the build. Its
-page, its entry in `sitemap.xml`, and its title and description all follow
-from the record, and there is no second place to update. `build.mjs` reads
-the route list out of the page's own data, so nothing in the build needs
-touching either.
+`VIEW_PATH` in `src/index.html` maps a view id to its address, and
+`build.mjs` reads the route list out of that one object. So a page is a
+`<section id="view-…">` in the markup, a line in `VIEW_PATH`, and an entry
+in `HEAD_META` for its title and description. The build gives it a real
+file, a place in `sitemap.xml` and its own head; there is no second list to
+keep in step.
 
 ## Translation
 
-The site is in four languages: English, Russian, Serbian (Latin) and Turkish.
-English is the source. `applyLang()` walks the document and swaps text against
-the dictionary of the chosen language, keyed by the English source string. So
-**changing an English string means changing its dictionary key too**, in every
-language file, or that string stops being translated.
+The site is in two languages: English and Russian. English is the source.
+`applyLang()` walks the document and swaps text against the Russian
+dictionary, keyed by the English source string. So **changing an English
+string means changing its dictionary key too**, or that string stops being
+translated. Page titles and descriptions live in `HEAD_META` and go through
+the same dictionary.
 
-Page titles and descriptions live in `HEAD_META` and go through the same
-dictionaries.
-
-### Where the dictionaries live
+### Where the dictionary lives
 
 One file per language in `lang/`, each declaring its own branch of one global:
 
 ```
 window.DICT = window.DICT || {};
-window.DICT.sr = { text: { … }, html: { … } };
+window.DICT.ru = { text: { … }, html: { … } };
 ```
 
 `text` holds the text nodes and the translated attributes (`placeholder`,
-`alt`, `aria-label`, `title`, `data-label`). `html` holds the two headings
-whose word order differs enough to need the markup itself.
+`alt`, `aria-label`, `title`, `data-label`). `html` holds the headings whose
+word order differs enough to need the markup itself, one per first screen.
 
-`build.mjs` copies every file in `lang/` to the site root, so a new language is
-a new file there and nothing else: the build picks it up, and the duplicate-key
-guard runs over it like the others. Adding it to the switcher is two lines in
-`src/index.html`, `LANGS` and a button, plus its number formatting in `NUM` and
-its address in `INVEST`.
+`build.mjs` copies every file in `lang/` to the site root, so a new language
+is a new file there and nothing else: the build picks it up and the
+duplicate-key guard runs over it. Adding it to the switcher is two lines in
+`src/index.html`, `LANGS` and a button, plus its number formatting in
+`NUM_SEP`.
 
 A bootstrap in `<head>` decides the language before anything paints: a
 remembered choice, else the browser's, and for anything but English it pulls
-`/{lang}.js` in synchronously, so a Russian, Serbian or Turkish reader never
-sees a flash of English. An English reader never downloads a byte of any of
-them: 350 KB a page became 209 KB, and 96 KB gzipped became 52 KB. When a
-reader clicks another language, `withDict` fetches that file then; if the fetch
+`/{lang}.js` in synchronously, so a Russian reader never sees a flash of
+English. An English reader never downloads a byte of it. When a reader
+clicks the other language, `withDict` fetches the file then; if the fetch
 fails the page simply stays in English.
 
-The language is not in the address: one URL serves all four and the switch
+The language is not in the address: one URL serves both and the switch
 changes the text, not the path. So the `hreflang` block in `<head>` points
 every language at the same address, which is a self-reference rather than a
 set of alternatives, and `setHead()` keeps it pointing at whichever view is
 open. A crawler is always served the English build. Separate addresses per
-language would be the thing to build if the translations ever need to rank on
-their own; the investor pages, which are real files, already have them.
+language would be the thing to build if the Russian ever needs to rank on
+its own.
 
 `node.__en` keeps the original English on the node, so switching back is
 byte-identical rather than a translation of a translation. `routes`, `live`
-and `resilient` all assert that round trip, now for each of the three
-translations.
+and `resilient` all assert that round trip.
 
-### The Turkish i
+### Serbian and Turkish, and what is left of them
 
-`text-transform: uppercase` is not the same operation in every language. Under
-`lang="tr"` the browser applies Turkish casing, where `i` becomes `İ`, which is
-right for Turkish words and wrong for English names: the wordmark came out
-`TİNY MANSİON`, the breadcrumb `RESİDENCE 21FT`, the investor table
-`GRAND RESİDENCE 24FT`. The fix is `lang="en"` on the name itself, so the
-browser knows which language's rules to cap it by. `checks/cyr.mjs` looks for
-the dotted capital inside the English names it knows, so a new one is caught
-rather than shipped.
+The site carried four languages until 30 November 2026. The switcher offers
+two now, and `lang/sr.js` and `lang/tr.js` moved to
+`archive/montenegro-2026-11/`. Nothing was translated away: both files are
+complete, 1,023 keys each against the English of the day, and bringing a
+language back is the file, a line in `LANGS` and a button.
 
-A translation is not review: the Serbian and the Turkish were written without
-a native reviewer, and the pages that carry legal or regulatory claims
-(`/terms/`, `/privacy/`, the permits pages, the residence-permit section of
-the investor page) should be read by someone who works in that language
-before anyone is asked to rely on them.
+Two things went with them. `checks/cyr.mjs` no longer looks for the Turkish
+dotted capital, where `text-transform: uppercase` under `lang="tr"` turns
+`i` into `İ` and an English name into `TİNY MANSİON`; the `lang="en"` on the
+brand names that fixed it is still in the markup, and the check comes back
+with the language. `checks/money.mjs` no longer tests the dot that Serbian
+and Turkish group thousands with.
 
-A key that looks unused usually is not. Three ways a string reaches the
-dictionary without appearing in the markup, all of which have caught me:
-it is composed at render time (`${r.specs[2][1]} guests · ${r.specs[3][1]}`
-on the residence cards), it is a `HEAD_META` title or description and so
-never becomes a text node, or the data writes it escaped (`city:
-'Nik\u0161i\u0107'`) while the key is written plainly. Before deleting one,
-check that its replacement is actually on the page and run the translation
-check, because deleting two "dead" keys turned two Russian cards English, and only
-the check noticed. The build runs in English, which is what a crawler reads; a
-visitor who switches language gets the translation of the same strings.
+A translation is not review: the Serbian and the Turkish were written
+without a native reviewer, and that is one reason they are off rather than
+on.
+
+### A key that looks unused usually is not
+
+Three ways a string reaches the dictionary without appearing in the markup,
+all of which have caught me: it is composed at render time, it is a
+`HEAD_META` title or description and so never becomes a text node, or the
+data writes it escaped while the key is written plainly. Before deleting
+one, check that its replacement is actually on the page and run the
+translation check, because deleting two "dead" keys turned two Russian cards
+English and only the check noticed.
+
+The dictionary still carries every string of every page the site has ever
+had. That is deliberate and it is cheap: it is what makes an archived page
+come back translated.
 
 ## The launch date
 
@@ -384,7 +437,7 @@ string it emits against all three dictionaries and names the ones with no
 translation.
 
 `checks/identity.mjs` reads `company.json`, keeps the retired values in
-`GONE`, and reads every served page in all four languages: nothing from
+`GONE`, and reads every served page in both languages: nothing from
 `GONE` may survive (Tivat is in that list now), every page that carries legal
 detail must carry all of it, every `mailto:` href must equal its own link
 text (they are separate strings in the code), and every form must post to the
@@ -464,7 +517,7 @@ whole set takes around half an hour; `devices` and `clip` are most of that.
 | `links` | internal links and subresources |
 | `dashes` | the em dash, which is not used on this site |
 | `identity` | company, city, mailbox and the advertised quarter |
-| `live` | the strip, the price, the form and the language switch, actually clicked |
+| `live` | the strips, the price, the contact buttons and the language switch, actually clicked |
 | `resilient` | no JavaScript, no dictionary, back and forward |
 | `cyr` `latin` `untranslated` | one language leaking into another |
 | `money` | thousands grouped the wrong way round |
@@ -488,16 +541,16 @@ The vocabulary that is meant to stay Latin (Victron, LiFePO₄, PIR, CE, Morsko
 dobro, the farm names) is struck out by the shared `KEEP` list in
 `checks/keep.mjs`, so **the target is zero**: a new hit is either a missing
 dictionary key or a term that belongs on that list. Run against the English
-build it reports around 1,245, which is the check proving it is looking.
+build it reports over a thousand, which is the check proving it is looking.
 
-Letters cannot do that job for Serbian or Turkish, where Latin *is* the
+Letters could not do that job for Serbian or Turkish, where Latin *is* the
 language, so `untranslated.mjs` compares strings instead of scripts. It
 snapshots the text nodes and translated attributes of every page in English,
-then in each translation, and flags a node that came back identical to the
+then in the translation, and flags a node that came back identical to the
 English and reads as prose. The same `KEEP` list exempts the names that are
-supposed to match. That makes it the coverage check for all three
-translations, and the reason the dictionaries were built key-for-key against
-the English rather than by eye.
+supposed to match. It is the coverage check, and the reason the dictionary
+was built key-for-key against the English rather than by eye. It outlived
+the two languages it was written for, and still earns its place.
 
 `checks/money.mjs` catches thousands grouped the wrong way round. English uses
 a comma (`€25,000`), Russian a space (`€25 000`), Serbian and Turkish a dot
@@ -527,12 +580,9 @@ failure: the four language buttons are 3px apart so the switch still fits a
 360px header, and each is 27×26, over the 24×24 minimum, which is what the
 success criterion actually asks for.
 
-`checks/clip.mjs` and `checks/longword.mjs` run in all four languages, and
-`checks/devices.mjs`, which is most of the suite's running time, runs in
-English and Russian only. Russian is the longest of the four: Serbian and
-Turkish sit between it and the English, so Russian is the binding case for a
-layout, while the per-language overflow checks still read every page in every
-language at 320, 360 and 390.
+`checks/clip.mjs`, `checks/longword.mjs` and `checks/devices.mjs` all run in
+English and Russian. Russian is the binding case for a layout: its words are
+the longest, so a line that fits in Russian fits in English.
 
 `checks/anchors.mjs` clicks every in-page anchor and checks where it lands
 relative to the header. Raising those tap targets made the header eighteen
@@ -544,8 +594,7 @@ fallback for the first paint and for no script.
 `checks/live.mjs` and `checks/resilient.mjs` are the ones that click things:
 count the cards in the strip and push it sideways, read the one price off
 the page, click the first-screen button and check the form actually comes
-into view, switch into each of the three translations and back on four
-views, open a gallery thumbnail, read the form's action and `_next`. Then
+into view, switch into Russian and back on four views, open a gallery thumbnail, read the form's action and `_next`. Then
 the same site with JavaScript off, with `/ru.js` blocked, and with the back
 button. Both probes have reported failures that were bugs in the probe
 rather than in the site, `form[data-mailform]` matching two forms among
@@ -561,10 +610,12 @@ them. Read a failure here twice before believing it.
   the switcher still offers four, because the two extra languages are
   already written and paid for. Say the word and the switcher drops to two
   without losing a single dictionary.
-- The eight cards in the strip are other people's claims about themselves,
-  taken from their own sites and from their builders' case studies. Tap
-  Truck's "100+ licensees by 2023" is the figure in a founder interview, not
-  an audited one. Read them again before the date under the strip looks old.
+- The sixteen cards in the two strips are other people's claims about
+  themselves, taken from their own sites and from their builders' and
+  operators' materials. Tap Truck's "100+ licensees by 2023" is the figure
+  in a founder interview, not an audited one, and the Parcel Tiny House
+  acquisition is a trade-press report. Read them again before the date
+  under a strip looks old.
 - **The eight outbound links in the examples strip were never opened from
   this repository.** The network this site is built in reaches
   tinymansion.co and nothing else, so every one of them went in on the
@@ -572,6 +623,15 @@ them. Read a failure here twice before believing it.
   November 2026, which is the owner's claim, not a check made here. Open
   all eight before that line is a year old, and whenever one of those
   businesses looks like it has moved or closed.
+- **Two blanks are waiting on the owner and the site ships around them.**
+  `CONTACTS.whatsapp` and `CONTACTS.telegram` are empty, so only the Email
+  button is on either page. `HOME_PRICE` is empty, so `/residences/` shows
+  no price at all. Fill the three strings in `src/index.html` and rebuild.
+- **The eight outbound links on `/residences/` were never opened from this
+  repository**, the same as the eight on `/`. The network here reaches
+  tinymansion.co and nothing else. Both fine-print lines say the projects
+  were checked in November 2026, which is the owner's claim rather than a
+  check made here.
 - `analytics.js` needs an account: fill in `SRC` and `ID`.
 - FormSubmit needs its one-time activation: send the form once from the
   live site and confirm the email it sends back, or submissions are not
@@ -590,6 +650,8 @@ them. Read a failure here twice before believing it.
 - The investor pages are off the site and describe the residence model.
   Rewriting them around a share of a bar is a separate job; until then
   `gen_invest.py` refuses to publish.
-- The residences still advertise Q1 2027. `python3 relaunch.py --check`
-  says where that stands, and `build.mjs` warns when the quarter is close
-  to over.
+- The advertised quarter, Q1 2027, has no page left to stand on: the
+  residence pages that carried it are gone. `python3 relaunch.py --check`
+  still runs and `build.mjs` still warns when the quarter is close to over,
+  but the date is now only in the dictionary. Either put it back on a page
+  or take the machinery out; leaving it is how a date rots unnoticed.

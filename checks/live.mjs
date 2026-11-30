@@ -26,7 +26,7 @@ for (const [w, h, dev] of [[390, 844, 'телефон'], [1280, 900, 'компь
      что ссылка наружу открывается в новой вкладке с noopener: без него
      чужая страница получает доступ к окну, из которого её открыли. */
   const strip = await page.evaluate(() => {
-    const cards = [...document.querySelectorAll('.world-card')];
+    const cards = [...document.querySelectorAll('#world-strip .world-card')];
     const bad = [];
     cards.forEach((c, i) => {
       const name = c.querySelector('.world-plate .world-name');
@@ -86,7 +86,7 @@ for (const [w, h, dev] of [[390, 844, 'телефон'], [1280, 900, 'компь
     const r = document.getElementById('talk').getBoundingClientRect();
     return r.top < window.innerHeight * 0.6;
   });
-  atForm ? ok('кнопка первого экрана доводит до формы') : no('кнопка первого экрана до формы не доводит');
+  atForm ? ok('кнопка первого экрана доводит до контактов') : no('кнопка первого экрана до контактов не доводит');
 
   /* Кнопка оставила в адресе якорь. Переход с «/#talk» на «/» для браузера
      отличается только фрагментом, и документ он при этом иногда не
@@ -96,11 +96,11 @@ for (const [w, h, dev] of [[390, 844, 'телефон'], [1280, 900, 'компь
   await page.goto('about:blank');
 
   /* переключатель языка на всех видах */
-  for (const u of ['/', '/residences/', '/residence/residence-21/', '/terms/']) {
+  for (const u of ['/', '/residences/', '/terms/', '/privacy/']) {
     await page.goto('http://127.0.0.1:8410' + u, { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
     const en = await page.locator('main').innerText();
-    for (const l of ['ru', 'sr', 'tr']) {
+    for (const l of ['ru']) {
       await page.locator('.lang-btn[data-lang="' + l + '"]').click(); await page.waitForTimeout(400);
       const other = await page.locator('main').innerText();
       await page.locator('.lang-btn[data-lang="en"]').click(); await page.waitForTimeout(400);
@@ -111,30 +111,49 @@ for (const [w, h, dev] of [[390, 844, 'телефон'], [1280, 900, 'компь
     }
   }
 
-  /* галерея резиденции */
-  await page.goto('http://127.0.0.1:8410/residence/residence-21/', { waitUntil: 'networkidle' });
+  /* Страница резиденций: тот же набор блоков, своя лента и свой контакт. */
+  await page.goto('http://127.0.0.1:8410/residences/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(400);
-  const thumbs = page.locator('.res-thumb');
-  const n = await thumbs.count();
-  if (n > 1) {
-    const src0 = await page.locator('.res-main img, .res-hero img').first().getAttribute('src').catch(() => null);
-    await thumbs.nth(2).click(); await page.waitForTimeout(400);
-    const src1 = await page.locator('.res-main img, .res-hero img').first().getAttribute('src').catch(() => null);
-    src1 && src1 !== src0 ? ok('галерея: миниатюра меняет большое фото')
-                          : no('галерея: миниатюра не меняет фото (' + src0 + ' → ' + src1 + ')');
-  } else no('миниатюр в галерее нет');
+  const vine = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll('#vine-strip .world-card')];
+    const bad = [];
+    cards.forEach((c, i) => {
+      const link = c.querySelector('a[href]');
+      if (!c.querySelector('.world-name')) bad.push((i + 1) + ': нет названия');
+      if (!link) { bad.push((i + 1) + ': нет ссылки'); return; }
+      if (!/^https?:\/\//.test(link.getAttribute('href') || '')) bad.push((i + 1) + ': ссылка не наружу');
+      if (!/noopener/.test(link.getAttribute('rel') || '')) bad.push((i + 1) + ': нет rel=noopener');
+    });
+    return { n: cards.length, bad };
+  });
+  if (vine.n < 3) no('карточек в ленте резиденций ' + vine.n);
+  else if (vine.bad.length) vine.bad.forEach(m => no('резиденции, карточка ' + m));
+  else ok('лента резиденций: ' + vine.n + ' карточек, у каждой название и ссылка наружу');
 
-  /* форма заявки */
-  await page.goto('http://127.0.0.1:8410/', { waitUntil: 'networkidle' });
-  await page.waitForTimeout(300);
-  const form = page.locator('form[data-mailform]').first();
-  const action = await form.getAttribute('action');
-  action && action.includes('yuri@korsakovgroup.com') ? ok('форма уходит на рабочий адрес')
-    : no('форма уходит на ' + action);
-  const req = await form.locator('[required]').count();
-  req > 0 ? ok('обязательные поля размечены: ' + req) : no('обязательных полей нет, форма уйдёт пустой');
-  const next = await form.locator('input[name="_next"]').first().inputValue().catch(e => 'ошибка: ' + e.message.slice(0, 60));
-  next && next.endsWith('/thanks/') ? ok('после отправки ведёт на /thanks/') : no('_next = ' + next);
+  const homes = await page.locator('.view-section.active .gallery-grid--two img').count();
+  homes === 2 ? ok('два дома на странице: фотографии обоих') : no('фотографий домов ' + homes + ', ждали 2');
+
+  /* Формы на сайте нет. Связаться можно тремя кнопками, и каждая обязана
+     куда-то вести: пустая ссылка в мессенджер хуже, чем её отсутствие.
+     Поэтому кнопка без адреса удаляется, и проба требует не трёх кнопок,
+     а того, чтобы у каждой оставшейся был рабочий адрес. */
+  const forms = await page.locator('form').count();
+  forms === 0 ? ok('формы на сайте нет') : no('на странице осталось форм: ' + forms);
+
+  for (const u of ['/', '/residences/']) {
+    await page.goto('http://127.0.0.1:8410' + u, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    /* Обе страницы живут в одном документе, поэтому кнопки считаются
+       только в открытой: иначе каждая находится дважды. */
+    const buttons = await page.evaluate(() => [...document.querySelectorAll('.view-section.active [data-contact]')]
+      .map(a => [a.getAttribute('data-contact'), a.getAttribute('href') || '', a.hasAttribute('hidden')]));
+    if (!buttons.length) { no('на ' + u + ' нет ни одной кнопки связи'); continue; }
+    const broken = buttons.filter(([, href, hidden]) => hidden || !href || href === '#');
+    const mail = buttons.find(([k]) => k === 'email');
+    if (broken.length) no('на ' + u + ' кнопка без адреса: ' + broken.map(b => b[0]).join(', '));
+    else if (!mail || !mail[1].includes('yuri@korsakovgroup.com')) no('на ' + u + ' кнопка почты ведёт на ' + (mail && mail[1]));
+    else ok('связь на ' + u + ': ' + buttons.map(b => b[0]).join(', '));
+  }
 
   console.log(errs.length ? '  ✗ ошибки в консоли: ' + [...new Set(errs)].join(' | ') : '  ✓ ошибок в консоли нет');
   if (errs.length) fail.push('ошибки консоли на ' + dev);

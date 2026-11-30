@@ -7,6 +7,7 @@
 export const KEEP = [
   /TINY MANSION/g, /Korsakov Group(\s+d\.o\.o\.)?/g, /Best Western/g,
   /\bI{1,3}V?\b/g,   /* Roman quarters: I, II, III, IV */
+  /\bXVIII\b/g,      /* век римскими: по-русски так и пишется */
   /\bEN\b/g, /\bRU\b/g, /\bSR\b/g, /\bTR\b/g,
   /Grand Residence 24ft/g, /Residence 2\dft/g, /Trailer Made/g,
   /Đedov(ina|\s+Do)?/g, /Ravni/g, /Eko Oaza/g, /Karadžić/g, /Pavićević/g, /Pešić/g, /Medojević/g,
@@ -28,6 +29,11 @@ export const KEEP = [
   /The Wandering Druid/g, /Pull Up Pubs/g, /The Hidden Naggin/g,
   /Hayloft Cafe/g, /Masi Wines/g, /Treehouse Hotel/g,
   /Jonny McGeough/g, /San Diego/g, /Doolin/g,
+  /* Хозяйства и операторы из ленты на странице резиденций. */
+  /Château Champion/g, /Yarrh Wines/g, /Domaine du Sallerin/g,
+  /Mount Majura Vineyard/g, /Ferme des Croq’Épines/g, /Ferme de la Vallée/g,
+  /Mirrim Wurnit/g, /Parcel Tiny House/g, /Pierre & Vacances/g,
+  /Dinny/g, /Ottessa/g, /Beaujolais/g, /Riesling/g,
   /* Коды валют и латинские названия стран-источников остаются как есть. */
   /\bGEL\b/g, /\bAMD\b/g, /\bAZN\b/g, /\bUZS\b/g,
   /* Юридический адрес в русской версии намеренно оставлен в том виде,

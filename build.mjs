@@ -75,14 +75,12 @@ await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'networkidle' });
 /* The route list comes out of the page's own data, so adding a farm to
    the source adds its page here without touching this file. */
 const routes = await page.evaluate(() => {
-  const out = Object.keys(VIEW_PATH).map(v => VIEW_PATH[v]);
-  RESIDENCES.forEach(r => out.push('/residence/' + r.id + '/'));
-  return out;
+  return Object.keys(VIEW_PATH).map(v => VIEW_PATH[v]);
 });
 
-/* /thanks/ only makes sense after sending a form: it needs an address so
-   the form has somewhere to land, but not a place in search results. */
-const NOINDEX = ['/thanks/'];
+/* Every address the site has is one we want found. The list stays because
+   the next page that should not be indexed will go in it. */
+const NOINDEX = [];
 
 console.log(routes.length + ' addresses\n');
 
@@ -190,7 +188,6 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'),
   '# result pointing at one would be worse than no result at all.\n' +
   'User-agent: *\n' +
   'Disallow: /invest/\n' +
-  'Disallow: /thanks/\n' +
   'Disallow: /src/\n' +
   'Disallow: /deck/\n' +
   'Disallow: /drafts/\n' +
@@ -211,7 +208,6 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'),
   'User-agent: Discordbot\n' +
   'User-agent: SkypeUriPreview\n' +
   'User-agent: vkShare\n' +
-  'Disallow: /thanks/\n' +
   'Disallow: /src/\n' +
   'Disallow: /deck/\n' +
   'Disallow: /drafts/\n' +
