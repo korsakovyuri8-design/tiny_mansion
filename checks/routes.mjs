@@ -82,8 +82,39 @@ for (const h of ['/#/home', '/#/terms', '/#/residences', '/#/privacy']) {
   console.log('  ' + h.padEnd(30) + '-> ' + s.path.padEnd(26) + (s.view || '-'));
 }
 
+console.log('\n--- old addresses still lead somewhere ---');
+{
+  /* Переадресации пишет сборка, а список она берёт у себя. Проба не
+     повторяет его, а вычитывает из написанных файлов: иначе это была бы
+     сверка списка с самим собой. По каждому она проходит как человек и
+     смотрит, где оказалась. */
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) return walk(full);
+    if (e.name !== 'index.html') return [];
+    const body = fs.readFileSync(full, 'utf8');
+    const m = body.match(/http-equiv="refresh" content="0; url=([^"]+)"/);
+    return m ? [['/' + path.relative(ROOT, dir).split(path.sep).join('/') + '/', m[1]]] : [];
+  });
+  const skip = new Set(['src', 'deck', 'drafts', 'archive', 'invest', 'node_modules', '.git', 'lang']);
+  const found = fs.readdirSync(ROOT, { withFileTypes: true })
+    .filter(e => e.isDirectory() && !skip.has(e.name))
+    .flatMap(e => walk(path.join(ROOT, e.name)))
+    .sort();
+  let bad = 0;
+  for (const [from, to] of found) {
+    const res = await page.goto(B + from, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(250);
+    const s2 = await state();
+    const want = to.split('#')[0];
+    const ok = res.status() === 200 && s2.path.split('#')[0] === want && s2.view;
+    if (!ok) { bad++; console.log('  FAIL ' + from + ' -> ждали ' + to + ', оказались на ' + s2.path + ' (' + res.status() + ')'); }
+  }
+  console.log('  ' + found.length + ' старых адресов, не доехали: ' + bad);
+}
+
 console.log('\n--- nonsense addresses ---');
-for (const p of ['/residence/residence-21/', '/calculator/', '/does-not-exist/']) {
+for (const p of ['/residence/atlantis/', '/bars/nothing/', '/does-not-exist/']) {
   const r = await page.goto(B + p, { waitUntil: 'networkidle' });
   await page.waitForTimeout(150);
   const s = await state();

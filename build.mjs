@@ -174,6 +174,91 @@ const urls = indexed.map(r =>
   '    <priority>' + (r === '/' ? '1.0' : r.split('/').length > 3 ? '0.6' : '0.8') + '</priority>\n' +
   '  </url>').join('\n');
 
+/* ---------- addresses the site used to have ----------
+   GitHub Pages cannot answer with a 301: there is no server to tell. So
+   every retired address gets a real file whose only job is to send a
+   visitor on, with a canonical naming where the content went. Google
+   treats a zero-second refresh as a redirect and follows the canonical;
+   a person sees the page for an instant and lands on the right one.
+
+   The list is every address this site ever put in its sitemap, read out
+   of the git history rather than remembered. /invest/ is deliberately
+   absent: it was noindex and robots-disallowed, it was never offered to
+   a search engine, and it is meant to come back at those same addresses.
+
+   A redirect dies the day its target does, so these are walked by
+   checks/routes.mjs, which follows each one and reports where it lands. */
+const REDIRECTS = {
+  /* The bars line and everything that used to explain it. */
+  '/about/': '/',
+  '/method/': '/',
+  '/calculator/': '/',
+  '/countries/': '/',
+  '/enquiry/': '/#talk',
+  '/thanks/': '/',
+  '/bars/': '/',
+  '/bars/spec/': '/',
+  '/bars/permits/': '/',
+  '/bars/economics/': '/',
+  '/bars/calculator/': '/',
+  '/bar/bar-draft/': '/',
+  '/bar/bar-espresso/': '/',
+  '/bar/bar-street/': '/',
+  '/salons/': '/',
+  '/salons/economics/': '/',
+  '/country/georgia/': '/',
+  '/country/azerbaijan/': '/',
+  '/country/uzbekistan/': '/',
+  '/country/armenia/': '/',
+
+  /* The residences line: the farms, the hosts and the four countries the
+     site used to deploy into. These belong with the homes, not the bars. */
+  '/residence/residence-21/': '/residences/',
+  '/residence/residence-24/': '/residences/',
+  '/farms/': '/residences/',
+  '/host/': '/residences/',
+  '/farm/f-djedovdo/': '/residences/',
+  '/farm/f-djedovina/': '/residences/',
+  '/farm/f-ekooaza/': '/residences/',
+  '/farm/f-karadzic/': '/residences/',
+  '/farm/f-medojevic/': '/residences/',
+  '/farm/f-pavicevic/': '/residences/',
+  '/farm/f-pesic/': '/residences/',
+  '/farm/f-pony/': '/residences/',
+  '/country/montenegro/': '/residences/',
+  '/country/croatia/': '/residences/',
+  '/country/greece/': '/residences/',
+  '/country/switzerland/': '/residences/'
+};
+
+{
+  const live = new Set(routes);
+  let n = 0;
+  for (const [from, to] of Object.entries(REDIRECTS)) {
+    const target = to.split('#')[0];
+    if (!live.has(target)) throw new Error('переадресация ' + from + ' ведёт на ' + to + ', которого нет');
+    if (live.has(from)) throw new Error('переадресация ' + from + ' поверх живой страницы');
+    const dir = path.join(ROOT, from.replace(/^\/|\/$/g, ''));
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'),
+      '<!DOCTYPE html>\n<html lang="en">\n<head>\n' +
+      '<meta charset="UTF-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+      '<title>Moved \u00b7 Tiny Mansion</title>\n' +
+      '<link rel="canonical" href="' + SITE + to + '">\n' +
+      '<meta http-equiv="refresh" content="0; url=' + to + '">\n' +
+      '<style>body{background:#1A1614;color:#F7F3ED;font:300 16px/1.6 -apple-system,' +
+      'BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;display:flex;' +
+      'min-height:100vh;align-items:center;justify-content:center;padding:24px;' +
+      'text-align:center}a{color:#C7A96B}</style>\n' +
+      '</head>\n<body>\n' +
+      '<p>This page has moved.<br><a href="' + to + '">tinymansion.co' + to + '</a></p>\n' +
+      '</body>\n</html>\n');
+    n++;
+  }
+  console.log('  ' + n + ' старых адреса переадресованы');
+}
+
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n');

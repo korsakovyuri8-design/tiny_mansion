@@ -283,6 +283,40 @@ heading also carries `overflow-wrap: break-word` and `hyphens: auto`, which do
 nothing until a word genuinely will not fit: the guard for the next long word
 rather than a fix for this one. `checks/longword.mjs` is what notices.
 
+## Addresses the site used to have
+
+GitHub Pages cannot answer with a 301: there is no server to tell. So every
+retired address gets a real file whose only job is to send a visitor on,
+written by the build from the `REDIRECTS` map in `build.mjs`. A zero-second
+`<meta http-equiv="refresh">` plus a `<link rel="canonical">` naming where
+the content went is what a static host can do, and Google follows both.
+
+Thirty-six addresses, every one the site ever put in its sitemap, read out
+of the git history rather than remembered:
+
+```
+git log --all -p --pretty=format: -- sitemap.xml \
+  | grep -o '<loc>https://tinymansion.co[^<]*</loc>'
+```
+
+The bars line and the pages that explained it go to `/`, the farms, the
+hosts, the old residence pages and the four Balkan country pages go to
+`/residences/`, and `/enquiry/` goes to `/#talk`, which is the contact block
+that replaced the form. `/invest/` is deliberately absent: it was noindex
+and robots-disallowed, no search engine was ever offered it, and it is meant
+to come back at those same addresses.
+
+This matters more than it looks. The site's top Google result was `/about/`
+for a week after that page came off, so the first thing anyone searching for
+the company found was a 404 with the old registered city in the snippet.
+
+Two guards in the build, because a redirect that points at nothing is worse
+than no redirect: it throws if a target is not a live route, and it throws if
+a redirect would be written over a page that still exists.
+`checks/routes.mjs` then walks every one of them in a browser and reports
+where it landed. It reads the list out of the written files rather than out
+of the build, or it would be checking a list against itself.
+
 ## Adding a page
 
 `VIEW_PATH` in `src/index.html` maps a view id to its address, and
@@ -654,11 +688,10 @@ them. Read a failure here twice before believing it.
   November 2026, which is the owner's claim, not a check made here. Open
   all eight before that line is a year old, and whenever one of those
   businesses looks like it has moved or closed.
-- **The eight outbound links on `/residences/` were never opened from this
-  repository**, the same as the eight on `/`. The network here reaches
-  tinymansion.co and nothing else. Both fine-print lines say the projects
-  were checked in November 2026, which is the owner's claim rather than a
-  check made here.
+- **The sixteen outbound links in the two strips were never opened from
+  this repository.** The network here reaches tinymansion.co and nothing
+  else. Both fine-print lines say the projects were checked in November
+  2026, which is the owner's claim rather than a check made here.
 - `analytics.js` needs an account: fill in `SRC` and `ID`.
 - FormSubmit needs its one-time activation: send the form once from the
   live site and confirm the email it sends back, or submissions are not
