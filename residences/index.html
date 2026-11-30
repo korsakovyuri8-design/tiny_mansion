@@ -902,6 +902,15 @@
     #view-home .hero-inner { text-align: center; }
 
     #view-home .eyebrow { justify-content: center; }
+    /* text-align центрует строки внутри блока, а не сам блок. У заголовка
+       героя и у подзаголовка стоит своя ширина (15ch и 46ch), и без этих
+       двух полей блок остаётся прижатым к левому краю, а текст аккуратно
+       центруется внутри него: ровно то, что видно на экране как «не по
+       центру». Правило общее для всех блоков главной, у которых есть
+       собственная ширина. */
+    #view-home .hero-inner h1,
+    #view-home .hero-sub,
+    #view-home .world-note,
     #view-home .section-head h2,
     #view-home .section-head p { margin-left: auto; margin-right: auto; }
     #view-home .why-line { margin-left: auto; margin-right: auto; }
